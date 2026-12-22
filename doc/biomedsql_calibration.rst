@@ -125,6 +125,10 @@ What it shows:
   and ``support_graded`` also weighs each test by the strength of its
   p-value; both are evaluated on held-out genes in
   ``tools/biomedsql_benchmark/replication/RESULTS.md``.
+  ``support_by_source`` is ``support_prior`` with the source of the datasets
+  (GTEx, metaBrain...) as the unit of evidence, one vote per source, and with
+  significant tests that fail HEIDI not counted; its prior is fitted by
+  ``tools/biomedsql_benchmark/replication/fit_source_prior.py``.
 
 
 Limits
