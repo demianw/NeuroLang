@@ -52,6 +52,18 @@ And the same tests as graded evidence, as strong as their p-value:
   ``unit_tested``, with the probability that the ``evidence_strength`` option
   gives to the -log10 p_SMR_multi of its strongest probe; ``prior_significant``
   is evidence with probability 1, ``prior_none`` is not evidence.
+
+And the same tests with the source of the datasets (the ``Source`` column:
+GTEx, metaBrain...) as the unit of evidence, so that the sixteen GTEx tissues,
+which share donors, weigh as one, and with the same two imaginary units, as
+the ``source_prior_significant`` and ``source_prior_none`` options weigh them:
+
+* ``source_tested(source, gene, disease)``: a dataset of the source tested the
+  gene; ``source_significant(source, gene, disease)``: and one of these tests
+  passed the threshold and HEIDI on its strongest probe (p_HEIDI >= 0.01, or
+  HEIDI not run). The sources of ``dropped_sources`` are left out.
+* ``selected_source(source)``: a probabilistic choice of one source, each with
+  weight 1, the imaginary units with their weights (normalised).
 """
 
 import logging
@@ -67,6 +79,8 @@ URL = (
     "db_data/{}.parquet"
 )
 SMR_THRESHOLD = 2.95e-6
+HEIDI_THRESHOLD = 0.01
+HEIDI_NOT_RUN = -9999
 
 TABLES = {
     "pd_gwas": "ParkinsonDisease_CompleteGeneData_No23andMe",
@@ -126,6 +140,39 @@ def strength_probability(p_values, evidence_strength):
     return np.concatenate([[0.0], probs])[i]
 
 
+def source_tests(smr, dropped_sources=()) -> pd.DataFrame:
+    """The sources that tested each gene for each disease, and whether one of
+    their datasets found it (``found``): its strongest probe passed the
+    significance threshold and HEIDI, or HEIDI was not run for it."""
+    strongest = (
+        smr[~smr.Source.isin(dropped_sources)]
+        .sort_values("p_SMR_multi", kind="stable")
+        .drop_duplicates(["Omic", "Gene", "Disease"])
+    )
+    found = (strongest.p_SMR_multi < SMR_THRESHOLD) & (
+        (strongest.p_HEIDI >= HEIDI_THRESHOLD)
+        | (strongest.p_HEIDI == HEIDI_NOT_RUN)
+    )
+    return (
+        strongest.assign(found=found)
+        .groupby(["Source", "Gene", "Disease"], observed=True)
+        .found.any().reset_index()
+    )
+
+
+def add_weighted_choice(nl, units, prior_significant, prior_none, name):
+    """A probabilistic choice of one of ``units``, each with weight 1, or of
+    an imaginary unit of the prior, with its weight; returns the weights."""
+    weights = {u: 1.0 for u in units}
+    weights[PRIOR_SIGNIFICANT] = float(prior_significant)
+    weights[PRIOR_NONE] = float(prior_none)
+    total = sum(weights.values())
+    nl.add_probabilistic_choice_from_tuples(
+        [(w / total, u) for u, w in weights.items()], name=name
+    )
+    return weights
+
+
 def init_engine(
     nl,
     mask,
@@ -135,6 +182,9 @@ def init_engine(
     evidence_strength=(
         (0.0, 0.0025), (3.0, 0.0874), (5.530178, 0.8172), (8.0, 1.0)
     ),
+    source_prior_significant: float = 0.25,
+    source_prior_none: float = 2.71,
+    dropped_sources=("atlas",),
 ) -> None:
     db = Path(data_dir) / "biomedsql" / "db"
     frames = {name: _table(db, source) for name, source in TABLES.items()}
@@ -182,14 +232,10 @@ def init_engine(
         pd.concat([significant, imaginary[PRIOR_SIGNIFICANT]]),
         name="unit_significant",
     )
-    weights = {q: 1.0 for q in sorted(raw.Omic)}
-    weights[PRIOR_SIGNIFICANT] = float(prior_significant)
-    weights[PRIOR_NONE] = float(prior_none)
-    total = sum(weights.values())
-    nl.add_tuple_set([(u,) for u in weights], name="evidence_unit")
-    nl.add_probabilistic_choice_from_tuples(
-        [(w / total, u) for u, w in weights.items()], name="selected_unit"
+    weights = add_weighted_choice(
+        nl, sorted(raw.Omic), prior_significant, prior_none, "selected_unit"
     )
+    nl.add_tuple_set([(u,) for u in weights], name="evidence_unit")
     evidence = tests[["Omic", "Gene", "Disease"]].assign(
         probability=strength_probability(tests.p_SMR_multi, evidence_strength)
     )
@@ -202,4 +248,26 @@ def init_engine(
             index=False, name=None
         ),
         name="unit_evidence",
+    )
+
+    by_source = source_tests(smr, dropped_sources)
+    columns = ["Source", "Gene", "Disease"]
+    imaginary = {
+        unit: df.rename(columns={"Omic": "Source"})
+        for unit, df in imaginary.items()
+    }
+    nl.add_tuple_set(
+        pd.concat([by_source[columns], *imaginary.values()]),
+        name="source_tested",
+    )
+    nl.add_tuple_set(
+        pd.concat([
+            by_source.loc[by_source.found, columns],
+            imaginary[PRIOR_SIGNIFICANT],
+        ]),
+        name="source_significant",
+    )
+    add_weighted_choice(
+        nl, sorted(by_source.Source.unique()), source_prior_significant,
+        source_prior_none, "selected_source",
     )
