@@ -14,6 +14,7 @@ set's scored runs (3,563 s, arm QG), so that it stops only a hang.
 """
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -21,7 +22,10 @@ import time
 from pathlib import Path
 
 PQ = Path(__file__).resolve().parents[1]
+STOP = PQ.parents[3] / "STOP"
 WALL = 7200
+INTERNAL = re.compile(r"Traceback|\b(AttributeError|KeyError|TypeError|IndexError|AssertionError|NameError|"
+                      r"UnboundLocalError|ZeroDivisionError|RecursionError|NotImplementedError|RuntimeError)\b")
 ILAAS = {"PQ_MODEL": "qwen-3.8-27b", "PQ_BASE_URL": "https://devllm.ilaas.fr/v1", "PQ_API_KEY_ENV": "ILAAS_API_KEY"}
 NL = {"PQ_GUIDANCE": "v3", "PQ_INSPECT": "1", "PQ_H2_GIVEN": "1"}
 ARMS = {
@@ -60,6 +64,27 @@ def main():
     def done():
         return {json.loads(l)["id"] for l in open(path)} if path.exists() else set()
 
+    def guard(seen):
+        """The stop rule's guard on the records not seen yet; returns the ids now seen."""
+        if prog != "S2" or not path.exists():
+            return seen
+        for r in map(json.loads, open(path)):
+            if r["id"] in seen:
+                continue
+            seen.add(r["id"])
+            text = (r.get("error") or "") + " ".join(str(x.get("result", "")) for x in r.get("log") or [])
+            m = INTERNAL.search(text)
+            if m:
+                STOP.write_text(f"{t} {r['id']}: {m.group(0)}\n")
+                print(f"STOP: {t} {r['id']}: {m.group(0)}; cancelling every h2s_cell job", flush=True)
+                subprocess.run(["scancel", "-u", os.environ.get("USER", "dwasserm"), "-n", "h2s_cell"])
+                sys.exit(3)
+        return seen
+
+    if STOP.exists():
+        sys.exit(f"{STOP} exists: the stop rule holds every cell")
+    seen = guard(set())
+
     print(f"cell {t}: {prog} on {qset}, {len(qs)} questions, {len(done())} done; env "
           + " ".join(f"{k}={environ[k]}" for k in sorted(environ) if k.startswith("PQ_")), flush=True)
     while True:
@@ -68,6 +93,7 @@ def main():
         while proc.poll() is None:
             time.sleep(10)
             n = len(done())
+            seen = guard(seen)
             if n != last:
                 last, t0 = n, time.time()
             elif time.time() - t0 > WALL:
@@ -83,9 +109,10 @@ def main():
                                         "error": f"wall-clock: no result after {WALL} s (runner watchdog)", "steps": 0,
                                         "usage": {"cost": 0, "list_cost": 0, "calls": 0}}) + "\n")
                 break
+        seen = guard(seen)
         if not killed or len(done()) >= len(qs):
             print(f"cell {t}: {len(done())} of {len(qs)} records, exit {proc.returncode}", flush=True)
-            return
+            sys.exit(0 if len(done()) >= len(qs) else 2)
 
 
 if __name__ == "__main__":

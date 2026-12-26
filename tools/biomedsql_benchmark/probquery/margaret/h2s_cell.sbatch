@@ -3,8 +3,9 @@
 # environment of the submitting shell (read from ssh stdin, then sbatch --export=ALL); never on a command line or in a
 # file. All jobs of this experiment are named h2s_*, so that the stop rule cancels them together:
 #   scancel -u dwasserm -n h2s_cell
-#   ARM=n RUN=1 DEV=1 sbatch --export=ALL --mem=48G margaret/h2s_cell.sbatch
-# Memory: an N, NL or NB client is its engine plus one query child of at most 30,000 MB (datalog_agent.py); P runs its
+#   ARM=n RUN=1 DEV=1 sbatch --export=ALL --mem=160G margaret/h2s_cell.sbatch    (n, nl, nb: 160G; p: 32G; s: 16G)
+# Memory: an N, NL or NB client is its engine plus query children (30,000 MB each by datalog_agent.py), but the engine
+# check of job 1090108 (requested 64G) peaked at 156 GB, so 160G is asked, as nlbo_agent does; P runs its
 # own PostgreSQL server (provsql_agent.py, copy of the template agentdb_a18). Scored cells need ../PROTOCOL_HARD2.at.
 #SBATCH --job-name=h2s_cell
 #SBATCH --partition=parietal

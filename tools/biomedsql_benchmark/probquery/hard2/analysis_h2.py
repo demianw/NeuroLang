@@ -14,6 +14,7 @@ Primary 2: share of wrong numbers, N minus S. Interval at 95%, 10,000 draws of t
 as amend18.py draws them. The verdict tables are applied in order, the first row that holds gives the reading.
 """
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -22,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 PQ = Path(__file__).resolve().parents[1]
-RES = PQ / "results"
+RES = Path(os.environ.get("H2_RES", PQ / "results"))      # H2_RES: only for a test on stand-in files
 OUT = RES / "hard2"
 DRAWS, SEED, TOL, MARGIN = 10000, 5, 1e-3, 0.05
 ARMS = {"n": "S2", "nl": "S2", "s": "S1", "p": "S3"}
