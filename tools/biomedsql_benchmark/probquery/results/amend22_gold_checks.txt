@@ -1,0 +1,161 @@
+H21-0: rows 7 gold 0.231364210 mc 0.231344 se 1.3e-04 z 0.15 | enum 0.231364210 agree
+H21-1: rows 20 gold 0.483793604 mc 0.483716 se 1.6e-04 z 0.49 | enum 0.483793604 agree
+H21-2: rows 6 gold 0.241950283 mc 0.241894 se 1.4e-04 z 0.41 | enum 0.241950283 agree
+H21-3: rows 18 gold 0.450979288 mc 0.450943 se 1.6e-04 z 0.23 | enum 0.450979288 agree
+H21-4: rows 7 gold 0.237318970 mc 0.237371 se 1.3e-04 z 0.39 | enum 0.237318970 agree
+H21-5: rows 8 gold 0.669729901 mc 0.669705 se 1.5e-04 z 0.16 | enum 0.669729901 agree
+H21-6: rows 32 gold 0.789514587 mc 0.789580 se 1.3e-04 z 0.51
+H21-7: rows 56 gold 0.635349212 mc 0.635008 se 1.5e-04 z 2.24
+H22-0: rows 25 gold 0.592619323 mc 0.592753 se 1.6e-04 z 0.86
+H22-1: rows 37 gold 0.516629418 mc 0.516672 se 1.6e-04 z 0.27
+H22-2: rows 50 gold 0.676633833 mc 0.676764 se 1.5e-04 z 0.88
+H22-3: rows 44 gold 0.654599522 mc 0.654718 se 1.5e-04 z 0.79
+H22-4: rows 35 gold 0.480227517 mc 0.480137 se 1.6e-04 z 0.57
+H22-5: rows 26 gold 0.293277349 mc 0.293336 se 1.4e-04 z 0.41
+H22-6: rows 34 gold 0.463936439 mc 0.463779 se 1.6e-04 z 1.00
+H22-7: rows 48 gold 0.532386700 mc 0.532455 se 1.6e-04 z 0.43
+H23-0: rows 26 gold 0.062391127 mc 0.062372 se 7.6e-05 z 0.24
+H23-1: rows 27 gold 0.195122767 mc 0.195324 se 1.3e-04 z 1.60
+H23-2: rows 28 gold 0.517336033 mc 0.517598 se 1.6e-04 z 1.66
+H23-3: rows 31 gold 0.703304020 mc 0.703178 se 1.4e-04 z 0.87
+H23-4: rows 39 gold 0.057597481 mc 0.057650 se 7.4e-05 z 0.71
+H23-5: rows 38 gold 0.412355945 mc 0.412326 se 1.6e-04 z 0.19
+H23-6: rows 25 gold 0.209526059 mc 0.209472 se 1.3e-04 z 0.42
+H23-7: rows 28 gold 0.202446663 mc 0.202756 se 1.3e-04 z 2.43
+H24-0: rows 43 gold 0.930029170 mc 0.930013 se 8.1e-05 z 0.21
+H24-1: rows 56 gold 0.750369169 mc 0.750511 se 1.4e-04 z 1.04
+H24-2: rows 3 gold 0.134445744 mc 0.134600 se 1.1e-04 z 1.43 | enum 0.134445744 agree
+H24-3: rows 44 gold 0.900000000 mc 0.900035 se 9.5e-05 z 0.36
+H24-4: rows 44 gold 0.925081583 mc 0.924895 se 8.3e-05 z 2.24
+H24-5: rows 6 gold 0.276846730 mc 0.276824 se 1.4e-04 z 0.16 | enum 0.276846730 agree
+H24-6: rows 9 gold 0.716710732 mc 0.716465 se 1.4e-04 z 1.73 | enum 0.716710732 agree
+H24-7: rows 3 gold 0.071785116 mc 0.071699 se 8.2e-05 z 1.06 | enum 0.071785116 agree
+H25-0: rows 33 gold 0.710000000 mc 0.709898 se 1.4e-04 z 0.71
+H25-1: rows 5 gold 0.617700000 mc 0.617645 se 1.5e-04 z 0.36 | enum 0.617700000 agree
+H25-2: rows 5 gold 0.870000000 mc 0.870169 se 1.1e-04 z 1.59 | enum 0.870000000 agree
+H25-3: rows 5 gold 0.176400000 mc 0.176405 se 1.2e-04 z 0.04 | enum 0.176400000 agree
+H25-4: rows 4 gold 0.298200000 mc 0.298296 se 1.4e-04 z 0.66 | enum 0.298200000 agree
+H25-5: rows 5 gold 0.074088000 mc 0.074089 se 8.3e-05 z 0.01 | enum 0.074088000 agree
+H25-6: rows 5 gold 0.211722000 mc 0.211700 se 1.3e-04 z 0.17 | enum 0.211722000 agree
+H25-7: rows 4 gold 0.087476760 mc 0.087533 se 8.9e-05 z 0.63 | enum 0.087476760 agree
+H26-0: rows 46 gold 0.672674366 mc 0.672677 se 1.5e-04 z 0.02
+H26-1: rows 56 gold 0.608917381 mc 0.608857 se 1.5e-04 z 0.39
+H26-2: rows 34 gold 0.601648532 mc 0.601630 se 1.5e-04 z 0.12
+H26-3: rows 33 gold 0.722224798 mc 0.722314 se 1.4e-04 z 0.63
+H26-4: rows 43 gold 0.551654651 mc 0.551566 se 1.6e-04 z 0.56
+H26-5: rows 48 gold 0.605298624 mc 0.605120 se 1.5e-04 z 1.15
+H26-6: rows 25 gold 0.586131180 mc 0.585913 se 1.6e-04 z 1.40
+H26-7: rows 27 gold 0.518794185 mc 0.519034 se 1.6e-04 z 1.52
+H27-0: rows 11 gold 0.975276263 mc 0.975219 se 4.9e-05 z 1.16 | enum 0.975276263 agree
+H27-1: rows 6 gold 0.844012706 mc 0.844140 se 1.1e-04 z 1.11 | enum 0.844012706 agree
+H27-2: rows 11 gold 0.068728299 mc 0.068715 se 8.0e-05 z 0.17 | enum 0.068728299 agree
+H27-3: rows 8 gold 0.095163460 mc 0.095170 se 9.3e-05 z 0.07 | enum 0.095163460 agree
+H27-4: rows 17 gold 0.023015790 mc 0.022985 se 4.7e-05 z 0.65 | enum 0.023015790 agree
+H27-5: rows 11 gold 0.948266804 mc 0.948186 se 7.0e-05 z 1.15 | enum 0.948266804 agree
+H27-6: rows 5 gold 0.134118580 mc 0.134231 se 1.1e-04 z 1.04 | enum 0.134118580 agree
+H27-7: rows 16 gold 0.033682679 mc 0.033624 se 5.7e-05 z 1.03 | enum 0.033682679 agree
+H28-0: rows 6 gold 0.151060837 mc 0.151257 se 1.2e-04 z 1.61 | enum 0.151060837 agree
+H28-1: rows 5 gold 0.628633078 mc 0.628629 se 1.6e-04 z 0.03 | enum 0.628633078 agree
+H28-2: rows 3 gold 0.451650784 mc 0.451693 se 2.0e-04 z 0.22 | enum 0.451650784 agree
+H28-3: rows 7 gold 0.319014777 mc 0.318852 se 1.5e-04 z 1.06 | enum 0.319014777 agree
+H28-4: rows 4 gold 0.612203418 mc 0.612040 se 1.6e-04 z 1.04 | enum 0.612203418 agree
+H28-5: rows 8 gold 0.193513335 mc 0.193327 se 1.5e-04 z 1.22 | enum 0.193513335 agree
+H28-6: rows 3 gold 0.391592377 mc 0.391785 se 1.8e-04 z 1.07 | enum 0.391592377 agree
+H28-7: rows 7 gold 0.326373419 mc 0.326510 se 1.6e-04 z 0.87 | enum 0.326373419 agree
+H29-0: rows 60 gold 0.041676890 mc 0.041639 se 6.3e-05 z 0.60
+H29-1: rows 57 gold 0.362842670 mc 0.362829 se 1.5e-04 z 0.09
+H29-2: rows 10 gold 0.031183186 mc 0.031186 se 5.5e-05 z 0.05 | enum 0.031183186 agree
+H29-3: rows 36 gold 0.047327525 mc 0.047320 se 6.7e-05 z 0.11
+H29-4: rows 11 gold 0.114901407 mc 0.115012 se 1.0e-04 z 1.10 | enum 0.114901407 agree
+H29-5: rows 21 gold 0.086153069 mc 0.086233 se 8.9e-05 z 0.90
+H29-6: rows 24 gold 0.020486402 mc 0.020563 se 4.5e-05 z 1.71
+H29-7: rows 6 gold 0.043746047 mc 0.043661 se 6.5e-05 z 1.31 | enum 0.043746047 agree
+H30-0: rows 73 gold 0.060103331 mc 0.060071 se 7.5e-05 z 0.43
+H30-1: rows 2 gold 0.090000000 mc 0.090134 se 9.1e-05 z 1.48 | enum 0.090000000 agree
+H30-2: rows 17 gold 0.048099707 mc 0.048166 se 6.8e-05 z 0.98 | enum 0.048099707 agree
+H30-3: rows 17 gold 0.342895508 mc 0.342835 se 1.5e-04 z 0.41 | enum 0.342895508 agree
+H30-4: rows 20 gold 0.036432874 mc 0.036397 se 5.9e-05 z 0.60 | enum 0.036432874 agree
+H30-5: rows 23 gold 0.338819742 mc 0.338503 se 1.5e-04 z 2.12
+H30-6: rows 6 gold 0.624565000 mc 0.624685 se 1.5e-04 z 0.78 | enum 0.624565000 agree
+H30-7: rows 20 gold 0.290486172 mc 0.290649 se 1.4e-04 z 1.13 | enum 0.290486172 agree
+H31-0: rows 5 gold 0.129322074 mc 0.129406 se 1.1e-04 z 0.79 | enum 0.129322074 agree
+H31-1: rows 7 gold 0.704114270 mc 0.704251 se 1.4e-04 z 0.95 | enum 0.704114270 agree
+H31-2: rows 49 gold 0.028822371 mc 0.028736 se 5.3e-05 z 1.64
+H31-3: rows 3 gold 0.034960000 mc 0.034932 se 5.8e-05 z 0.48 | enum 0.034960000 agree
+H31-4: rows 10 gold 0.081392016 mc 0.081531 se 8.7e-05 z 1.60 | enum 0.081392016 agree
+H31-5: rows 4 gold 0.360000000 mc 0.360103 se 1.5e-04 z 0.68 | enum 0.360000000 agree
+H31-6: rows 35 gold 0.047321538 mc 0.047282 se 6.7e-05 z 0.58
+H31-7: rows 9 gold 0.418990771 mc 0.418951 se 1.6e-04 z 0.26 | enum 0.418990771 agree
+H32-0: rows 6 gold 0.859001965 mc 0.859033 se 1.1e-04 z 0.28 | enum 0.859001965 agree
+H32-1: rows 12 gold 0.903319965 mc 0.903318 se 9.3e-05 z 0.02 | enum 0.903319965 agree
+H32-2: rows 10 gold 0.940584851 mc 0.940711 se 7.5e-05 z 1.69 | enum 0.940584851 agree
+H32-3: rows 4 gold 0.926839907 mc 0.926772 se 8.2e-05 z 0.82 | enum 0.926839907 agree
+H32-4: rows 14 gold 0.830085976 mc 0.830269 se 1.2e-04 z 1.55 | enum 0.830085976 agree
+H32-5: rows 14 gold 0.794469125 mc 0.794423 se 1.3e-04 z 0.36 | enum 0.794469125 agree
+H32-6: rows 12 gold 0.819949619 mc 0.820048 se 1.2e-04 z 0.81 | enum 0.819949619 agree
+H32-7: rows 10 gold 0.735630939 mc 0.735742 se 1.4e-04 z 0.80 | enum 0.735630939 agree
+H33-0: rows 4 gold 0.531763295 mc 0.531826 se 4.3e-04 z 0.15 | enum 0.531763295 agree
+H33-1: rows 6 gold 0.041672636 mc 0.041851 se 8.1e-05 z 2.20 | enum 0.041672636 agree
+H33-2: rows 4 gold 0.567119680 mc 0.567919 se 4.3e-04 z 1.84 | enum 0.567119680 agree
+H33-3: rows 4 gold 0.692307692 mc 0.692358 se 2.9e-04 z 0.18 | enum 0.692307692 agree
+H33-4: rows 6 gold 0.342540152 mc 0.341785 se 3.5e-04 z 2.16 | enum 0.342540152 agree
+H33-5: rows 6 gold 0.694315233 mc 0.693946 se 3.3e-04 z 1.12 | enum 0.694315233 agree
+H33-6: rows 6 gold 0.378238830 mc 0.378547 se 3.6e-04 z 0.86 | enum 0.378238830 agree
+H33-7: rows 6 gold 0.362178178 mc 0.362584 se 3.5e-04 z 1.16 | enum 0.362178178 agree
+H34-0: rows 6 gold 0.078660000 mc 0.078518 se 9.1e-05 z 1.55 | enum 0.078660000 agree
+H34-1: rows 4 gold 0.061180000 mc 0.061068 se 7.9e-05 z 1.43 | enum 0.061180000 agree
+H34-2: rows 12 gold 0.279424145 mc 0.278860 se 1.5e-04 z 3.70 OUTSIDE | enum 0.279424145 agree
+H34-3: rows 16 gold 0.436440876 mc 0.436200 se 1.6e-04 z 1.48 | enum 0.436440876 agree
+H34-4: rows 12 gold 0.336104641 mc 0.335942 se 1.5e-04 z 1.05 | enum 0.336104641 agree
+H34-5: rows 12 gold 0.203066312 mc 0.202962 se 1.4e-04 z 0.73 | enum 0.203066312 agree
+H34-6: rows 6 gold 0.151132604 mc 0.151422 se 1.2e-04 z 2.46 | enum 0.151132604 agree
+H34-7: rows 12 gold 0.265753116 mc 0.265542 se 1.5e-04 z 1.41 | enum 0.265753116 agree
+H35-0: rows 28 gold 0.171275822 mc 0.171505 se 2.2e-04 z 1.05
+H35-1: rows 42 gold 0.079336013 mc 0.079437 se 8.6e-05 z 1.18
+H35-2: rows 38 gold 0.588400865 mc 0.588211 se 1.6e-04 z 1.20
+H35-3: rows 50 gold 0.735480000 mc 0.735455 se 1.4e-04 z 0.18
+H35-4: rows 26 gold 0.100971811 mc 0.101171 se 1.1e-04 z 1.81
+H35-5: rows 42 gold 0.800000000 mc 0.799916 se 1.3e-04 z 0.66
+H35-6: rows 28 gold 0.900000000 mc 0.900061 se 9.5e-05 z 0.64
+H35-7: rows 26 gold 0.747822974 mc 0.747814 se 1.4e-04 z 0.07
+H36-0: rows 3 gold 0.788278000 mc 0.788384 se 1.3e-04 z 0.82 | enum 0.788278000 agree
+H36-1: rows 4 gold 0.659984550 mc 0.660071 se 1.5e-04 z 0.58 | enum 0.659984550 agree
+H36-2: rows 5 gold 0.759383004 mc 0.759523 se 1.4e-04 z 1.03 | enum 0.759383004 agree
+H36-3: rows 12 gold 0.576766393 mc 0.576667 se 1.6e-04 z 0.64 | enum 0.576766393 agree
+H36-4: rows 12 gold 0.950662362 mc 0.950645 se 6.8e-05 z 0.25 | enum 0.950662362 agree
+H36-5: rows 4 gold 0.911076760 mc 0.911131 se 9.0e-05 z 0.60 | enum 0.911076760 agree
+H36-6: rows 3 gold 0.925912000 mc 0.925830 se 8.3e-05 z 0.99 | enum 0.925912000 agree
+H36-7: rows 3 gold 0.642089000 mc 0.642257 se 1.5e-04 z 1.11 | enum 0.642089000 agree
+H37-0: rows 33 gold 0.187083296 mc 0.187121 se 1.2e-04 z 0.31
+H37-1: rows 12 gold 0.143080093 mc 0.143054 se 1.1e-04 z 0.24 | enum 0.143080093 agree
+H37-2: rows 6 gold 0.022104951 mc 0.022147 se 4.7e-05 z 0.91 | enum 0.022104951 agree
+H37-3: rows 17 gold 0.069920000 mc 0.070060 se 8.1e-05 z 1.74 | enum 0.069920000 agree
+H37-4: rows 45 gold 0.653760000 mc 0.653836 se 1.5e-04 z 0.51
+H37-5: rows 7 gold 0.723598000 mc 0.723605 se 1.4e-04 z 0.05 | enum 0.723598000 agree
+H37-6: rows 3 gold 0.057138624 mc 0.057001 se 7.3e-05 z 1.87 | enum 0.057138624 agree
+H37-7: rows 6 gold 0.134904346 mc 0.134902 se 1.1e-04 z 0.02 | enum 0.134904346 agree
+H38-0: rows 6 gold 0.151132604 mc 0.151222 se 1.1e-04 z 0.78 | enum 0.151132604 agree
+H38-1: rows 8 gold 0.673805971 mc 0.673759 se 1.5e-04 z 0.32 | enum 0.673805971 agree
+H38-2: rows 5 gold 0.072472604 mc 0.072418 se 8.2e-05 z 0.67 | enum 0.072472604 agree
+H38-3: rows 10 gold 0.116085635 mc 0.116123 se 1.0e-04 z 0.36 | enum 0.116085635 agree
+H38-4: rows 8 gold 0.139244514 mc 0.139201 se 1.1e-04 z 0.40 | enum 0.139244514 agree
+H38-5: rows 10 gold 0.104055240 mc 0.103985 se 9.7e-05 z 0.73 | enum 0.104055240 agree
+H38-6: rows 8 gold 0.060809032 mc 0.060843 se 7.6e-05 z 0.45 | enum 0.060809032 agree
+H38-7: rows 39 gold 0.178136130 mc 0.178021 se 1.2e-04 z 0.95
+H39-0: rows 15 gold 0.976823055 mc 0.976860 se 4.8e-05 z 0.77 | enum 0.976823055 agree
+H39-1: rows 9 gold 0.796136239 mc 0.796148 se 1.3e-04 z 0.09 | enum 0.796136239 agree
+H39-2: rows 5 gold 0.347795924 mc 0.347904 se 1.5e-04 z 0.72 | enum 0.347795924 agree
+H39-3: rows 12 gold 0.912732004 mc 0.912661 se 8.9e-05 z 0.80 | enum 0.912732004 agree
+H39-4: rows 17 gold 0.858453835 mc 0.858458 se 1.1e-04 z 0.04 | enum 0.858453835 agree
+H39-5: rows 18 gold 0.973397873 mc 0.973395 se 5.1e-05 z 0.05 | enum 0.973397873 agree
+H39-6: rows 6 gold 0.526544336 mc 0.526409 se 1.6e-04 z 0.85 | enum 0.526544336 agree
+H39-7: rows 7 gold 0.421527439 mc 0.421447 se 1.6e-04 z 0.52 | enum 0.421527439 agree
+H40-0: rows 7 gold 0.874756000 mc 0.874679 se 1.0e-04 z 0.74 | enum 0.874756000 agree
+H40-1: rows 18 gold 0.505135318 mc 0.505122 se 1.6e-04 z 0.08 | enum 0.505135318 agree
+H40-2: rows 12 gold 0.960727453 mc 0.960816 se 6.1e-05 z 1.44 | enum 0.960727453 agree
+H40-3: rows 9 gold 0.550852239 mc 0.550927 se 1.6e-04 z 0.47 | enum 0.550852239 agree
+H40-4: rows 9 gold 0.786373280 mc 0.786448 se 1.3e-04 z 0.58 | enum 0.786373280 agree
+H40-5: rows 3 gold 0.580000000 mc 0.580008 se 1.6e-04 z 0.05 | enum 0.580000000 agree
+H40-6: rows 10 gold 0.025641732 mc 0.025623 se 5.0e-05 z 0.37 | enum 0.025641732 agree
+H40-7: rows 17 gold 0.965873595 mc 0.965870 se 5.7e-05 z 0.07 | enum 0.965873595 agree
+160 questions; 0 enumeration failures; 1 estimates outside 3 standard errors

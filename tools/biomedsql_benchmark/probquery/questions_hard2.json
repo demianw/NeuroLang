@@ -1,0 +1,2626 @@
+[
+ {
+  "id": "H21-0",
+  "level": "H21",
+  "template": "H21",
+  "params": {
+   "g": "AC093391.2",
+   "h": "ARHGAP12",
+   "D": "PSP"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that exactly one of the genes AC093391.2 and ARHGAP12 has evidence for progressive supranuclear palsy (PSP) in at least one reliable QTL dataset (one of the two genes does and the other does not)?"
+ },
+ {
+  "id": "H21-1",
+  "level": "H21",
+  "template": "H21",
+  "params": {
+   "g": "ACBD4",
+   "h": "STX6",
+   "D": "PSP"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that exactly one of the genes ACBD4 and STX6 has evidence for progressive supranuclear palsy (PSP) in at least one reliable QTL dataset (one of the two genes does and the other does not)?"
+ },
+ {
+  "id": "H21-2",
+  "level": "H21",
+  "template": "H21",
+  "params": {
+   "g": "CCSER1",
+   "h": "TPCN1",
+   "D": "LBD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that exactly one of the genes CCSER1 and TPCN1 has evidence for Lewy body dementia (LBD) in at least one reliable QTL dataset (one of the two genes does and the other does not)?"
+ },
+ {
+  "id": "H21-3",
+  "level": "H21",
+  "template": "H21",
+  "params": {
+   "g": "BCL7A",
+   "h": "ZDHHC6",
+   "D": "ALS"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that exactly one of the genes BCL7A and ZDHHC6 has evidence for amyotrophic lateral sclerosis (ALS) in at least one reliable QTL dataset (one of the two genes does and the other does not)?"
+ },
+ {
+  "id": "H21-4",
+  "level": "H21",
+  "template": "H21",
+  "params": {
+   "g": "IGHV3-53",
+   "h": "LILRA5",
+   "D": "AD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that exactly one of the genes IGHV3-53 and LILRA5 has evidence for Alzheimer's disease (AD) in at least one reliable QTL dataset (one of the two genes does and the other does not)?"
+ },
+ {
+  "id": "H21-5",
+  "level": "H21",
+  "template": "H21",
+  "params": {
+   "g": "FLII",
+   "h": "MS4A3",
+   "D": "AD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that exactly one of the genes FLII and MS4A3 has evidence for Alzheimer's disease (AD) in at least one reliable QTL dataset (one of the two genes does and the other does not)?"
+ },
+ {
+  "id": "H21-6",
+  "level": "H21",
+  "template": "H21",
+  "params": {
+   "g": "LAMTOR4",
+   "h": "RP11-259G18.1",
+   "D": "PSP"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that exactly one of the genes LAMTOR4 and RP11-259G18.1 has evidence for progressive supranuclear palsy (PSP) in at least one reliable QTL dataset (one of the two genes does and the other does not)?"
+ },
+ {
+  "id": "H21-7",
+  "level": "H21",
+  "template": "H21",
+  "params": {
+   "g": "AMIGO1",
+   "h": "CENPV",
+   "D": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that exactly one of the genes AMIGO1 and CENPV has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset (one of the two genes does and the other does not)?"
+ },
+ {
+  "id": "H22-0",
+  "level": "H22",
+  "template": "H22",
+  "params": {
+   "g": "RAD51C",
+   "h": "ZNF232",
+   "D": "AD",
+   "k": 6
+  },
+  "levers": [
+   1,
+   2
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 6 different reliable QTL datasets each provide evidence for Alzheimer's disease (AD) for gene RAD51C, for gene ZNF232, or for both?"
+ },
+ {
+  "id": "H22-1",
+  "level": "H22",
+  "template": "H22",
+  "params": {
+   "g": "HSD3B7",
+   "h": "TTC19",
+   "D": "PD",
+   "k": 5
+  },
+  "levers": [
+   1,
+   2
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 5 different reliable QTL datasets each provide evidence for Parkinson's disease (PD) for gene HSD3B7, for gene TTC19, or for both?"
+ },
+ {
+  "id": "H22-2",
+  "level": "H22",
+  "template": "H22",
+  "params": {
+   "g": "AL022393.7",
+   "h": "GALNT6",
+   "D": "AD",
+   "k": 2
+  },
+  "levers": [
+   1,
+   2
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 2 different reliable QTL datasets each provide evidence for Alzheimer's disease (AD) for gene AL022393.7, for gene GALNT6, or for both?"
+ },
+ {
+  "id": "H22-3",
+  "level": "H22",
+  "template": "H22",
+  "params": {
+   "g": "ARL17B",
+   "h": "STX6",
+   "D": "PSP",
+   "k": 11
+  },
+  "levers": [
+   1,
+   2
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 11 different reliable QTL datasets each provide evidence for progressive supranuclear palsy (PSP) for gene ARL17B, for gene STX6, or for both?"
+ },
+ {
+  "id": "H22-4",
+  "level": "H22",
+  "template": "H22",
+  "params": {
+   "g": "INO80E",
+   "h": "SLC26A1",
+   "D": "LBD",
+   "k": 2
+  },
+  "levers": [
+   1,
+   2
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 2 different reliable QTL datasets each provide evidence for Lewy body dementia (LBD) for gene INO80E, for gene SLC26A1, or for both?"
+ },
+ {
+  "id": "H22-5",
+  "level": "H22",
+  "template": "H22",
+  "params": {
+   "g": "B4GALNT1",
+   "h": "ZNF391",
+   "D": "ALS",
+   "k": 2
+  },
+  "levers": [
+   1,
+   2
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 2 different reliable QTL datasets each provide evidence for amyotrophic lateral sclerosis (ALS) for gene B4GALNT1, for gene ZNF391, or for both?"
+ },
+ {
+  "id": "H22-6",
+  "level": "H22",
+  "template": "H22",
+  "params": {
+   "g": "RNF40",
+   "h": "SLC26A1",
+   "D": "LBD",
+   "k": 2
+  },
+  "levers": [
+   1,
+   2
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that at least 2 different reliable QTL datasets each provide evidence for Lewy body dementia (LBD) for gene RNF40, for gene SLC26A1, or for both?"
+ },
+ {
+  "id": "H22-7",
+  "level": "H22",
+  "template": "H22",
+  "params": {
+   "g": "KLHL7-AS1",
+   "h": "SNX17",
+   "D": "PD",
+   "k": 14
+  },
+  "levers": [
+   1,
+   2
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that at least 14 different reliable QTL datasets each provide evidence for Parkinson's disease (PD) for gene KLHL7-AS1, for gene SNX17, or for both?"
+ },
+ {
+  "id": "H23-0",
+  "level": "H23",
+  "template": "H23",
+  "params": {
+   "g": "HSD3B7",
+   "D": "PD"
+  },
+  "levers": [
+   2,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene HSD3B7 has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset, while none of the variants of the Parkinson's disease (PD) GWAS whose nearest gene is HSD3B7 is a causal SNP of HSD3B7 for Parkinson's disease (PD)? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H23-1",
+  "level": "H23",
+  "template": "H23",
+  "params": {
+   "g": "CAMTA2",
+   "D": "AD"
+  },
+  "levers": [
+   2,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene CAMTA2 has evidence for Alzheimer's disease (AD) in at least one reliable QTL dataset, while none of the variants of the Alzheimer's disease (AD) GWAS whose nearest gene is CAMTA2 is a causal SNP of CAMTA2 for Alzheimer's disease (AD)? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H23-2",
+  "level": "H23",
+  "template": "H23",
+  "params": {
+   "g": "ZNF404",
+   "D": "AD"
+  },
+  "levers": [
+   2,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene ZNF404 has evidence for Alzheimer's disease (AD) in at least one reliable QTL dataset, while none of the variants of the Alzheimer's disease (AD) GWAS whose nearest gene is ZNF404 is a causal SNP of ZNF404 for Alzheimer's disease (AD)? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H23-3",
+  "level": "H23",
+  "template": "H23",
+  "params": {
+   "g": "RNF40",
+   "D": "PD"
+  },
+  "levers": [
+   2,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene RNF40 has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset, while none of the variants of the Parkinson's disease (PD) GWAS whose nearest gene is RNF40 is a causal SNP of RNF40 for Parkinson's disease (PD)? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H23-4",
+  "level": "H23",
+  "template": "H23",
+  "params": {
+   "g": "ZNF668",
+   "D": "PD"
+  },
+  "levers": [
+   2,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene ZNF668 has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset, while none of the variants of the Parkinson's disease (PD) GWAS whose nearest gene is ZNF668 is a causal SNP of ZNF668 for Parkinson's disease (PD)? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H23-5",
+  "level": "H23",
+  "template": "H23",
+  "params": {
+   "g": "ADORA2B",
+   "D": "PD"
+  },
+  "levers": [
+   2,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene ADORA2B has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset, while none of the variants of the Parkinson's disease (PD) GWAS whose nearest gene is ADORA2B is a causal SNP of ADORA2B for Parkinson's disease (PD)? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H23-6",
+  "level": "H23",
+  "template": "H23",
+  "params": {
+   "g": "GRIN3B",
+   "D": "AD"
+  },
+  "levers": [
+   2,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that gene GRIN3B has evidence for Alzheimer's disease (AD) in at least one reliable QTL dataset, while none of the variants of the Alzheimer's disease (AD) GWAS whose nearest gene is GRIN3B is a causal SNP of GRIN3B for Alzheimer's disease (AD)? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H23-7",
+  "level": "H23",
+  "template": "H23",
+  "params": {
+   "g": "AP4M1",
+   "D": "AD"
+  },
+  "levers": [
+   2,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that gene AP4M1 has evidence for Alzheimer's disease (AD) in at least one reliable QTL dataset, while none of the variants of the Alzheimer's disease (AD) GWAS whose nearest gene is AP4M1 is a causal SNP of AP4M1 for Alzheimer's disease (AD)? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H24-0",
+  "level": "H24",
+  "template": "H24",
+  "params": {
+   "g": "RP11-707O23.5",
+   "D1": "AD",
+   "D2": "PSP"
+  },
+  "levers": [
+   4,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Is there a brain-tissue QTL dataset that can be trusted and whose SMR test supports gene RP11-707O23.5 as a mediator of Alzheimer's disease (AD) but does not support it as a mediator of progressive supranuclear palsy (PSP)? Give the probability that at least one such dataset exists."
+ },
+ {
+  "id": "H24-1",
+  "level": "H24",
+  "template": "H24",
+  "params": {
+   "g": "LRRC37A",
+   "D1": "AD",
+   "D2": "PSP"
+  },
+  "levers": [
+   4,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Is there a brain-tissue QTL dataset that can be trusted and whose SMR test supports gene LRRC37A as a mediator of Alzheimer's disease (AD) but does not support it as a mediator of progressive supranuclear palsy (PSP)? Give the probability that at least one such dataset exists."
+ },
+ {
+  "id": "H24-2",
+  "level": "H24",
+  "template": "H24",
+  "params": {
+   "g": "APOC1",
+   "D1": "AD",
+   "D2": "LBD"
+  },
+  "levers": [
+   4,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Is there a brain-tissue QTL dataset that can be trusted and whose SMR test supports gene APOC1 as a mediator of Alzheimer's disease (AD) but does not support it as a mediator of Lewy body dementia (LBD)? Give the probability that at least one such dataset exists."
+ },
+ {
+  "id": "H24-3",
+  "level": "H24",
+  "template": "H24",
+  "params": {
+   "g": "LRRC37A4P",
+   "D1": "PD",
+   "D2": "PSP"
+  },
+  "levers": [
+   4,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Is there a brain-tissue QTL dataset that can be trusted and whose SMR test supports gene LRRC37A4P as a mediator of Parkinson's disease (PD) but does not support it as a mediator of progressive supranuclear palsy (PSP)? Give the probability that at least one such dataset exists."
+ },
+ {
+  "id": "H24-4",
+  "level": "H24",
+  "template": "H24",
+  "params": {
+   "g": "CRHR1-IT1",
+   "D1": "PD",
+   "D2": "PSP"
+  },
+  "levers": [
+   4,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Is there a brain-tissue QTL dataset that can be trusted and whose SMR test supports gene CRHR1-IT1 as a mediator of Parkinson's disease (PD) but does not support it as a mediator of progressive supranuclear palsy (PSP)? Give the probability that at least one such dataset exists."
+ },
+ {
+  "id": "H24-5",
+  "level": "H24",
+  "template": "H24",
+  "params": {
+   "g": "CTD-2020K17.1",
+   "D1": "PSP",
+   "D2": "PD"
+  },
+  "levers": [
+   4,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Is there a brain-tissue QTL dataset that can be trusted and whose SMR test supports gene CTD-2020K17.1 as a mediator of progressive supranuclear palsy (PSP) but does not support it as a mediator of Parkinson's disease (PD)? Give the probability that at least one such dataset exists."
+ },
+ {
+  "id": "H24-6",
+  "level": "H24",
+  "template": "H24",
+  "params": {
+   "g": "STX1B",
+   "D1": "PD",
+   "D2": "AD"
+  },
+  "levers": [
+   4,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Is there a brain-tissue QTL dataset that can be trusted and whose SMR test supports gene STX1B as a mediator of Parkinson's disease (PD) but does not support it as a mediator of Alzheimer's disease (AD)? Give the probability that at least one such dataset exists."
+ },
+ {
+  "id": "H24-7",
+  "level": "H24",
+  "template": "H24",
+  "params": {
+   "g": "SPPL2A",
+   "D1": "AD",
+   "D2": "PD"
+  },
+  "levers": [
+   4,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Is there a brain-tissue QTL dataset that can be trusted and whose SMR test supports gene SPPL2A as a mediator of Alzheimer's disease (AD) but does not support it as a mediator of Parkinson's disease (PD)? Give the probability that at least one such dataset exists."
+ },
+ {
+  "id": "H25-0",
+  "level": "H25",
+  "template": "H25",
+  "params": {
+   "x": "Belinostat",
+   "H": "Neoplasms"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Belinostat succeeds for at least one of its indications under 'Neoplasms' and for none of its indications that are not under 'Neoplasms'? (A heading is under 'Neoplasms' if it is 'Neoplasms' itself or can be reached from 'Neoplasms' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H25-1",
+  "level": "H25",
+  "template": "H25",
+  "params": {
+   "x": "Vibegron",
+   "H": "Female Urogenital Diseases"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Vibegron succeeds for at least one of its indications under 'Female Urogenital Diseases' and for none of its indications that are not under 'Female Urogenital Diseases'? (A heading is under 'Female Urogenital Diseases' if it is 'Female Urogenital Diseases' itself or can be reached from 'Female Urogenital Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H25-2",
+  "level": "H25",
+  "template": "H25",
+  "params": {
+   "x": "Dabigatran Etexilate Mesylate",
+   "H": "Cardiovascular Diseases"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Dabigatran Etexilate Mesylate succeeds for at least one of its indications under 'Cardiovascular Diseases' and for none of its indications that are not under 'Cardiovascular Diseases'? (A heading is under 'Cardiovascular Diseases' if it is 'Cardiovascular Diseases' itself or can be reached from 'Cardiovascular Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H25-3",
+  "level": "H25",
+  "template": "H25",
+  "params": {
+   "x": "Ibandronate Sodium",
+   "H": "Bone Diseases"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Ibandronate Sodium succeeds for at least one of its indications under 'Bone Diseases' and for none of its indications that are not under 'Bone Diseases'? (A heading is under 'Bone Diseases' if it is 'Bone Diseases' itself or can be reached from 'Bone Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H25-4",
+  "level": "H25",
+  "template": "H25",
+  "params": {
+   "x": "Levoketoconazole",
+   "H": "Adrenocortical Hyperfunction"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Levoketoconazole succeeds for at least one of its indications under 'Adrenocortical Hyperfunction' and for none of its indications that are not under 'Adrenocortical Hyperfunction'? (A heading is under 'Adrenocortical Hyperfunction' if it is 'Adrenocortical Hyperfunction' itself or can be reached from 'Adrenocortical Hyperfunction' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H25-5",
+  "level": "H25",
+  "template": "H25",
+  "params": {
+   "x": "Ibandronate Sodium",
+   "H": "Osteoporosis"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Ibandronate Sodium succeeds for at least one of its indications under 'Osteoporosis' and for none of its indications that are not under 'Osteoporosis'? (A heading is under 'Osteoporosis' if it is 'Osteoporosis' itself or can be reached from 'Osteoporosis' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H25-6",
+  "level": "H25",
+  "template": "H25",
+  "params": {
+   "x": "Amifampridine Phosphate",
+   "H": "Immune System Diseases"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Amifampridine Phosphate succeeds for at least one of its indications under 'Immune System Diseases' and for none of its indications that are not under 'Immune System Diseases'? (A heading is under 'Immune System Diseases' if it is 'Immune System Diseases' itself or can be reached from 'Immune System Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H25-7",
+  "level": "H25",
+  "template": "H25",
+  "params": {
+   "x": "Varenicline Tartrate",
+   "H": "Substance-Related Disorders"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Varenicline Tartrate succeeds for at least one of its indications under 'Substance-Related Disorders' and for none of its indications that are not under 'Substance-Related Disorders'? (A heading is under 'Substance-Related Disorders' if it is 'Substance-Related Disorders' itself or can be reached from 'Substance-Related Disorders' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H26-0",
+  "level": "H26",
+  "template": "H26",
+  "params": {
+   "H": "Necrosis",
+   "k": 24
+  },
+  "levers": [
+   2,
+   3
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 24 different drugs each succeed for at least one indication under 'Necrosis'? (A heading is under 'Necrosis' if it is 'Necrosis' itself or can be reached from 'Necrosis' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H26-1",
+  "level": "H26",
+  "template": "H26",
+  "params": {
+   "H": "Fibrosis",
+   "k": 23
+  },
+  "levers": [
+   2,
+   3
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 23 different drugs each succeed for at least one indication under 'Fibrosis'? (A heading is under 'Fibrosis' if it is 'Fibrosis' itself or can be reached from 'Fibrosis' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H26-2",
+  "level": "H26",
+  "template": "H26",
+  "params": {
+   "H": "Bipolar and Related Disorders",
+   "k": 20
+  },
+  "levers": [
+   2,
+   3
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 20 different drugs each succeed for at least one indication under 'Bipolar and Related Disorders'? (A heading is under 'Bipolar and Related Disorders' if it is 'Bipolar and Related Disorders' itself or can be reached from 'Bipolar and Related Disorders' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H26-3",
+  "level": "H26",
+  "template": "H26",
+  "params": {
+   "H": "Bone Diseases, Metabolic",
+   "k": 11
+  },
+  "levers": [
+   2,
+   3
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 11 different drugs each succeed for at least one indication under 'Bone Diseases, Metabolic'? (A heading is under 'Bone Diseases, Metabolic' if it is 'Bone Diseases, Metabolic' itself or can be reached from 'Bone Diseases, Metabolic' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H26-4",
+  "level": "H26",
+  "template": "H26",
+  "params": {
+   "H": "Infarction",
+   "k": 24
+  },
+  "levers": [
+   2,
+   3
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 24 different drugs each succeed for at least one indication under 'Infarction'? (A heading is under 'Infarction' if it is 'Infarction' itself or can be reached from 'Infarction' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H26-5",
+  "level": "H26",
+  "template": "H26",
+  "params": {
+   "H": "Neuralgia",
+   "k": 19
+  },
+  "levers": [
+   2,
+   3
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least 19 different drugs each succeed for at least one indication under 'Neuralgia'? (A heading is under 'Neuralgia' if it is 'Neuralgia' itself or can be reached from 'Neuralgia' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H26-6",
+  "level": "H26",
+  "template": "H26",
+  "params": {
+   "H": "Nephritis",
+   "k": 7
+  },
+  "levers": [
+   2,
+   3
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that at least 7 different drugs each succeed for at least one indication under 'Nephritis'? (A heading is under 'Nephritis' if it is 'Nephritis' itself or can be reached from 'Nephritis' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H26-7",
+  "level": "H26",
+  "template": "H26",
+  "params": {
+   "H": "Diabetic Neuropathies",
+   "k": 11
+  },
+  "levers": [
+   2,
+   3
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that at least 11 different drugs each succeed for at least one indication under 'Diabetic Neuropathies'? (A heading is under 'Diabetic Neuropathies' if it is 'Diabetic Neuropathies' itself or can be reached from 'Diabetic Neuropathies' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H27-0",
+  "level": "H27",
+  "template": "H27",
+  "params": {
+   "x": "Ondansetron",
+   "A": "Pathological Conditions, Signs and Symptoms",
+   "B": "Urogenital Diseases"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Ondansetron succeeds for strictly more of its indications under 'Pathological Conditions, Signs and Symptoms' than of its indications under 'Urogenital Diseases'? An indication under both headings counts for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H27-1",
+  "level": "H27",
+  "template": "H27",
+  "params": {
+   "x": "Dexmedetomidine",
+   "A": "Respiratory Tract Diseases",
+   "B": "Sleep Wake Disorders"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Dexmedetomidine succeeds for strictly more of its indications under 'Respiratory Tract Diseases' than of its indications under 'Sleep Wake Disorders'? An indication under both headings counts for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H27-2",
+  "level": "H27",
+  "template": "H27",
+  "params": {
+   "x": "Propofol",
+   "A": "Infections",
+   "B": "Pathologic Processes"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Propofol succeeds for strictly more of its indications under 'Infections' than of its indications under 'Pathologic Processes'? An indication under both headings counts for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H27-3",
+  "level": "H27",
+  "template": "H27",
+  "params": {
+   "x": "Cabozantinib",
+   "A": "Neoplasms, Connective and Soft Tissue",
+   "B": "Digestive System Diseases"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Cabozantinib succeeds for strictly more of its indications under 'Neoplasms, Connective and Soft Tissue' than of its indications under 'Digestive System Diseases'? An indication under both headings counts for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H27-4",
+  "level": "H27",
+  "template": "H27",
+  "params": {
+   "x": "Cyclosporine",
+   "A": "Neoplasms, Germ Cell and Embryonal",
+   "B": "Genetic Diseases, Inborn"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Cyclosporine succeeds for strictly more of its indications under 'Neoplasms, Germ Cell and Embryonal' than of its indications under 'Genetic Diseases, Inborn'? An indication under both headings counts for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H27-5",
+  "level": "H27",
+  "template": "H27",
+  "params": {
+   "x": "Pomalidomide",
+   "A": "Lymphatic Diseases",
+   "B": "Herpesviridae Infections"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Pomalidomide succeeds for strictly more of its indications under 'Lymphatic Diseases' than of its indications under 'Herpesviridae Infections'? An indication under both headings counts for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H27-6",
+  "level": "H27",
+  "template": "H27",
+  "params": {
+   "x": "Clobetasol Propionate",
+   "A": "Stomatognathic Diseases",
+   "B": "Lichenoid Eruptions"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Clobetasol Propionate succeeds for strictly more of its indications under 'Stomatognathic Diseases' than of its indications under 'Lichenoid Eruptions'? An indication under both headings counts for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H27-7",
+  "level": "H27",
+  "template": "H27",
+  "params": {
+   "x": "Irinotecan Hydrochloride",
+   "A": "Virus Diseases",
+   "B": "Immune System Diseases"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that the drug Irinotecan Hydrochloride succeeds for strictly more of its indications under 'Virus Diseases' than of its indications under 'Immune System Diseases'? An indication under both headings counts for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H28-0",
+  "level": "H28",
+  "template": "H28",
+  "params": {
+   "x": "Midazolam",
+   "H": "Hernia, Abdominal"
+  },
+  "levers": [
+   3,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that at least one drug succeeds for at least one indication under 'Hernia, Abdominal', what is the probability that the drug Midazolam succeeds for at least one indication under 'Hernia, Abdominal'? (A heading is under 'Hernia, Abdominal' if it is 'Hernia, Abdominal' itself or can be reached from 'Hernia, Abdominal' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H28-1",
+  "level": "H28",
+  "template": "H28",
+  "params": {
+   "x": "Clobetasol Propionate",
+   "H": "Vulvar Diseases"
+  },
+  "levers": [
+   3,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that at least one drug succeeds for at least one indication under 'Vulvar Diseases', what is the probability that the drug Clobetasol Propionate succeeds for at least one indication under 'Vulvar Diseases'? (A heading is under 'Vulvar Diseases' if it is 'Vulvar Diseases' itself or can be reached from 'Vulvar Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H28-2",
+  "level": "H28",
+  "template": "H28",
+  "params": {
+   "x": "Ribavirin",
+   "H": "Flavivirus Infections"
+  },
+  "levers": [
+   3,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that at least one drug succeeds for at least one indication under 'Flavivirus Infections', what is the probability that the drug Ribavirin succeeds for at least one indication under 'Flavivirus Infections'? (A heading is under 'Flavivirus Infections' if it is 'Flavivirus Infections' itself or can be reached from 'Flavivirus Infections' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H28-3",
+  "level": "H28",
+  "template": "H28",
+  "params": {
+   "x": "Cabozantinib",
+   "H": "Adrenal Gland Neoplasms"
+  },
+  "levers": [
+   3,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that at least one drug succeeds for at least one indication under 'Adrenal Gland Neoplasms', what is the probability that the drug Cabozantinib succeeds for at least one indication under 'Adrenal Gland Neoplasms'? (A heading is under 'Adrenal Gland Neoplasms' if it is 'Adrenal Gland Neoplasms' itself or can be reached from 'Adrenal Gland Neoplasms' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H28-4",
+  "level": "H28",
+  "template": "H28",
+  "params": {
+   "x": "Methotrexate",
+   "H": "Vasculitis, Central Nervous System"
+  },
+  "levers": [
+   3,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that at least one drug succeeds for at least one indication under 'Vasculitis, Central Nervous System', what is the probability that the drug Methotrexate succeeds for at least one indication under 'Vasculitis, Central Nervous System'? (A heading is under 'Vasculitis, Central Nervous System' if it is 'Vasculitis, Central Nervous System' itself or can be reached from 'Vasculitis, Central Nervous System' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H28-5",
+  "level": "H28",
+  "template": "H28",
+  "params": {
+   "x": "Pantoprazole Sodium",
+   "H": "Hypoalphalipoproteinemias"
+  },
+  "levers": [
+   3,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that at least one drug succeeds for at least one indication under 'Hypoalphalipoproteinemias', what is the probability that the drug Pantoprazole Sodium succeeds for at least one indication under 'Hypoalphalipoproteinemias'? (A heading is under 'Hypoalphalipoproteinemias' if it is 'Hypoalphalipoproteinemias' itself or can be reached from 'Hypoalphalipoproteinemias' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H28-6",
+  "level": "H28",
+  "template": "H28",
+  "params": {
+   "x": "Liraglutide",
+   "H": "Enteritis"
+  },
+  "levers": [
+   3,
+   5
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Given that at least one drug succeeds for at least one indication under 'Enteritis', what is the probability that the drug Liraglutide succeeds for at least one indication under 'Enteritis'? (A heading is under 'Enteritis' if it is 'Enteritis' itself or can be reached from 'Enteritis' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H28-7",
+  "level": "H28",
+  "template": "H28",
+  "params": {
+   "x": "Fluorouracil",
+   "H": "Polyomavirus Infections"
+  },
+  "levers": [
+   3,
+   5
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Given that at least one drug succeeds for at least one indication under 'Polyomavirus Infections', what is the probability that the drug Fluorouracil succeeds for at least one indication under 'Polyomavirus Infections'? (A heading is under 'Polyomavirus Infections' if it is 'Polyomavirus Infections' itself or can be reached from 'Polyomavirus Infections' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H29-0",
+  "level": "H29",
+  "template": "H29",
+  "params": {
+   "g": "PRSS36",
+   "D1": "AD",
+   "D2": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene PRSS36 has evidence for Alzheimer's disease (AD) in some reliable QTL dataset and evidence for Parkinson's disease (PD) in some reliable QTL dataset, but no single reliable QTL dataset provides evidence for PRSS36 for both Alzheimer's disease (AD) and Parkinson's disease (PD)?"
+ },
+ {
+  "id": "H29-1",
+  "level": "H29",
+  "template": "H29",
+  "params": {
+   "g": "ZNF391",
+   "D1": "ALS",
+   "D2": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene ZNF391 has evidence for amyotrophic lateral sclerosis (ALS) in some reliable QTL dataset and evidence for Parkinson's disease (PD) in some reliable QTL dataset, but no single reliable QTL dataset provides evidence for ZNF391 for both amyotrophic lateral sclerosis (ALS) and Parkinson's disease (PD)?"
+ },
+ {
+  "id": "H29-2",
+  "level": "H29",
+  "template": "H29",
+  "params": {
+   "g": "GAK",
+   "D1": "AD",
+   "D2": "LBD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene GAK has evidence for Alzheimer's disease (AD) in some reliable QTL dataset and evidence for Lewy body dementia (LBD) in some reliable QTL dataset, but no single reliable QTL dataset provides evidence for GAK for both Alzheimer's disease (AD) and Lewy body dementia (LBD)?"
+ },
+ {
+  "id": "H29-3",
+  "level": "H29",
+  "template": "H29",
+  "params": {
+   "g": "YPEL3",
+   "D1": "AD",
+   "D2": "LBD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene YPEL3 has evidence for Alzheimer's disease (AD) in some reliable QTL dataset and evidence for Lewy body dementia (LBD) in some reliable QTL dataset, but no single reliable QTL dataset provides evidence for YPEL3 for both Alzheimer's disease (AD) and Lewy body dementia (LBD)?"
+ },
+ {
+  "id": "H29-4",
+  "level": "H29",
+  "template": "H29",
+  "params": {
+   "g": "NSF",
+   "D1": "PD",
+   "D2": "PSP"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene NSF has evidence for Parkinson's disease (PD) in some reliable QTL dataset and evidence for progressive supranuclear palsy (PSP) in some reliable QTL dataset, but no single reliable QTL dataset provides evidence for NSF for both Parkinson's disease (PD) and progressive supranuclear palsy (PSP)?"
+ },
+ {
+  "id": "H29-5",
+  "level": "H29",
+  "template": "H29",
+  "params": {
+   "g": "LAMTOR4",
+   "D1": "AD",
+   "D2": "PSP"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene LAMTOR4 has evidence for Alzheimer's disease (AD) in some reliable QTL dataset and evidence for progressive supranuclear palsy (PSP) in some reliable QTL dataset, but no single reliable QTL dataset provides evidence for LAMTOR4 for both Alzheimer's disease (AD) and progressive supranuclear palsy (PSP)?"
+ },
+ {
+  "id": "H29-6",
+  "level": "H29",
+  "template": "H29",
+  "params": {
+   "g": "WNT3",
+   "D1": "AD",
+   "D2": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that gene WNT3 has evidence for Alzheimer's disease (AD) in some reliable QTL dataset and evidence for Parkinson's disease (PD) in some reliable QTL dataset, but no single reliable QTL dataset provides evidence for WNT3 for both Alzheimer's disease (AD) and Parkinson's disease (PD)?"
+ },
+ {
+  "id": "H29-7",
+  "level": "H29",
+  "template": "H29",
+  "params": {
+   "g": "SRCAP",
+   "D1": "LBD",
+   "D2": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that gene SRCAP has evidence for Lewy body dementia (LBD) in some reliable QTL dataset and evidence for Parkinson's disease (PD) in some reliable QTL dataset, but no single reliable QTL dataset provides evidence for SRCAP for both Lewy body dementia (LBD) and Parkinson's disease (PD)?"
+ },
+ {
+  "id": "H30-0",
+  "level": "H30",
+  "template": "H30",
+  "params": {
+   "g": "WNT3"
+  },
+  "levers": [
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene WNT3 has strictly more causal SNPs for Alzheimer's disease (AD) than causal SNPs for Parkinson's disease (PD)? For each disease, count the variants of that disease's GWAS whose nearest gene is WNT3 and that are causal SNPs of WNT3 for that disease. (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H30-1",
+  "level": "H30",
+  "template": "H30",
+  "params": {
+   "g": "CPLX1"
+  },
+  "levers": [
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene CPLX1 has strictly more causal SNPs for Alzheimer's disease (AD) than causal SNPs for Parkinson's disease (PD)? For each disease, count the variants of that disease's GWAS whose nearest gene is CPLX1 and that are causal SNPs of CPLX1 for that disease. (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H30-2",
+  "level": "H30",
+  "template": "H30",
+  "params": {
+   "g": "SLC26A1"
+  },
+  "levers": [
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene SLC26A1 has strictly more causal SNPs for Alzheimer's disease (AD) than causal SNPs for Parkinson's disease (PD)? For each disease, count the variants of that disease's GWAS whose nearest gene is SLC26A1 and that are causal SNPs of SLC26A1 for that disease. (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H30-3",
+  "level": "H30",
+  "template": "H30",
+  "params": {
+   "g": "KANSL1-AS1"
+  },
+  "levers": [
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene KANSL1-AS1 has strictly more causal SNPs for Alzheimer's disease (AD) than causal SNPs for Parkinson's disease (PD)? For each disease, count the variants of that disease's GWAS whose nearest gene is KANSL1-AS1 and that are causal SNPs of KANSL1-AS1 for that disease. (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H30-4",
+  "level": "H30",
+  "template": "H30",
+  "params": {
+   "g": "LRRC37A4P"
+  },
+  "levers": [
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene LRRC37A4P has strictly more causal SNPs for Alzheimer's disease (AD) than causal SNPs for Parkinson's disease (PD)? For each disease, count the variants of that disease's GWAS whose nearest gene is LRRC37A4P and that are causal SNPs of LRRC37A4P for that disease. (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H30-5",
+  "level": "H30",
+  "template": "H30",
+  "params": {
+   "g": "SPPL2C"
+  },
+  "levers": [
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene SPPL2C has strictly more causal SNPs for Alzheimer's disease (AD) than causal SNPs for Parkinson's disease (PD)? For each disease, count the variants of that disease's GWAS whose nearest gene is SPPL2C and that are causal SNPs of SPPL2C for that disease. (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H30-6",
+  "level": "H30",
+  "template": "H30",
+  "params": {
+   "g": "FBXO33"
+  },
+  "levers": [
+   6
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that gene FBXO33 has strictly more causal SNPs for Alzheimer's disease (AD) than causal SNPs for Parkinson's disease (PD)? For each disease, count the variants of that disease's GWAS whose nearest gene is FBXO33 and that are causal SNPs of FBXO33 for that disease. (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H30-7",
+  "level": "H30",
+  "template": "H30",
+  "params": {
+   "g": "VKORC1"
+  },
+  "levers": [
+   6
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that gene VKORC1 has strictly more causal SNPs for Alzheimer's disease (AD) than causal SNPs for Parkinson's disease (PD)? For each disease, count the variants of that disease's GWAS whose nearest gene is VKORC1 and that are causal SNPs of VKORC1 for that disease. (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H31-0",
+  "level": "H31",
+  "template": "H31",
+  "params": {
+   "g": "MAP4K4",
+   "D": "PD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "For gene MAP4K4 and Parkinson's disease (PD), count on one side the trustworthy QTL datasets whose SMR test supports MAP4K4 as a mediator of Parkinson's disease (PD), and on the other side the variants of the Parkinson's disease (PD) GWAS that lie nearest to MAP4K4 and are truly causal variants of MAP4K4 for Parkinson's disease (PD). How likely is it that the first count is strictly larger than the second? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H31-1",
+  "level": "H31",
+  "template": "H31",
+  "params": {
+   "g": "ADAM15",
+   "D": "PD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "For gene ADAM15 and Parkinson's disease (PD), count on one side the trustworthy QTL datasets whose SMR test supports ADAM15 as a mediator of Parkinson's disease (PD), and on the other side the variants of the Parkinson's disease (PD) GWAS that lie nearest to ADAM15 and are truly causal variants of ADAM15 for Parkinson's disease (PD). How likely is it that the first count is strictly larger than the second? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H31-2",
+  "level": "H31",
+  "template": "H31",
+  "params": {
+   "g": "TMEM175",
+   "D": "PD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "For gene TMEM175 and Parkinson's disease (PD), count on one side the trustworthy QTL datasets whose SMR test supports TMEM175 as a mediator of Parkinson's disease (PD), and on the other side the variants of the Parkinson's disease (PD) GWAS that lie nearest to TMEM175 and are truly causal variants of TMEM175 for Parkinson's disease (PD). How likely is it that the first count is strictly larger than the second? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H31-3",
+  "level": "H31",
+  "template": "H31",
+  "params": {
+   "g": "FAM157C",
+   "D": "AD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "For gene FAM157C and Alzheimer's disease (AD), count on one side the trustworthy QTL datasets whose SMR test supports FAM157C as a mediator of Alzheimer's disease (AD), and on the other side the variants of the Alzheimer's disease (AD) GWAS that lie nearest to FAM157C and are truly causal variants of FAM157C for Alzheimer's disease (AD). How likely is it that the first count is strictly larger than the second? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H31-4",
+  "level": "H31",
+  "template": "H31",
+  "params": {
+   "g": "IDUA",
+   "D": "AD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "For gene IDUA and Alzheimer's disease (AD), count on one side the trustworthy QTL datasets whose SMR test supports IDUA as a mediator of Alzheimer's disease (AD), and on the other side the variants of the Alzheimer's disease (AD) GWAS that lie nearest to IDUA and are truly causal variants of IDUA for Alzheimer's disease (AD). How likely is it that the first count is strictly larger than the second? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H31-5",
+  "level": "H31",
+  "template": "H31",
+  "params": {
+   "g": "COPS6",
+   "D": "AD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "For gene COPS6 and Alzheimer's disease (AD), count on one side the trustworthy QTL datasets whose SMR test supports COPS6 as a mediator of Alzheimer's disease (AD), and on the other side the variants of the Alzheimer's disease (AD) GWAS that lie nearest to COPS6 and are truly causal variants of COPS6 for Alzheimer's disease (AD). How likely is it that the first count is strictly larger than the second? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H31-6",
+  "level": "H31",
+  "template": "H31",
+  "params": {
+   "g": "DGKQ",
+   "D": "AD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "For gene DGKQ and Alzheimer's disease (AD), count on one side the trustworthy QTL datasets whose SMR test supports DGKQ as a mediator of Alzheimer's disease (AD), and on the other side the variants of the Alzheimer's disease (AD) GWAS that lie nearest to DGKQ and are truly causal variants of DGKQ for Alzheimer's disease (AD). How likely is it that the first count is strictly larger than the second? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H31-7",
+  "level": "H31",
+  "template": "H31",
+  "params": {
+   "g": "FGFRL1",
+   "D": "PD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "For gene FGFRL1 and Parkinson's disease (PD), count on one side the trustworthy QTL datasets whose SMR test supports FGFRL1 as a mediator of Parkinson's disease (PD), and on the other side the variants of the Parkinson's disease (PD) GWAS that lie nearest to FGFRL1 and are truly causal variants of FGFRL1 for Parkinson's disease (PD). How likely is it that the first count is strictly larger than the second? (Some variants lie between two genes and have both as nearest genes; such a variant counts for each of the two.)"
+ },
+ {
+  "id": "H32-0",
+  "level": "H32",
+  "template": "H32",
+  "params": {
+   "g": "SPATA2",
+   "D": "ALS"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Split the QTL datasets into those of brain tissue and those of any other tissue. How likely is it that the trustworthy non-brain datasets whose SMR test supports gene SPATA2 as a mediator of amyotrophic lateral sclerosis (ALS) are at least as many as the trustworthy brain datasets that do so? (Both numbers may be zero.)"
+ },
+ {
+  "id": "H32-1",
+  "level": "H32",
+  "template": "H32",
+  "params": {
+   "g": "ZKSCAN1",
+   "D": "AD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Split the QTL datasets into those of brain tissue and those of any other tissue. How likely is it that the trustworthy non-brain datasets whose SMR test supports gene ZKSCAN1 as a mediator of Alzheimer's disease (AD) are at least as many as the trustworthy brain datasets that do so? (Both numbers may be zero.)"
+ },
+ {
+  "id": "H32-2",
+  "level": "H32",
+  "template": "H32",
+  "params": {
+   "g": "ZNF155",
+   "D": "AD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Split the QTL datasets into those of brain tissue and those of any other tissue. How likely is it that the trustworthy non-brain datasets whose SMR test supports gene ZNF155 as a mediator of Alzheimer's disease (AD) are at least as many as the trustworthy brain datasets that do so? (Both numbers may be zero.)"
+ },
+ {
+  "id": "H32-3",
+  "level": "H32",
+  "template": "H32",
+  "params": {
+   "g": "C6orf89",
+   "D": "FTD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Split the QTL datasets into those of brain tissue and those of any other tissue. How likely is it that the trustworthy non-brain datasets whose SMR test supports gene C6orf89 as a mediator of frontotemporal dementia (FTD) are at least as many as the trustworthy brain datasets that do so? (Both numbers may be zero.)"
+ },
+ {
+  "id": "H32-4",
+  "level": "H32",
+  "template": "H32",
+  "params": {
+   "g": "PIGL",
+   "D": "PD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Split the QTL datasets into those of brain tissue and those of any other tissue. How likely is it that the trustworthy non-brain datasets whose SMR test supports gene PIGL as a mediator of Parkinson's disease (PD) are at least as many as the trustworthy brain datasets that do so? (Both numbers may be zero.)"
+ },
+ {
+  "id": "H32-5",
+  "level": "H32",
+  "template": "H32",
+  "params": {
+   "g": "GEMIN7",
+   "D": "AD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Split the QTL datasets into those of brain tissue and those of any other tissue. How likely is it that the trustworthy non-brain datasets whose SMR test supports gene GEMIN7 as a mediator of Alzheimer's disease (AD) are at least as many as the trustworthy brain datasets that do so? (Both numbers may be zero.)"
+ },
+ {
+  "id": "H32-6",
+  "level": "H32",
+  "template": "H32",
+  "params": {
+   "g": "YPEL3",
+   "D": "LBD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Split the QTL datasets into those of brain tissue and those of any other tissue. How likely is it that the trustworthy non-brain datasets whose SMR test supports gene YPEL3 as a mediator of Lewy body dementia (LBD) are at least as many as the trustworthy brain datasets that do so? (Both numbers may be zero.)"
+ },
+ {
+  "id": "H32-7",
+  "level": "H32",
+  "template": "H32",
+  "params": {
+   "g": "PRKRIP1",
+   "D": "AD"
+  },
+  "levers": [
+   6,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Split the QTL datasets into those of brain tissue and those of any other tissue. How likely is it that the trustworthy non-brain datasets whose SMR test supports gene PRKRIP1 as a mediator of Alzheimer's disease (AD) are at least as many as the trustworthy brain datasets that do so? (Both numbers may be zero.)"
+ },
+ {
+  "id": "H33-0",
+  "level": "H33",
+  "template": "H33",
+  "params": {
+   "g": "WDR90",
+   "D": "ALS"
+  },
+  "levers": [
+   4,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene WDR90 has evidence for amyotrophic lateral sclerosis (ALS) in exactly one reliable QTL dataset, what is the probability that this dataset is a QTL dataset of brain tissue?"
+ },
+ {
+  "id": "H33-1",
+  "level": "H33",
+  "template": "H33",
+  "params": {
+   "g": "ADAT3",
+   "D": "AD"
+  },
+  "levers": [
+   4,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene ADAT3 has evidence for Alzheimer's disease (AD) in exactly one reliable QTL dataset, what is the probability that this dataset is a QTL dataset of brain tissue?"
+ },
+ {
+  "id": "H33-2",
+  "level": "H33",
+  "template": "H33",
+  "params": {
+   "g": "LSG1",
+   "D": "FTD"
+  },
+  "levers": [
+   4,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene LSG1 has evidence for frontotemporal dementia (FTD) in exactly one reliable QTL dataset, what is the probability that this dataset is a QTL dataset of brain tissue?"
+ },
+ {
+  "id": "H33-3",
+  "level": "H33",
+  "template": "H33",
+  "params": {
+   "g": "APOE",
+   "D": "LBD"
+  },
+  "levers": [
+   4,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene APOE has evidence for Lewy body dementia (LBD) in exactly one reliable QTL dataset, what is the probability that this dataset is a QTL dataset of brain tissue?"
+ },
+ {
+  "id": "H33-4",
+  "level": "H33",
+  "template": "H33",
+  "params": {
+   "g": "NSF",
+   "D": "PSP"
+  },
+  "levers": [
+   4,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene NSF has evidence for progressive supranuclear palsy (PSP) in exactly one reliable QTL dataset, what is the probability that this dataset is a QTL dataset of brain tissue?"
+ },
+ {
+  "id": "H33-5",
+  "level": "H33",
+  "template": "H33",
+  "params": {
+   "g": "ICAM3",
+   "D": "LBD"
+  },
+  "levers": [
+   4,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene ICAM3 has evidence for Lewy body dementia (LBD) in exactly one reliable QTL dataset, what is the probability that this dataset is a QTL dataset of brain tissue?"
+ },
+ {
+  "id": "H33-6",
+  "level": "H33",
+  "template": "H33",
+  "params": {
+   "g": "RPSA",
+   "D": "PSP"
+  },
+  "levers": [
+   4,
+   5
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Given that gene RPSA has evidence for progressive supranuclear palsy (PSP) in exactly one reliable QTL dataset, what is the probability that this dataset is a QTL dataset of brain tissue?"
+ },
+ {
+  "id": "H33-7",
+  "level": "H33",
+  "template": "H33",
+  "params": {
+   "g": "KAT8",
+   "D": "LBD"
+  },
+  "levers": [
+   4,
+   5
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Given that gene KAT8 has evidence for Lewy body dementia (LBD) in exactly one reliable QTL dataset, what is the probability that this dataset is a QTL dataset of brain tissue?"
+ },
+ {
+  "id": "H34-0",
+  "level": "H34",
+  "template": "H34",
+  "params": {
+   "g": "WHAMM",
+   "D": "ALS"
+  },
+  "levers": [
+   4,
+   5,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Suppose we learn that no trustworthy blood-tissue QTL dataset supports gene WHAMM as a mediator of amyotrophic lateral sclerosis (ALS). In light of that, how likely is it that some trustworthy QTL dataset, of any tissue, does support it?"
+ },
+ {
+  "id": "H34-1",
+  "level": "H34",
+  "template": "H34",
+  "params": {
+   "g": "PLOD2",
+   "D": "ALS"
+  },
+  "levers": [
+   4,
+   5,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Suppose we learn that no trustworthy blood-tissue QTL dataset supports gene PLOD2 as a mediator of amyotrophic lateral sclerosis (ALS). In light of that, how likely is it that some trustworthy QTL dataset, of any tissue, does support it?"
+ },
+ {
+  "id": "H34-2",
+  "level": "H34",
+  "template": "H34",
+  "params": {
+   "g": "PDHB",
+   "D": "PD"
+  },
+  "levers": [
+   4,
+   5,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Suppose we learn that no trustworthy blood-tissue QTL dataset supports gene PDHB as a mediator of Parkinson's disease (PD). In light of that, how likely is it that some trustworthy QTL dataset, of any tissue, does support it?"
+ },
+ {
+  "id": "H34-3",
+  "level": "H34",
+  "template": "H34",
+  "params": {
+   "g": "STX6",
+   "D": "PSP"
+  },
+  "levers": [
+   4,
+   5,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Suppose we learn that no trustworthy blood-tissue QTL dataset supports gene STX6 as a mediator of progressive supranuclear palsy (PSP). In light of that, how likely is it that some trustworthy QTL dataset, of any tissue, does support it?"
+ },
+ {
+  "id": "H34-4",
+  "level": "H34",
+  "template": "H34",
+  "params": {
+   "g": "C16orf93",
+   "D": "AD"
+  },
+  "levers": [
+   4,
+   5,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Suppose we learn that no trustworthy blood-tissue QTL dataset supports gene C16orf93 as a mediator of Alzheimer's disease (AD). In light of that, how likely is it that some trustworthy QTL dataset, of any tissue, does support it?"
+ },
+ {
+  "id": "H34-5",
+  "level": "H34",
+  "template": "H34",
+  "params": {
+   "g": "KRTCAP3",
+   "D": "PD"
+  },
+  "levers": [
+   4,
+   5,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Suppose we learn that no trustworthy blood-tissue QTL dataset supports gene KRTCAP3 as a mediator of Parkinson's disease (PD). In light of that, how likely is it that some trustworthy QTL dataset, of any tissue, does support it?"
+ },
+ {
+  "id": "H34-6",
+  "level": "H34",
+  "template": "H34",
+  "params": {
+   "g": "GOLGA8O",
+   "D": "LBD"
+  },
+  "levers": [
+   4,
+   5,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Suppose we learn that no trustworthy blood-tissue QTL dataset supports gene GOLGA8O as a mediator of Lewy body dementia (LBD). In light of that, how likely is it that some trustworthy QTL dataset, of any tissue, does support it?"
+ },
+ {
+  "id": "H34-7",
+  "level": "H34",
+  "template": "H34",
+  "params": {
+   "g": "YPEL3",
+   "D": "LBD"
+  },
+  "levers": [
+   4,
+   5,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Suppose we learn that no trustworthy blood-tissue QTL dataset supports gene YPEL3 as a mediator of Lewy body dementia (LBD). In light of that, how likely is it that some trustworthy QTL dataset, of any tissue, does support it?"
+ },
+ {
+  "id": "H35-0",
+  "level": "H35",
+  "template": "H35",
+  "params": {
+   "g": "GALNT6",
+   "D": "AD",
+   "ds": "multiancestry"
+  },
+  "levers": [
+   2,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene GALNT6 has evidence for Alzheimer's disease (AD) in at least two reliable QTL datasets, what is the probability that the dataset 'multiancestry' is reliable and is one of the datasets providing that evidence?"
+ },
+ {
+  "id": "H35-1",
+  "level": "H35",
+  "template": "H35",
+  "params": {
+   "g": "KAT8",
+   "D": "AD",
+   "ds": "Cortex_metaBrain"
+  },
+  "levers": [
+   2,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene KAT8 has evidence for Alzheimer's disease (AD) in at least two reliable QTL datasets, what is the probability that the dataset 'Cortex_metaBrain' is reliable and is one of the datasets providing that evidence?"
+ },
+ {
+  "id": "H35-2",
+  "level": "H35",
+  "template": "H35",
+  "params": {
+   "g": "LACTB",
+   "D": "AD",
+   "ds": "Muscle_Skeletal"
+  },
+  "levers": [
+   2,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene LACTB has evidence for Alzheimer's disease (AD) in at least two reliable QTL datasets, what is the probability that the dataset 'Muscle_Skeletal' is reliable and is one of the datasets providing that evidence?"
+ },
+ {
+  "id": "H35-3",
+  "level": "H35",
+  "template": "H35",
+  "params": {
+   "g": "LRRC37A",
+   "D": "PD",
+   "ds": "Brain_Frontal_Cortex_BA9"
+  },
+  "levers": [
+   2,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene LRRC37A has evidence for Parkinson's disease (PD) in at least two reliable QTL datasets, what is the probability that the dataset 'Brain_Frontal_Cortex_BA9' is reliable and is one of the datasets providing that evidence?"
+ },
+ {
+  "id": "H35-4",
+  "level": "H35",
+  "template": "H35",
+  "params": {
+   "g": "SCFD1",
+   "D": "ALS",
+   "ds": "psychEncode_prefrontal_cortex"
+  },
+  "levers": [
+   2,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene SCFD1 has evidence for amyotrophic lateral sclerosis (ALS) in at least two reliable QTL datasets, what is the probability that the dataset 'psychEncode_prefrontal_cortex' is reliable and is one of the datasets providing that evidence?"
+ },
+ {
+  "id": "H35-5",
+  "level": "H35",
+  "template": "H35",
+  "params": {
+   "g": "C9orf72",
+   "D": "ALS",
+   "ds": "blood_mcrae"
+  },
+  "levers": [
+   2,
+   5
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Given that gene C9orf72 has evidence for amyotrophic lateral sclerosis (ALS) in at least two reliable QTL datasets, what is the probability that the dataset 'blood_mcrae' is reliable and is one of the datasets providing that evidence?"
+ },
+ {
+  "id": "H35-6",
+  "level": "H35",
+  "template": "H35",
+  "params": {
+   "g": "RP11-259G18.1",
+   "D": "PSP",
+   "ds": "Brain_Cortex"
+  },
+  "levers": [
+   2,
+   5
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Given that gene RP11-259G18.1 has evidence for progressive supranuclear palsy (PSP) in at least two reliable QTL datasets, what is the probability that the dataset 'Brain_Cortex' is reliable and is one of the datasets providing that evidence?"
+ },
+ {
+  "id": "H35-7",
+  "level": "H35",
+  "template": "H35",
+  "params": {
+   "g": "TBX6",
+   "D": "AD",
+   "ds": "Cortex_metaBrain"
+  },
+  "levers": [
+   2,
+   5
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Given that gene TBX6 has evidence for Alzheimer's disease (AD) in at least two reliable QTL datasets, what is the probability that the dataset 'Cortex_metaBrain' is reliable and is one of the datasets providing that evidence?"
+ },
+ {
+  "id": "H36-0",
+  "level": "H36",
+  "template": "H36",
+  "params": {
+   "H": "Exocrine Pancreatic Insufficiency"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least one drug with an indication under 'Exocrine Pancreatic Insufficiency' succeeds for every one of its indications under 'Exocrine Pancreatic Insufficiency'? (A heading is under 'Exocrine Pancreatic Insufficiency' if it is 'Exocrine Pancreatic Insufficiency' itself or can be reached from 'Exocrine Pancreatic Insufficiency' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H36-1",
+  "level": "H36",
+  "template": "H36",
+  "params": {
+   "H": "Myelitis, Transverse"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least one drug with an indication under 'Myelitis, Transverse' succeeds for every one of its indications under 'Myelitis, Transverse'? (A heading is under 'Myelitis, Transverse' if it is 'Myelitis, Transverse' itself or can be reached from 'Myelitis, Transverse' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H36-2",
+  "level": "H36",
+  "template": "H36",
+  "params": {
+   "H": "Paramyxoviridae Infections"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least one drug with an indication under 'Paramyxoviridae Infections' succeeds for every one of its indications under 'Paramyxoviridae Infections'? (A heading is under 'Paramyxoviridae Infections' if it is 'Paramyxoviridae Infections' itself or can be reached from 'Paramyxoviridae Infections' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H36-3",
+  "level": "H36",
+  "template": "H36",
+  "params": {
+   "H": "Leukemia, Prolymphocytic"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least one drug with an indication under 'Leukemia, Prolymphocytic' succeeds for every one of its indications under 'Leukemia, Prolymphocytic'? (A heading is under 'Leukemia, Prolymphocytic' if it is 'Leukemia, Prolymphocytic' itself or can be reached from 'Leukemia, Prolymphocytic' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H36-4",
+  "level": "H36",
+  "template": "H36",
+  "params": {
+   "H": "Infratentorial Neoplasms"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least one drug with an indication under 'Infratentorial Neoplasms' succeeds for every one of its indications under 'Infratentorial Neoplasms'? (A heading is under 'Infratentorial Neoplasms' if it is 'Infratentorial Neoplasms' itself or can be reached from 'Infratentorial Neoplasms' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H36-5",
+  "level": "H36",
+  "template": "H36",
+  "params": {
+   "H": "Maxillofacial Abnormalities"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that at least one drug with an indication under 'Maxillofacial Abnormalities' succeeds for every one of its indications under 'Maxillofacial Abnormalities'? (A heading is under 'Maxillofacial Abnormalities' if it is 'Maxillofacial Abnormalities' itself or can be reached from 'Maxillofacial Abnormalities' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H36-6",
+  "level": "H36",
+  "template": "H36",
+  "params": {
+   "H": "Prolapse"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that at least one drug with an indication under 'Prolapse' succeeds for every one of its indications under 'Prolapse'? (A heading is under 'Prolapse' if it is 'Prolapse' itself or can be reached from 'Prolapse' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H36-7",
+  "level": "H36",
+  "template": "H36",
+  "params": {
+   "H": "Carotid Artery Diseases"
+  },
+  "levers": [
+   3,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that at least one drug with an indication under 'Carotid Artery Diseases' succeeds for every one of its indications under 'Carotid Artery Diseases'? (A heading is under 'Carotid Artery Diseases' if it is 'Carotid Artery Diseases' itself or can be reached from 'Carotid Artery Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H37-0",
+  "level": "H37",
+  "template": "H37",
+  "params": {
+   "g": "HSD3B7",
+   "k": 3
+  },
+  "levers": [
+   1,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Of the six diseases Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Lewy body dementia and progressive supranuclear palsy, for how many does some trustworthy QTL dataset support gene HSD3B7 as a mediator? Give the probability that this number is at least 3."
+ },
+ {
+  "id": "H37-1",
+  "level": "H37",
+  "template": "H37",
+  "params": {
+   "g": "CLPTM1",
+   "k": 2
+  },
+  "levers": [
+   1,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Of the six diseases Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Lewy body dementia and progressive supranuclear palsy, for how many does some trustworthy QTL dataset support gene CLPTM1 as a mediator? Give the probability that this number is at least 2."
+ },
+ {
+  "id": "H37-2",
+  "level": "H37",
+  "template": "H37",
+  "params": {
+   "g": "NFASC",
+   "k": 2
+  },
+  "levers": [
+   1,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Of the six diseases Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Lewy body dementia and progressive supranuclear palsy, for how many does some trustworthy QTL dataset support gene NFASC as a mediator? Give the probability that this number is at least 2."
+ },
+ {
+  "id": "H37-3",
+  "level": "H37",
+  "template": "H37",
+  "params": {
+   "g": "BIN1",
+   "k": 2
+  },
+  "levers": [
+   1,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Of the six diseases Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Lewy body dementia and progressive supranuclear palsy, for how many does some trustworthy QTL dataset support gene BIN1 as a mediator? Give the probability that this number is at least 2."
+ },
+ {
+  "id": "H37-4",
+  "level": "H37",
+  "template": "H37",
+  "params": {
+   "g": "MMRN1",
+   "k": 2
+  },
+  "levers": [
+   1,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Of the six diseases Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Lewy body dementia and progressive supranuclear palsy, for how many does some trustworthy QTL dataset support gene MMRN1 as a mediator? Give the probability that this number is at least 2."
+ },
+ {
+  "id": "H37-5",
+  "level": "H37",
+  "template": "H37",
+  "params": {
+   "g": "RP11-669E14.4",
+   "k": 2
+  },
+  "levers": [
+   1,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Of the six diseases Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Lewy body dementia and progressive supranuclear palsy, for how many does some trustworthy QTL dataset support gene RP11-669E14.4 as a mediator? Give the probability that this number is at least 2."
+ },
+ {
+  "id": "H37-6",
+  "level": "H37",
+  "template": "H37",
+  "params": {
+   "g": "SLC44A4",
+   "k": 2
+  },
+  "levers": [
+   1,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Of the six diseases Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Lewy body dementia and progressive supranuclear palsy, for how many does some trustworthy QTL dataset support gene SLC44A4 as a mediator? Give the probability that this number is at least 2."
+ },
+ {
+  "id": "H37-7",
+  "level": "H37",
+  "template": "H37",
+  "params": {
+   "g": "C6orf10",
+   "k": 2
+  },
+  "levers": [
+   1,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Of the six diseases Alzheimer's disease, Parkinson's disease, amyotrophic lateral sclerosis, frontotemporal dementia, Lewy body dementia and progressive supranuclear palsy, for how many does some trustworthy QTL dataset support gene C6orf10 as a mediator? Give the probability that this number is at least 2."
+ },
+ {
+  "id": "H38-0",
+  "level": "H38",
+  "template": "H38",
+  "params": {
+   "g": "AC016725.4",
+   "h": "CRHR1-IT1",
+   "D": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene AC016725.4 has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset of brain tissue, and that every reliable QTL dataset of brain tissue that provides evidence for Parkinson's disease (PD) for AC016725.4 also provides evidence for Parkinson's disease (PD) for gene CRHR1-IT1?"
+ },
+ {
+  "id": "H38-1",
+  "level": "H38",
+  "template": "H38",
+  "params": {
+   "g": "IGSF9B",
+   "h": "HSD3B7",
+   "D": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene IGSF9B has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset of brain tissue, and that every reliable QTL dataset of brain tissue that provides evidence for Parkinson's disease (PD) for IGSF9B also provides evidence for Parkinson's disease (PD) for gene HSD3B7?"
+ },
+ {
+  "id": "H38-2",
+  "level": "H38",
+  "template": "H38",
+  "params": {
+   "g": "SLC36A1",
+   "h": "CRHR1",
+   "D": "PSP"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene SLC36A1 has evidence for progressive supranuclear palsy (PSP) in at least one reliable QTL dataset of brain tissue, and that every reliable QTL dataset of brain tissue that provides evidence for progressive supranuclear palsy (PSP) for SLC36A1 also provides evidence for progressive supranuclear palsy (PSP) for gene CRHR1?"
+ },
+ {
+  "id": "H38-3",
+  "level": "H38",
+  "template": "H38",
+  "params": {
+   "g": "PDHB",
+   "h": "SPPL2C",
+   "D": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene PDHB has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset of brain tissue, and that every reliable QTL dataset of brain tissue that provides evidence for Parkinson's disease (PD) for PDHB also provides evidence for Parkinson's disease (PD) for gene SPPL2C?"
+ },
+ {
+  "id": "H38-4",
+  "level": "H38",
+  "template": "H38",
+  "params": {
+   "g": "SERPINF2",
+   "h": "BIN1",
+   "D": "AD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene SERPINF2 has evidence for Alzheimer's disease (AD) in at least one reliable QTL dataset of brain tissue, and that every reliable QTL dataset of brain tissue that provides evidence for Alzheimer's disease (AD) for SERPINF2 also provides evidence for Alzheimer's disease (AD) for gene BIN1?"
+ },
+ {
+  "id": "H38-5",
+  "level": "H38",
+  "template": "H38",
+  "params": {
+   "g": "ABCA1",
+   "h": "LRRC37A4P",
+   "D": "AD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that gene ABCA1 has evidence for Alzheimer's disease (AD) in at least one reliable QTL dataset of brain tissue, and that every reliable QTL dataset of brain tissue that provides evidence for Alzheimer's disease (AD) for ABCA1 also provides evidence for Alzheimer's disease (AD) for gene LRRC37A4P?"
+ },
+ {
+  "id": "H38-6",
+  "level": "H38",
+  "template": "H38",
+  "params": {
+   "g": "SNX17",
+   "h": "ZNF668",
+   "D": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that gene SNX17 has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset of brain tissue, and that every reliable QTL dataset of brain tissue that provides evidence for Parkinson's disease (PD) for SNX17 also provides evidence for Parkinson's disease (PD) for gene ZNF668?"
+ },
+ {
+  "id": "H38-7",
+  "level": "H38",
+  "template": "H38",
+  "params": {
+   "g": "PLEKHM1",
+   "h": "LRRC37A",
+   "D": "PD"
+  },
+  "levers": [
+   1,
+   4
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that gene PLEKHM1 has evidence for Parkinson's disease (PD) in at least one reliable QTL dataset of brain tissue, and that every reliable QTL dataset of brain tissue that provides evidence for Parkinson's disease (PD) for PLEKHM1 also provides evidence for Parkinson's disease (PD) for gene LRRC37A?"
+ },
+ {
+  "id": "H39-0",
+  "level": "H39",
+  "template": "H39",
+  "params": {
+   "g": "SCN1A",
+   "H": "Neoplasms by Site"
+  },
+  "levers": [
+   3,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Among the approved drugs that act on gene SCN1A, how likely is it that two or more each turn out to work for at least one indication of their own that falls under 'Neoplasms by Site' (not necessarily the same indication for each drug)? (A heading is under 'Neoplasms by Site' if it is 'Neoplasms by Site' itself or can be reached from 'Neoplasms by Site' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H39-1",
+  "level": "H39",
+  "template": "H39",
+  "params": {
+   "g": "GLP1R",
+   "H": "Brain Diseases"
+  },
+  "levers": [
+   3,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Among the approved drugs that act on gene GLP1R, how likely is it that two or more each turn out to work for at least one indication of their own that falls under 'Brain Diseases' (not necessarily the same indication for each drug)? (A heading is under 'Brain Diseases' if it is 'Brain Diseases' itself or can be reached from 'Brain Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H39-2",
+  "level": "H39",
+  "template": "H39",
+  "params": {
+   "g": "MAP2K1",
+   "H": "Immunoproliferative Disorders"
+  },
+  "levers": [
+   3,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Among the approved drugs that act on gene MAP2K1, how likely is it that two or more each turn out to work for at least one indication of their own that falls under 'Immunoproliferative Disorders' (not necessarily the same indication for each drug)? (A heading is under 'Immunoproliferative Disorders' if it is 'Immunoproliferative Disorders' itself or can be reached from 'Immunoproliferative Disorders' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H39-3",
+  "level": "H39",
+  "template": "H39",
+  "params": {
+   "g": "TUBB4A",
+   "H": "Ovarian Neoplasms"
+  },
+  "levers": [
+   3,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Among the approved drugs that act on gene TUBB4A, how likely is it that two or more each turn out to work for at least one indication of their own that falls under 'Ovarian Neoplasms' (not necessarily the same indication for each drug)? (A heading is under 'Ovarian Neoplasms' if it is 'Ovarian Neoplasms' itself or can be reached from 'Ovarian Neoplasms' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H39-4",
+  "level": "H39",
+  "template": "H39",
+  "params": {
+   "g": "TUBB2B",
+   "H": "Vascular Diseases"
+  },
+  "levers": [
+   3,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Among the approved drugs that act on gene TUBB2B, how likely is it that two or more each turn out to work for at least one indication of their own that falls under 'Vascular Diseases' (not necessarily the same indication for each drug)? (A heading is under 'Vascular Diseases' if it is 'Vascular Diseases' itself or can be reached from 'Vascular Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H39-5",
+  "level": "H39",
+  "template": "H39",
+  "params": {
+   "g": "GABRA1",
+   "H": "Cardiovascular Diseases"
+  },
+  "levers": [
+   3,
+   7
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "Among the approved drugs that act on gene GABRA1, how likely is it that two or more each turn out to work for at least one indication of their own that falls under 'Cardiovascular Diseases' (not necessarily the same indication for each drug)? (A heading is under 'Cardiovascular Diseases' if it is 'Cardiovascular Diseases' itself or can be reached from 'Cardiovascular Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H39-6",
+  "level": "H39",
+  "template": "H39",
+  "params": {
+   "g": "F10",
+   "H": "Male Urogenital Diseases"
+  },
+  "levers": [
+   3,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Among the approved drugs that act on gene F10, how likely is it that two or more each turn out to work for at least one indication of their own that falls under 'Male Urogenital Diseases' (not necessarily the same indication for each drug)? (A heading is under 'Male Urogenital Diseases' if it is 'Male Urogenital Diseases' itself or can be reached from 'Male Urogenital Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H39-7",
+  "level": "H39",
+  "template": "H39",
+  "params": {
+   "g": "FGFR2",
+   "H": "Hematologic Diseases"
+  },
+  "levers": [
+   3,
+   7
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "Among the approved drugs that act on gene FGFR2, how likely is it that two or more each turn out to work for at least one indication of their own that falls under 'Hematologic Diseases' (not necessarily the same indication for each drug)? (A heading is under 'Hematologic Diseases' if it is 'Hematologic Diseases' itself or can be reached from 'Hematologic Diseases' by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H40-0",
+  "level": "H40",
+  "template": "H40",
+  "params": {
+   "A": "Weight Loss",
+   "B": "Cachexia"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that strictly more drugs succeed for at least one indication under 'Weight Loss' than succeed for at least one indication under 'Cachexia'? A drug counts at most once for each heading and can count for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H40-1",
+  "level": "H40",
+  "template": "H40",
+  "params": {
+   "A": "Stomatitis",
+   "B": "Hypersensitivity, Delayed"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that strictly more drugs succeed for at least one indication under 'Stomatitis' than succeed for at least one indication under 'Hypersensitivity, Delayed'? A drug counts at most once for each heading and can count for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H40-2",
+  "level": "H40",
+  "template": "H40",
+  "params": {
+   "A": "Foot Diseases",
+   "B": "Tinea Pedis"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that strictly more drugs succeed for at least one indication under 'Foot Diseases' than succeed for at least one indication under 'Tinea Pedis'? A drug counts at most once for each heading and can count for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H40-3",
+  "level": "H40",
+  "template": "H40",
+  "params": {
+   "A": "Systemic Vasculitis",
+   "B": "Granulomatosis with Polyangiitis"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that strictly more drugs succeed for at least one indication under 'Systemic Vasculitis' than succeed for at least one indication under 'Granulomatosis with Polyangiitis'? A drug counts at most once for each heading and can count for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H40-4",
+  "level": "H40",
+  "template": "H40",
+  "params": {
+   "A": "Hyperparathyroidism, Secondary",
+   "B": "Calcium Metabolism Disorders"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that strictly more drugs succeed for at least one indication under 'Hyperparathyroidism, Secondary' than succeed for at least one indication under 'Calcium Metabolism Disorders'? A drug counts at most once for each heading and can count for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H40-5",
+  "level": "H40",
+  "template": "H40",
+  "params": {
+   "A": "Encephalitis, Viral",
+   "B": "Encephalitis, Japanese"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "scored",
+  "engine_refused": false,
+  "question": "What is the probability that strictly more drugs succeed for at least one indication under 'Encephalitis, Viral' than succeed for at least one indication under 'Encephalitis, Japanese'? A drug counts at most once for each heading and can count for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H40-6",
+  "level": "H40",
+  "template": "H40",
+  "params": {
+   "A": "Photosensitivity Disorders",
+   "B": "Burns"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that strictly more drugs succeed for at least one indication under 'Photosensitivity Disorders' than succeed for at least one indication under 'Burns'? A drug counts at most once for each heading and can count for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ },
+ {
+  "id": "H40-7",
+  "level": "H40",
+  "template": "H40",
+  "params": {
+   "A": "Hypogonadism",
+   "B": "Sex Chromosome Disorders"
+  },
+  "levers": [
+   1,
+   3,
+   6
+  ],
+  "split": "dev",
+  "engine_refused": false,
+  "question": "What is the probability that strictly more drugs succeed for at least one indication under 'Hypogonadism' than succeed for at least one indication under 'Sex Chromosome Disorders'? A drug counts at most once for each heading and can count for both. (A heading is under a heading K if it is K itself or can be reached from K by going down one or more times from a heading to a heading directly below it in the MeSH disease hierarchy.)"
+ }
+]
