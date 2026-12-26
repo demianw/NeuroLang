@@ -41,6 +41,7 @@ mkdir -p "$T/$PQ/data"
 cp "$DATA"/*.parquet "$DATA"/mesh_ontology.ttl "$T/$PQ/data/"
 $SSH "mkdir -p $B/code $B/logs $B/results"
 rsync -a --delete --exclude "$PQ/results/" --exclude neurolang_data/ -e "$RSYNC_SSH" "$T/" margaret:$B/code/
+rsync -a -e "$RSYNC_SSH" "$ROOT/$PQ/results/prompts/a18/" margaret:$B/code/$PQ/results/prompts/a18/   # the first set's prompts, for prompts_h2.py
 rm -rf "$T"
 $SSH "srun -p parietal -c 4 --mem=16G -t 60 bash -c \"set -e; export UV_NO_CONFIG=1 UV_CACHE_DIR=$B/uv_cache UV_PYTHON_INSTALL_DIR=$B/python SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+${ENGINE:0:9}; UV=\\\$HOME/.guix-profile/bin/uv
   D=$B/code/neurolang_data/probe/goldq/biomedsql/db; mkdir -p \\\$D; cd \\\$D
