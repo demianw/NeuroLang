@@ -14,9 +14,11 @@ Nothing else: not the derived relations of the ``biomedsql`` engine
 
 Probabilistic queries are solved by the lifted solvers only
 (small dichotomy theorem, then Dalvi-Suciu lifting), as in
-``../replication``; a query they refuse fails.
+``../replication``; a query they refuse fails. ``PQ_SOLVERS=default``
+(amendment 22) keeps NeuroLang's own list instead.
 """
 
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -61,7 +63,7 @@ def build(with_biomedsql=True, mesh=None):
     )
     from neurolang_apps.utils import engine_registry
 
-    nl = NeurolangPDL(
+    solvers = {} if os.environ.get("PQ_SOLVERS") == "default" else dict(
         probabilistic_solvers=(
             small_dichotomy_theorem_based_solver.solve_succ_query,
             dalvi_suciu_lift.solve_succ_query,
@@ -71,6 +73,7 @@ def build(with_biomedsql=True, mesh=None):
             dalvi_suciu_lift.solve_marg_query,
         ),
     )
+    nl = NeurolangPDL(**solvers)
     engine_registry._phase_builtins(nl, {"builtins": BUILTINS})
     if with_biomedsql:
         for name, df in biomedsql_frames().items():
