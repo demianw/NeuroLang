@@ -1,0 +1,3 @@
+# Written by hard2/tokens_h2.py: tokens (input + output) per minute of wall clock, one client
+qwen38-27b-ilaas-a22-e2-dev: 40 records, 22,584 tokens per minute on average; at most 336,967 per minute of model time in one question
+qwen38-27b-ilaas-a18-qg: 120 records, 24,403 tokens per minute on average; at most 316,028 per minute of model time in one question

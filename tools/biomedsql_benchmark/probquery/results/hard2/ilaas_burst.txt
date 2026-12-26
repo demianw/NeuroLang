@@ -1,0 +1,46 @@
+# Written by hard2/ilaas_burst.py 8 3, then 12 2 (status codes and rate-limit headers only)
+round 0: n=8 statuses ['200', '200', '200', '200', '200', '200', '200', '200'] in 1.7s; slowest request 1.7s
+  llm_provider-x-ratelimit-limit-requests: 300
+  llm_provider-x-ratelimit-limit-tokens: 300000
+  llm_provider-x-ratelimit-remaining-requests: 277
+  llm_provider-x-ratelimit-remaining-tokens: -118823
+  x-ratelimit-limit-requests: 300
+  x-ratelimit-limit-tokens: 300000
+  x-ratelimit-remaining-requests: 277
+  x-ratelimit-remaining-tokens: -118823
+round 1: n=8 statuses ['200', '200', '200', '200', '200', '200', '200', '200'] in 1.3s; slowest request 1.3s
+  llm_provider-x-ratelimit-limit-requests: 1000
+  llm_provider-x-ratelimit-limit-tokens: 1000000
+  llm_provider-x-ratelimit-remaining-requests: 972
+  llm_provider-x-ratelimit-remaining-tokens: 889204
+  x-ratelimit-limit-requests: 1000
+  x-ratelimit-limit-tokens: 1000000
+  x-ratelimit-remaining-requests: 972
+  x-ratelimit-remaining-tokens: 889204
+round 2: n=8 statuses ['200', '200', '200', '200', '200', '200', '200', '200'] in 0.5s; slowest request 0.5s
+  llm_provider-x-ratelimit-limit-requests: 300
+  llm_provider-x-ratelimit-limit-tokens: 300000
+  llm_provider-x-ratelimit-remaining-requests: 268
+  llm_provider-x-ratelimit-remaining-tokens: -132292
+  x-ratelimit-limit-requests: 300
+  x-ratelimit-limit-tokens: 300000
+  x-ratelimit-remaining-requests: 268
+  x-ratelimit-remaining-tokens: -132292
+round 0: n=12 statuses ['200', '200', '200', '200', '200', '200', '200', '200', '200', '200', '200', '200'] in 2.7s; slowest request 2.7s
+  llm_provider-x-ratelimit-limit-requests: 1000
+  llm_provider-x-ratelimit-limit-tokens: 1000000
+  llm_provider-x-ratelimit-remaining-requests: 996
+  llm_provider-x-ratelimit-remaining-tokens: 953337
+  x-ratelimit-limit-requests: 1000
+  x-ratelimit-limit-tokens: 1000000
+  x-ratelimit-remaining-requests: 996
+  x-ratelimit-remaining-tokens: 953337
+round 1: n=12 statuses ['200', '200', '200', '200', '200', '200', '200', '200', '200', '200', '200', '200'] in 0.7s; slowest request 0.7s
+  llm_provider-x-ratelimit-limit-requests: 300
+  llm_provider-x-ratelimit-limit-tokens: 300000
+  llm_provider-x-ratelimit-remaining-requests: 291
+  llm_provider-x-ratelimit-remaining-tokens: 152973
+  x-ratelimit-limit-requests: 300
+  x-ratelimit-limit-tokens: 300000
+  x-ratelimit-remaining-requests: 291
+  x-ratelimit-remaining-tokens: 152973
