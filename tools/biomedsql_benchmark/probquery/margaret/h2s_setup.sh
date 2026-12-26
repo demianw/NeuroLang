@@ -39,7 +39,7 @@ git -C "$ROOT" archive "$HARNESS" tools/biomedsql_benchmark | tar -x -C "$T"
 echo "$ENGINE" > "$T/SHA"; echo "$HARNESS" > "$T/HARNESS_SHA"
 mkdir -p "$T/$PQ/data"
 cp "$DATA"/*.parquet "$DATA"/mesh_ontology.ttl "$T/$PQ/data/"
-$SSH "mkdir -p $B/code $B/logs $B/results"
+$SSH "mkdir -p $B/code/$PQ/results/prompts/a18 $B/logs"
 rsync -a --delete --exclude "$PQ/results/" --exclude neurolang_data/ -e "$RSYNC_SSH" "$T/" margaret:$B/code/
 rsync -a -e "$RSYNC_SSH" "$ROOT/$PQ/results/prompts/a18/" margaret:$B/code/$PQ/results/prompts/a18/   # the first set's prompts, for prompts_h2.py
 rm -rf "$T"
