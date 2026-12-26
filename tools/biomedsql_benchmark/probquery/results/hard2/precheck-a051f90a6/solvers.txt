@@ -1,0 +1,2 @@
+probabilistic_solvers of NeurolangPDL() (arm N): ['nl_core.probabilistic.small_dichotomy_theorem_based_solver.solve_succ_query', 'nl_core.probabilistic.dalvi_suciu_lift.core.solve_succ_query', 'nl_core.probabilistic.weighted_model_counting.solve_succ_query_sdd_direct']
+probabilistic_marg_solvers of NeurolangPDL() (arm N): ['nl_core.probabilistic.small_dichotomy_theorem_based_solver.solve_marg_query', 'nl_core.probabilistic.dalvi_suciu_lift.core.solve_marg_query', 'nl_core.probabilistic.weighted_model_counting.solve_marg_query']

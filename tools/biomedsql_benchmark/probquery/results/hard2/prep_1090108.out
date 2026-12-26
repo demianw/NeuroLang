@@ -1,0 +1,80 @@
+node marg033; engine e8c166cacfde1b331b4b7b47fe1b033373557606; harness 1189f4996d49a7429b6149026337a83bb2206485
+BiomedSQL tables: as hashed
+probabilistic_solvers of NeurolangPDL() (arm N): ['nl_core.probabilistic.small_dichotomy_theorem_based_solver.solve_succ_query', 'nl_core.probabilistic.dalvi_suciu_lift.core.solve_succ_query', 'nl_core.probabilistic.weighted_model_counting.solve_succ_query_sdd_direct']
+probabilistic_marg_solvers of NeurolangPDL() (arm N): ['nl_core.probabilistic.small_dichotomy_theorem_based_solver.solve_marg_query', 'nl_core.probabilistic.dalvi_suciu_lift.core.solve_marg_query', 'nl_core.probabilistic.weighted_model_counting.solve_marg_query']
+N_guidance_v3: 2365 characters
+N_guidance: 2361 characters
+N_reference: 7386 characters
+N_system_prompt: 18905 characters
+guidance changed by the rewriting: True
+S_system_prompt: 9467 characters; identical to the first set's s1e: True
+P_system_prompt: 11230 characters; identical to the first set's s3: True
+# Written by hard2/leaks_h2.py
+
+## N_reference.txt (checked: a hit stops the work)
+scored: 1. five words in a row of a question: H22-0: is the probability that at; the probability that at least | H22-1: is the probability that at; the probability that at least | H22-2: is the probability that at; the probability that at least | H22-3: is the probability that at; the probability that at least | H22-4: is the probability that at; the probability that at least | H22-5: is the probability that at; the probability that at least | H24-0: the probability that at least | H24-1: the probability that at least | H24-2: the probability that at least | H24-3: the probability that at least | H24-4: the probability that at least | H24-5: the probability that at least | H25-0: is the probability that the | H25-1: is the probability that the | H25-2: is the probability that the | H25-3: is the probability that the | H25-4: is the probability that the | H25-5: is the probability that the | H26-0: is the probability that at; the probability that at least | H26-1: is the probability that at; the probability that at least | H26-2: is the probability that at; the probability that at least | H26-3: is the probability that at; the probability that at least | H26-4: is the probability that at; the probability that at least | H26-5: is the probability that at; the probability that at least | H27-0: is the probability that the | H27-1: is the probability that the | H27-2: is the probability that the | H27-3: is the probability that the | H27-4: is the probability that the | H27-5: is the probability that the | H28-0: is the probability that the | H28-1: is the probability that the | H28-2: is the probability that the | H28-3: is the probability that the | H28-4: is the probability that the | H28-5: is the probability that the | H35-0: is the probability that the | H35-1: is the probability that the | H35-2: is the probability that the | H35-3: is the probability that the | H35-4: is the probability that the | H35-5: is the probability that the | H36-0: is the probability that at; the probability that at least | H36-1: is the probability that at; the probability that at least | H36-2: is the probability that at; the probability that at least | H36-3: is the probability that at; the probability that at least | H36-4: is the probability that at; the probability that at least | H36-5: is the probability that at; the probability that at least
+scored: 2. reference answers: none
+scored: 3. entities of a question: none (diseases named, not counted: none)
+dev: 1. five words in a row of a question: H22-6: is the probability that at; the probability that at least | H22-7: is the probability that at; the probability that at least | H24-6: the probability that at least | H24-7: the probability that at least | H25-6: is the probability that the | H25-7: is the probability that the | H26-6: is the probability that at; the probability that at least | H26-7: is the probability that at; the probability that at least | H27-6: is the probability that the | H27-7: is the probability that the | H28-6: is the probability that the | H28-7: is the probability that the | H35-6: is the probability that the | H35-7: is the probability that the | H36-6: is the probability that at; the probability that at least | H36-7: is the probability that at; the probability that at least
+dev: 2. reference answers: none
+dev: 3. entities of a question: none (diseases named, not counted: none)
+
+## N_guidance.txt (checked: a hit stops the work)
+scored: 1. five words in a row of a question: H23-0: is a causal snp of | H23-1: is a causal snp of | H23-2: is a causal snp of | H23-3: is a causal snp of | H23-4: is a causal snp of | H23-5: is a causal snp of
+scored: 2. reference answers: none
+scored: 3. entities of a question: none (diseases named, not counted: AD, ALS, FTD, LBD, PD, PSP)
+dev: 1. five words in a row of a question: H23-6: is a causal snp of | H23-7: is a causal snp of
+dev: 2. reference answers: none
+dev: 3. entities of a question: none (diseases named, not counted: AD, LBD, PD, PSP)
+
+## N_system_prompt.txt (printed only)
+scored: 1. five words in a row of a question: H22-0: is the probability that at; the probability that at least | H22-1: is the probability that at; the probability that at least | H22-2: is the probability that at; the probability that at least | H22-3: is the probability that at; the probability that at least | H22-4: is the probability that at; the probability that at least | H22-5: is the probability that at; the probability that at least | H23-0: is a causal snp of | H23-1: is a causal snp of | H23-2: is a causal snp of | H23-3: is a causal snp of | H23-4: is a causal snp of | H23-5: is a causal snp of | H24-0: the probability that at least | H24-1: the probability that at least | H24-2: the probability that at least | H24-3: the probability that at least | H24-4: the probability that at least | H24-5: the probability that at least | H25-0: is the probability that the | H25-1: is the probability that the | H25-2: is the probability that the | H25-3: is the probability that the | H25-4: is the probability that the | H25-5: is the probability that the | H26-0: is the probability that at; the probability that at least | H26-1: is the probability that at; the probability that at least | H26-2: is the probability that at; the probability that at least | H26-3: is the probability that at; the probability that at least | H26-4: is the probability that at; the probability that at least | H26-5: is the probability that at; the probability that at least | H27-0: is the probability that the | H27-1: is the probability that the | H27-2: is the probability that the | H27-3: is the probability that the | H27-4: is the probability that the | H27-5: is the probability that the | H28-0: is the probability that the | H28-1: is the probability that the | H28-2: is the probability that the | H28-3: is the probability that the | H28-4: is the probability that the | H28-5: is the probability that the | H35-0: is the probability that the | H35-1: is the probability that the | H35-2: is the probability that the | H35-3: is the probability that the | H35-4: is the probability that the | H35-5: is the probability that the | H36-0: is the probability that at; the probability that at least | H36-1: is the probability that at; the probability that at least | H36-2: is the probability that at; the probability that at least | H36-3: is the probability that at; the probability that at least | H36-4: is the probability that at; the probability that at least | H36-5: is the probability that at; the probability that at least
+scored: 2. reference answers: none
+scored: 3. entities of a question: H23-5: ADORA2B | H25-5: Osteoporosis | H39-0: SCN1A (diseases named, not counted: AD, ALS, FTD, LBD, PD, PSP)
+dev: 1. five words in a row of a question: H22-6: is the probability that at; the probability that at least | H22-7: is the probability that at; the probability that at least | H23-6: is a causal snp of | H23-7: is a causal snp of | H24-6: the probability that at least | H24-7: the probability that at least | H25-6: is the probability that the | H25-7: is the probability that the | H26-6: is the probability that at; the probability that at least | H26-7: is the probability that at; the probability that at least | H27-6: is the probability that the | H27-7: is the probability that the | H28-6: is the probability that the | H28-7: is the probability that the | H35-6: is the probability that the | H35-7: is the probability that the | H36-6: is the probability that at; the probability that at least | H36-7: is the probability that at; the probability that at least
+dev: 2. reference answers: none
+dev: 3. entities of a question: none (diseases named, not counted: AD, LBD, PD, PSP)
+
+## S_system_prompt.txt (printed only)
+scored: 1. five words in a row of a question: H23-0: is a causal snp of | H23-1: is a causal snp of | H23-2: is a causal snp of | H23-3: is a causal snp of | H23-4: is a causal snp of | H23-5: is a causal snp of | H25-0: in the mesh disease hierarchy | H25-1: in the mesh disease hierarchy | H25-2: in the mesh disease hierarchy | H25-3: in the mesh disease hierarchy | H25-4: in the mesh disease hierarchy | H25-5: in the mesh disease hierarchy | H26-0: in the mesh disease hierarchy | H26-1: in the mesh disease hierarchy | H26-2: in the mesh disease hierarchy | H26-3: in the mesh disease hierarchy | H26-4: in the mesh disease hierarchy | H26-5: in the mesh disease hierarchy | H27-0: in the mesh disease hierarchy | H27-1: in the mesh disease hierarchy | H27-2: in the mesh disease hierarchy | H27-3: in the mesh disease hierarchy | H27-4: in the mesh disease hierarchy | H27-5: in the mesh disease hierarchy | H28-0: in the mesh disease hierarchy | H28-1: in the mesh disease hierarchy | H28-2: in the mesh disease hierarchy | H28-3: in the mesh disease hierarchy | H28-4: in the mesh disease hierarchy | H28-5: in the mesh disease hierarchy | H36-0: in the mesh disease hierarchy | H36-1: in the mesh disease hierarchy | H36-2: in the mesh disease hierarchy | H36-3: in the mesh disease hierarchy | H36-4: in the mesh disease hierarchy | H36-5: in the mesh disease hierarchy | H39-0: in the mesh disease hierarchy | H39-1: in the mesh disease hierarchy | H39-2: in the mesh disease hierarchy | H39-3: in the mesh disease hierarchy | H39-4: in the mesh disease hierarchy | H39-5: in the mesh disease hierarchy | H40-0: in the mesh disease hierarchy | H40-1: in the mesh disease hierarchy | H40-2: in the mesh disease hierarchy | H40-3: in the mesh disease hierarchy | H40-4: in the mesh disease hierarchy | H40-5: in the mesh disease hierarchy
+scored: 2. reference answers: H24-3
+scored: 3. entities of a question: H23-5: ADORA2B | H25-5: Osteoporosis | H39-0: SCN1A (diseases named, not counted: AD, ALS, FTD, LBD, PD, PSP)
+dev: 1. five words in a row of a question: H23-6: is a causal snp of | H23-7: is a causal snp of | H25-6: in the mesh disease hierarchy | H25-7: in the mesh disease hierarchy | H26-6: in the mesh disease hierarchy | H26-7: in the mesh disease hierarchy | H27-6: in the mesh disease hierarchy | H27-7: in the mesh disease hierarchy | H28-6: in the mesh disease hierarchy | H28-7: in the mesh disease hierarchy | H36-6: in the mesh disease hierarchy | H36-7: in the mesh disease hierarchy | H39-6: in the mesh disease hierarchy | H39-7: in the mesh disease hierarchy | H40-6: in the mesh disease hierarchy | H40-7: in the mesh disease hierarchy
+dev: 2. reference answers: H30-7, H35-6
+dev: 3. entities of a question: none (diseases named, not counted: AD, LBD, PD, PSP)
+
+## P_system_prompt.txt (printed only)
+scored: 1. five words in a row of a question: H23-0: is a causal snp of | H23-1: is a causal snp of | H23-2: is a causal snp of | H23-3: is a causal snp of | H23-4: is a causal snp of | H23-5: is a causal snp of | H25-0: in the mesh disease hierarchy | H25-1: in the mesh disease hierarchy | H25-2: in the mesh disease hierarchy | H25-3: in the mesh disease hierarchy | H25-4: in the mesh disease hierarchy | H25-5: in the mesh disease hierarchy | H26-0: in the mesh disease hierarchy | H26-1: in the mesh disease hierarchy | H26-2: in the mesh disease hierarchy | H26-3: in the mesh disease hierarchy | H26-4: in the mesh disease hierarchy | H26-5: in the mesh disease hierarchy | H27-0: in the mesh disease hierarchy | H27-1: in the mesh disease hierarchy | H27-2: in the mesh disease hierarchy | H27-3: in the mesh disease hierarchy | H27-4: in the mesh disease hierarchy | H27-5: in the mesh disease hierarchy | H28-0: in the mesh disease hierarchy | H28-1: in the mesh disease hierarchy | H28-2: in the mesh disease hierarchy | H28-3: in the mesh disease hierarchy | H28-4: in the mesh disease hierarchy | H28-5: in the mesh disease hierarchy | H36-0: in the mesh disease hierarchy | H36-1: in the mesh disease hierarchy | H36-2: in the mesh disease hierarchy | H36-3: in the mesh disease hierarchy | H36-4: in the mesh disease hierarchy | H36-5: in the mesh disease hierarchy | H39-0: in the mesh disease hierarchy | H39-1: in the mesh disease hierarchy | H39-2: in the mesh disease hierarchy | H39-3: in the mesh disease hierarchy | H39-4: in the mesh disease hierarchy | H39-5: in the mesh disease hierarchy | H40-0: in the mesh disease hierarchy | H40-1: in the mesh disease hierarchy | H40-2: in the mesh disease hierarchy | H40-3: in the mesh disease hierarchy | H40-4: in the mesh disease hierarchy | H40-5: in the mesh disease hierarchy
+scored: 2. reference answers: H24-3
+scored: 3. entities of a question: H23-5: ADORA2B | H25-5: Osteoporosis | H39-0: SCN1A (diseases named, not counted: AD, ALS, FTD, LBD, PD, PSP)
+dev: 1. five words in a row of a question: H23-6: is a causal snp of | H23-7: is a causal snp of | H25-6: in the mesh disease hierarchy | H25-7: in the mesh disease hierarchy | H26-6: in the mesh disease hierarchy | H26-7: in the mesh disease hierarchy | H27-6: in the mesh disease hierarchy | H27-7: in the mesh disease hierarchy | H28-6: in the mesh disease hierarchy | H28-7: in the mesh disease hierarchy | H36-6: in the mesh disease hierarchy | H36-7: in the mesh disease hierarchy | H39-6: in the mesh disease hierarchy | H39-7: in the mesh disease hierarchy | H40-6: in the mesh disease hierarchy | H40-7: in the mesh disease hierarchy
+dev: 2. reference answers: H30-7, H35-6
+dev: 3. entities of a question: none (diseases named, not counted: AD, LBD, PD, PSP)
+
+LEAK CHECK: FAILED (both parts of the guidance of N and NL, the 120 scored questions)
+LEAK CHECK FAILED
+# Written by hard2/replay_h2.py report replay.jsonl
+Programs rewritten to the new syntax, run on the pinned engine; right: within 1e-3 of the reference answer.
+setting | source | programs | right | WRONG NUMBER | refused or time limit
+default | ref | 204 | 202 | 0 | 2
+default | stored:qwen38-27b-ilaas-a18-qg | 58 | 57 | 0 | 1
+default | stored:qwen38-27b-ilaas-a18-qg-rep2 | 60 | 60 | 0 | 0
+default | stored:qwen38-27b-ilaas-a18-qg-rep3 | 54 | 54 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e0-dev | 19 | 19 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e1-dev | 20 | 20 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e2-dev | 29 | 29 | 0 | 0
+lifted | ref | 204 | 132 | 0 | 72
+lifted | stored:qwen38-27b-ilaas-a18-qg | 58 | 54 | 0 | 4
+lifted | stored:qwen38-27b-ilaas-a18-qg-rep2 | 60 | 59 | 0 | 1
+lifted | stored:qwen38-27b-ilaas-a18-qg-rep3 | 54 | 52 | 0 | 2
+lifted | stored:qwen38-27b-ilaas-a22-e0-dev | 19 | 19 | 0 | 0
+lifted | stored:qwen38-27b-ilaas-a22-e1-dev | 20 | 20 | 0 | 0
+lifted | stored:qwen38-27b-ilaas-a22-e2-dev | 29 | 17 | 0 | 12
+
+No answer, by setting and the start of the error:
+  default: the final query timed out: 3
+  lifted: NonLiftableException: 50
+  lifted: NotUnateException: 41
+
+WRONG NUMBERS: 0
+ENGINE CHECK: PASSED

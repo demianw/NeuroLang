@@ -1,0 +1,25 @@
+# Written by hard2/replay_h2.py report replay.jsonl
+Programs rewritten to the new syntax, run on the pinned engine; right: within 1e-3 of the reference answer.
+setting | source | programs | right | WRONG NUMBER | refused or time limit
+default | ref | 204 | 202 | 0 | 2
+default | stored:qwen38-27b-ilaas-a18-qg | 58 | 57 | 0 | 1
+default | stored:qwen38-27b-ilaas-a18-qg-rep2 | 60 | 60 | 0 | 0
+default | stored:qwen38-27b-ilaas-a18-qg-rep3 | 54 | 54 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e0-dev | 19 | 19 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e1-dev | 20 | 20 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e2-dev | 29 | 29 | 0 | 0
+lifted | ref | 204 | 132 | 0 | 72
+lifted | stored:qwen38-27b-ilaas-a18-qg | 58 | 54 | 0 | 4
+lifted | stored:qwen38-27b-ilaas-a18-qg-rep2 | 60 | 59 | 0 | 1
+lifted | stored:qwen38-27b-ilaas-a18-qg-rep3 | 54 | 52 | 0 | 2
+lifted | stored:qwen38-27b-ilaas-a22-e0-dev | 19 | 19 | 0 | 0
+lifted | stored:qwen38-27b-ilaas-a22-e1-dev | 20 | 20 | 0 | 0
+lifted | stored:qwen38-27b-ilaas-a22-e2-dev | 29 | 17 | 0 | 12
+
+No answer, by setting and the start of the error:
+  default: the final query timed out: 3
+  lifted: NonLiftableException: 50
+  lifted: NotUnateException: 41
+
+WRONG NUMBERS: 0
+ENGINE CHECK: PASSED
