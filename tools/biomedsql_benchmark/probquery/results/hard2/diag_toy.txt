@@ -1,0 +1,3 @@
+turn taken 2026-12-30 20:51:26
+nA=5 nB=25 shared=4 default: STOPPED at footprint 21.80 GB after 315 s
+turn released 2026-12-30 20:56:45, exit 9

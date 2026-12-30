@@ -1,0 +1,4 @@
+turn taken 2026-12-30 20:19:03
+STOPPED: footprint 10.68 GB, peak 11.20 GB, 593 s after the build (footprint after the build 6.98388671875 GB); minimize=True
+STOPPED: footprint 20.21 GB, peak 20.21 GB, 180 s after the build (footprint after the build 6.719127655029297 GB); minimize=False
+turn released 2026-12-30 20:32:13, exit 0

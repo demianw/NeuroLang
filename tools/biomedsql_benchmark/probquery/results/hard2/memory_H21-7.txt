@@ -1,0 +1,14 @@
+# Development question H21-7, arm N, Lucha, engine 23f905749 (2026-12-30); no scored call
+Memory limit reached. The development lane was ended by the memory watch (physical footprint above 18 GB) while it
+answered H21-7.
+Traced again (lucha/h2l_trace.py; results/hard2/trace_H21-7_dev.jsonl; results under the tag
+qwen38-27b-ilaas-h2set-n-trace, not a protocol file): the last program before the limit is the agent's
+run_query of
+    ev_amigo :- test_evidence(d, 'AMIGO1', 'PD'), dataset_reliable(d).
+    ev_cenpv :- test_evidence(d, 'CENPV', 'PD'), dataset_reliable(d).
+    ans(p) :- PROB[((ev_amigo & ~ev_cenpv) | (~ev_amigo & ev_cenpv))] = p.
+checked in 0.09 s; its query child passed 24 GB after about 260 s and was ended.
+The same program alone, without a model (lucha/diag/real.py; results/hard2/diag_real.txt): default solvers, 20.2 GB
+after 180 s; model counting with SDD minimisation, no answer in 600 s, 11.2 GB at most.
+Synthetic programs of the same form (lucha/diag/toy2.py, lucha/diag/drive.py; results/hard2/diag_toy.txt): see
+NeuroLang issue 1880.
