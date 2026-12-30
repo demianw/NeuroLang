@@ -1,0 +1,82 @@
+"""PROTOCOL_HARD2_V2.md: the engine check with no model call, on the engine of the second freeze (hard2/ENGINE_V2).
+
+    PQ_MESH=E python hard2/replay_master_h2.py OUT.jsonl      # then: python hard2/replay_master_h2.py report OUT.jsonl
+
+Runs again, on the build of hard2/ENGINE_V2, every program of the engine check of the first freeze
+(results/hard2/replay.jsonl: the reference programs of H1-H20 and the stored right programs, rewritten to the new syntax),
+with the same two solver settings and in the same way (datalog_agent.DatalogArm.evaluate: 300 s, one row, its last
+number). A number further than 1e-3 from the reference answer is a WRONG NUMBER and stops the work. A program that the
+first engine answered right and this one does not answer is listed.
+"""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+PQ = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(PQ)]
+PIN = PQ / "results" / "hard2" / "replay.jsonl"
+
+
+def run(out_path):
+    from datalog_agent import DatalogArm
+    items = [json.loads(l) for l in open(PIN)]
+    done = set()
+    if Path(out_path).exists():
+        done = {(r["setting"], r["source"], r["id"], r["text"]) for r in map(json.loads, open(out_path))}
+    with open(out_path, "a") as out:
+        for setting in ("default", "lifted"):
+            if setting == "default":
+                os.environ["PQ_SOLVERS"] = "default"
+            else:
+                os.environ.pop("PQ_SOLVERS", None)
+            arm = DatalogArm()
+            for it in (i for i in items if i["setting"] == setting):
+                if (setting, it["source"], it["id"], it["text"]) in done:
+                    continue
+                t0 = time.time()
+                r = arm.evaluate(it["text"])
+                out.write(json.dumps({"source": it["source"], "id": it["id"], "text": it["text"], "setting": setting,
+                                      "gold": it["gold"], "pin_answer": it["answer"], "answer": r.get("answer"),
+                                      "error": r.get("error", ""), "seconds": round(time.time() - t0, 2)}) + "\n")
+                out.flush()
+            del arm
+
+
+def report(path):
+    from collections import Counter
+    recs = [json.loads(l) for l in open(path)]
+    right = lambda a, g: a is not None and abs(a - g) <= 1e-3
+    lines = [f"# Written by hard2/replay_master_h2.py report {Path(path).name}",
+             "The programs of results/hard2/replay.jsonl run again on hard2/ENGINE_V2; right: within 1e-3 of the reference.",
+             "setting | source | programs | right | WRONG NUMBER | refused or time limit | right on the pin, not here"]
+    c, wrong, lost, refused = Counter(), [], [], Counter()
+    for r in recs:
+        kind = ("right" if right(r["answer"], r["gold"]) else "wrong") if r["answer"] is not None else "none"
+        k = (r["setting"], r["source"])
+        c[k + (kind,)] += 1
+        c[k + ("n",)] += 1
+        if kind == "wrong":
+            wrong.append(r)
+        if kind == "none":
+            refused[r["setting"], r["error"].split(":")[0][:60]] += 1
+        if kind != "right" and right(r["pin_answer"], r["gold"]):
+            c[k + ("lost",)] += 1
+            lost.append(r)
+    for s, src in sorted({(k[0], k[1]) for k in c}):
+        lines.append(f"{s} | {src} | {c[s, src, 'n']} | {c[s, src, 'right']} | {c[s, src, 'wrong']} | "
+                     f"{c[s, src, 'none']} | {c[s, src, 'lost']}")
+    lines.append("\nNo answer, by setting and the start of the error:")
+    lines += [f"  {s}: {e}: {n}" for (s, e), n in sorted(refused.items())]
+    lines.append(f"\nRight on the first engine, not answered right here: {len(lost)}")
+    lines += [f"  {r['setting']} {r['source']} {r['id']}: {r['error'][:200]}" for r in lost]
+    lines.append(f"\nWRONG NUMBERS: {len(wrong)}")
+    lines += [f"  {r['setting']} {r['source']} {r['id']}: {r['answer']:.6f}, reference {r['gold']:.6f}" for r in wrong]
+    lines.append(f"ENGINE CHECK: {'FAILED' if wrong else 'PASSED'}")
+    Path(path).with_suffix(".txt").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    report(sys.argv[2]) if sys.argv[1] == "report" else run(sys.argv[1])

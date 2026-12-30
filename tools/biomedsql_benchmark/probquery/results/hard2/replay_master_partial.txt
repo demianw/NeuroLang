@@ -1,0 +1,12 @@
+# Written by hard2/replay_master_h2.py report replay_master_partial.jsonl
+The programs of results/hard2/replay.jsonl run again on hard2/ENGINE_V2; right: within 1e-3 of the reference.
+setting | source | programs | right | WRONG NUMBER | refused or time limit | right on the pin, not here
+default | ref | 135 | 134 | 0 | 1 | 0
+
+No answer, by setting and the start of the error:
+  default: the final query timed out: 1
+
+Right on the first engine, not answered right here: 0
+
+WRONG NUMBERS: 0
+ENGINE CHECK: PASSED
