@@ -23,6 +23,7 @@ from pathlib import Path
 
 PQ = Path(__file__).resolve().parents[1]
 STOP = PQ.parents[3] / "STOP"
+CLEARED = PQ.parents[3] / "CLEARED"     # "TAG ID" lines: guard hits read and cleared under the stop rule (not frozen)
 WALL = 7200
 INTERNAL = re.compile(r"Traceback|\b(AttributeError|KeyError|TypeError|IndexError|AssertionError|NameError|"
                       r"UnboundLocalError|ZeroDivisionError|RecursionError|NotImplementedError|RuntimeError)\b")
@@ -68,15 +69,18 @@ def main():
         """The stop rule's guard on the records not seen yet; returns the ids now seen."""
         if prog != "S2" or not path.exists():
             return seen
+        cleared = set(CLEARED.read_text().split("\n")) if CLEARED.exists() else set()
         for r in map(json.loads, open(path)):
             if r["id"] in seen:
                 continue
             seen.add(r["id"])
+            if f"{t}{'/dev' if dev else ''} {r['id']}" in cleared:
+                continue
             text = (r.get("error") or "") + " ".join(str(x.get("result", "")) for x in r.get("log") or [])
             m = INTERNAL.search(text)
             if m:
-                STOP.write_text(f"{t} {r['id']}: {m.group(0)}\n")
-                print(f"STOP: {t} {r['id']}: {m.group(0)}; cancelling every h2s_cell job", flush=True)
+                STOP.write_text(f"{t}{'/dev' if dev else ''} {r['id']}: {m.group(0)}\n")
+                print(f"STOP: {t}{'/dev' if dev else ''} {r['id']}: {m.group(0)}; cancelling every h2s_cell job", flush=True)
                 subprocess.run(["scancel", "-u", os.environ.get("USER", "dwasserm"), "-n", "h2s_cell"])
                 sys.exit(3)
         return seen
@@ -100,8 +104,8 @@ def main():
                 os.killpg(proc.pid, signal.SIGKILL)
                 proc.wait()
                 killed = True
-                seen = done()
-                q = next(q for q in qs if q["id"] not in seen)
+                seen = guard(seen)
+                q = next(q for q in qs if q["id"] not in done())
                 path.parent.mkdir(parents=True, exist_ok=True)
                 with open(path, "a") as f:
                     f.write(json.dumps({"id": q["id"], "arm": prog, "level": q["level"], "template": q["template"],

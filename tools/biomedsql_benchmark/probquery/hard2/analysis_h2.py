@@ -200,7 +200,7 @@ def main():
     print("\n".join(L))
 
 
-GROUPS_NOTE = "not computed (no reference program exists for H21-H40)."
+GROUPS_NOTE = "dropped (PROTOCOL_HARD2.md, decision 2 of 2026-12-30: no reference program exists for H21-H40)."
 LUCK_NOTE = "not computed here; a reading done later, as PROTOCOL_HARD2.md says."
 
 if __name__ == "__main__":
