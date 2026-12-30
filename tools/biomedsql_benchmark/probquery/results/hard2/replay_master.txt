@@ -1,0 +1,28 @@
+# Written by hard2/replay_master_h2.py report replay_master.jsonl
+The programs of results/hard2/replay.jsonl run again on hard2/ENGINE_V2; right: within 1e-3 of the reference.
+setting | source | programs | right | WRONG NUMBER | refused or time limit | right on the pin, not here
+default | ref | 204 | 202 | 0 | 2 | 0
+default | stored:qwen38-27b-ilaas-a18-qg | 58 | 57 | 0 | 1 | 0
+default | stored:qwen38-27b-ilaas-a18-qg-rep2 | 60 | 60 | 0 | 0 | 0
+default | stored:qwen38-27b-ilaas-a18-qg-rep3 | 54 | 54 | 0 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e0-dev | 19 | 19 | 0 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e1-dev | 20 | 20 | 0 | 0 | 0
+default | stored:qwen38-27b-ilaas-a22-e2-dev | 29 | 29 | 0 | 0 | 0
+lifted | ref | 204 | 132 | 0 | 72 | 0
+lifted | stored:qwen38-27b-ilaas-a18-qg | 58 | 54 | 0 | 4 | 0
+lifted | stored:qwen38-27b-ilaas-a18-qg-rep2 | 60 | 59 | 0 | 1 | 0
+lifted | stored:qwen38-27b-ilaas-a18-qg-rep3 | 54 | 52 | 0 | 2 | 0
+lifted | stored:qwen38-27b-ilaas-a22-e0-dev | 19 | 19 | 0 | 0 | 0
+lifted | stored:qwen38-27b-ilaas-a22-e1-dev | 20 | 20 | 0 | 0 | 0
+lifted | stored:qwen38-27b-ilaas-a22-e2-dev | 29 | 19 | 0 | 10 | 0
+
+No answer, by setting and the start of the error:
+  default: memory cap of the check (9000 MB): 1
+  default: the final query timed out: 2
+  lifted: NonLiftableException: 48
+  lifted: NotUnateException: 41
+
+Right on the first engine, not answered right here: 0
+
+WRONG NUMBERS: 0
+ENGINE CHECK: PASSED

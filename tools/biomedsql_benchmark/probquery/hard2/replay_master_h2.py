@@ -7,6 +7,10 @@ Runs again, on the build of hard2/ENGINE_V2, every program of the engine check o
 with the same two solver settings and in the same way (datalog_agent.DatalogArm.evaluate: 300 s, one row, its last
 number). A number further than 1e-3 from the reference answer is a WRONG NUMBER and stops the work. A program that the
 first engine answered right and this one does not answer is listed.
+
+On Lucha (H2_CHILD_MB set), each program runs in a forked child (neurolang_apps' in_child) that is stopped when its own
+memory passes H2_CHILD_MB MB, so that the check keeps under the memory limit of the shared Mac; a program so stopped is
+recorded with the error "memory cap of the check" and listed as not answered.
 """
 import json
 import os
@@ -17,6 +21,19 @@ from pathlib import Path
 PQ = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(PQ)]
 PIN = PQ / "results" / "hard2" / "replay.jsonl"
+
+
+def evaluate(arm, text):
+    cap = os.environ.get("H2_CHILD_MB")
+    if not cap:
+        return arm.evaluate(text)
+    from neurolang_apps.utils.llm.validation import QueryTimeout, QueryTooLarge, in_child
+    try:
+        return in_child(lambda: arm.evaluate(text), 600, float(cap))
+    except QueryTooLarge:
+        return {"error": f"memory cap of the check ({cap} MB)"}
+    except QueryTimeout:
+        return {"error": "the final query timed out"}
 
 
 def run(out_path):
@@ -36,7 +53,7 @@ def run(out_path):
                 if (setting, it["source"], it["id"], it["text"]) in done:
                     continue
                 t0 = time.time()
-                r = arm.evaluate(it["text"])
+                r = evaluate(arm, it["text"])
                 out.write(json.dumps({"source": it["source"], "id": it["id"], "text": it["text"], "setting": setting,
                                       "gold": it["gold"], "pin_answer": it["answer"], "answer": r.get("answer"),
                                       "error": r.get("error", ""), "seconds": round(time.time() - t0, 2)}) + "\n")
