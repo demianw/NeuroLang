@@ -1,0 +1,10 @@
+turn taken 2026-12-31 17:38:07
+build ab3e43c002f2735f265dd9880b03bc3c103064cd free 48 GB 2026-12-31 17:38:07
+answer [(0.6353492122668079,)] solve seconds 1.2 | peak footprint 7.67 GB, after the build 7.67 GB; minimize=False
+nA=5 nB=10 shared=4 fill=0 default: answer [(0.5199199647977231,)], 0.8 s, peak footprint 0.10 GB [external peak 0.10 GB]
+nA=5 nB=12 shared=4 fill=0 default: answer [(0.5409955303175867,)], 0.9 s, peak footprint 0.10 GB [external peak 0.10 GB]
+nA=5 nB=13 shared=4 fill=0 default: answer [(0.5502709866443307,)], 0.8 s, peak footprint 0.10 GB [external peak 0.10 GB]
+nA=5 nB=14 shared=4 fill=0 default: answer [(0.5587951310086083,)], 0.8 s, peak footprint 0.10 GB [external peak 0.10 GB]
+nA=5 nB=25 shared=4 fill=0 default: answer [(0.617317138466547,)], 0.8 s, peak footprint 0.10 GB [external peak 0.10 GB]
+nA=5 nB=25 shared=4 fill=5979 default: answer [(0.617317138466547,)], 0.9 s, peak footprint 0.10 GB [external peak 0.10 GB]
+turn released 2026-12-31 17:39:31, exit 0
