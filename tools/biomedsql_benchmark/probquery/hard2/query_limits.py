@@ -1,15 +1,15 @@
-"""PROPOSAL (PROTOCOL_HARD2_V3_DRAFT.md, not frozen): one memory limit per query for both languages, off unless set.
+"""PROTOCOL_HARD2_V3.md: one memory limit per query for both languages (16,000 MB in V3), off unless set.
 
     PQ_QUERY_LIMIT_MB=16000 python hard2/h3_run.py ...     # h2_run.py with the limit; unset: exactly h2_run.py
 
-PQ_QUERY_LIMIT_MB, read here only, is the limit in MB; unset or 0 leaves today's behaviour. The frozen files (run.py,
+PQ_QUERY_LIMIT_MB, read here only, is the limit in MB; unset or 0 leaves the behaviour of V2. The frozen files (run.py,
 arms.py, datalog_agent.py, sql_agent.py, hard2/h2_run.py) are not changed: apply() wraps their functions.
-- NeuroLang, tool queries: the agent's query cap (query_memory_mb, 30,000 MB today) becomes the limit, measured as
-  today by neurolang_apps' in_child (ri_phys_footprint of the forked child: without the loaded tables it shares).
-- NeuroLang, final query: datalog_agent.DatalogArm.evaluate (in-process today, 300 s alarm, no memory cap) runs in a
+- NeuroLang, tool queries: the agent's query cap (query_memory_mb, 30,000 MB in V2) becomes the limit, measured as
+  in V2 by neurolang_apps' in_child (ri_phys_footprint of the forked child: without the loaded tables it shares).
+- NeuroLang, final query: datalog_agent.DatalogArm.evaluate (in-process in V2, 300 s alarm, no memory cap) runs in a
   child with the same cap; stopped, its record has the error "memory limit (N MB)" or "time limit (300 s)".
 - SQL: DuckDB's memory_limit is the limit, and the process is watched during each query (ri_phys_footprint, each
-  0.25 s); above the limit the query is interrupted and returns "Error: memory limit (N MB).". 300 s as today.
+  0.25 s); above the limit the query is interrupted and returns "Error: memory limit (N MB).". 300 s as in V2.
 - Both languages: each record gets "limits": {"memory": n, "time": n}, the queries of the question (tool and final)
   stopped by the memory limit or the time limit.
 """

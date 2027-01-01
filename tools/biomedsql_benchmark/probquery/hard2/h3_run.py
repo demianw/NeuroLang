@@ -1,4 +1,4 @@
-"""PROPOSAL (PROTOCOL_HARD2_V3_DRAFT.md, not frozen): hard2/h2_run.py with the memory limit of hard2/query_limits.py.
+"""PROTOCOL_HARD2_V3.md: hard2/h2_run.py with the per-query limit of hard2/query_limits.py.
 
     PQ_QUERY_LIMIT_MB=16000 PQ_SET=hard2 PQ_MESH=E ... python hard2/h3_run.py S1|S2|S3 [run.py's options]
 
