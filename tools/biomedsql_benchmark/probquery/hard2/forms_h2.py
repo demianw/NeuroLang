@@ -55,6 +55,18 @@ def programs(stored):
     return out
 
 
+def imports_line():
+    """The files of the imported NeuroLang packages, and the git commit of the checkout neurolang comes from."""
+    import subprocess
+    import neurolang
+    import neurolang_apps
+    import nl_core
+    head = subprocess.run(["git", "-C", os.path.dirname(neurolang.__file__), "rev-parse", "HEAD"],
+                          capture_output=True, text=True).stdout.strip() or "not a git checkout"
+    return (f"imports: neurolang {neurolang.__file__}, nl_core {nl_core.__file__}, "
+            f"neurolang_apps {neurolang_apps.__file__}; commit {head}")
+
+
 def run_one(arm, text, cap):
     import threading
     from neurolang_apps.utils.llm import validation as v
@@ -93,6 +105,7 @@ def free_gb():
 
 def run(out_path, stored):
     from datalog_agent import DatalogArm
+    print(imports_line(), flush=True)
     cap = os.environ.get("H2_CHILD_MB", "9000")
     items = programs(stored)
     done = set()
@@ -130,6 +143,7 @@ def fill(out_path):
     """Runs the default solvers on the records of OUT whose refusal was not counted as one when they ran, into
     OUT.fill.jsonl, which load() merges."""
     from datalog_agent import DatalogArm
+    print(imports_line(), flush=True)
     cap = os.environ.get("H2_CHILD_MB", "9000")
     side = Path(out_path).with_suffix(".fill.jsonl")
     done = {(r["id"], r["text"]) for r in map(json.loads, open(side))} if side.exists() else set()

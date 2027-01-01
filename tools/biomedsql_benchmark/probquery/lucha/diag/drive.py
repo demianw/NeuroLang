@@ -9,7 +9,7 @@ for spec in sys.argv[4:]:
     a = spec.split()
     args = a[:3] + [str(CAP + 100), str(T + 100)] + (a[3:] or ["default"])
     out = f"/private/tmp/nl-hard2-diag/drive_{a[0]}_{a[1]}_{a[2]}.out"
-    p = subprocess.Popen([PY, "-W", "ignore", "-I", "/private/tmp/nl-hard2-diag/toy2.py", *args],
+    p = subprocess.Popen([PY, "-W", "ignore", "-P", "-s", "/private/tmp/nl-hard2-diag/toy2.py", *args],
                          stdout=open(out, "w"), stderr=subprocess.STDOUT)
     t0, peak = time.time(), 0.0
     while p.poll() is None:
@@ -20,3 +20,4 @@ for spec in sys.argv[4:]:
             break
     else:
         print((open(out).read().strip().splitlines() or ["(no output)"])[-1] + f" [external peak {peak:.2f} GB]", flush=True)
+    print("  " + next((l for l in open(out) if l.startswith("imports")), "imports: not recorded").strip(), flush=True)

@@ -14,6 +14,8 @@ def watch():
             print(f"nA={nA} nB={nB} shared={nS} {solvers}: STOPPED at footprint {f:.2f} GB after {time.time()-t0:.0f} s", flush=True); os._exit(9)
         time.sleep(0.5)
 from neurolang.frontend import NeurolangPDL
+import neurolang, nl_core
+print("imports: neurolang", neurolang.__file__, "nl_core", nl_core.__file__, flush=True)
 kw = {}
 if solvers == "wmc":
     from nl_core.probabilistic import weighted_model_counting as w

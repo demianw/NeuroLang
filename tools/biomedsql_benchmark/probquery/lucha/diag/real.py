@@ -12,6 +12,8 @@ sys.path.insert(0, ".")
 from nl_expr.config import config
 if os.environ.get("MINIMIZE"): config["PROBABILISTIC_SOLVER"]["sdd_minimization"] = "True"
 from engine import build
+import neurolang, nl_core, neurolang_apps
+print("imports: neurolang", neurolang.__file__, "nl_core", nl_core.__file__, "neurolang_apps", neurolang_apps.__file__, flush=True)
 nl = build(mesh="E")
 print("built", flush=True)
 t0 = time.time()
@@ -33,9 +35,11 @@ while p.poll() is None:
         built_at, built_fp = time.time(), f
     if f > CAP or time.time() - t0 > TMAX:
         p.kill(); p.wait()
+        print(next((l for l in open(OUTF) if l.startswith("imports")), "imports: not recorded").strip())
         print(f"STOPPED: footprint {f:.2f} GB, peak {peak:.2f} GB, {time.time() - (built_at or t0):.0f} s after the build "
               f"(footprint after the build {built_fp} GB); minimize={bool(os.environ.get('MINIMIZE'))}")
         sys.exit(0)
 out = open(OUTF).read()
+print(next((l for l in out.splitlines() if l.startswith("imports")), "imports: not recorded"))
 print(out.strip().splitlines()[-1], f"| peak footprint {peak:.2f} GB, after the build {built_fp:.2f} GB; "
       f"minimize={bool(os.environ.get('MINIMIZE'))}")

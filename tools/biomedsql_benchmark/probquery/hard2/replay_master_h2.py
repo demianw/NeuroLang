@@ -30,6 +30,18 @@ def free_gb():
     return sum(pages[f"Pages {k}"] for k in ("free", "inactive", "speculative")) * 4096 / 2 ** 30
 
 
+def imports_line():
+    """The files of the imported NeuroLang packages, and the git commit of the checkout neurolang comes from."""
+    import subprocess
+    import neurolang
+    import neurolang_apps
+    import nl_core
+    head = subprocess.run(["git", "-C", os.path.dirname(neurolang.__file__), "rev-parse", "HEAD"],
+                          capture_output=True, text=True).stdout.strip() or "not a git checkout"
+    return (f"imports: neurolang {neurolang.__file__}, nl_core {nl_core.__file__}, "
+            f"neurolang_apps {neurolang_apps.__file__}; commit {head}")
+
+
 def evaluate(arm, text):
     cap = os.environ.get("H2_CHILD_MB")
     if not cap:
@@ -47,6 +59,7 @@ def evaluate(arm, text):
 
 def run(out_path):
     from datalog_agent import DatalogArm
+    print(imports_line(), flush=True)
     items = [json.loads(l) for l in open(PIN)]
     done = set()
     if Path(out_path).exists():
