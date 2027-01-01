@@ -1,0 +1,18 @@
+combined copy of ec18ae1be96c67f7ff486ed2e4bbbc0be493004f
+free 52 GB
+turn taken 2027-01-01 10:21:59
+imports: neurolang /private/tmp/nl_hard2_combined/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl_hard2_combined/packages/nl_core/nl_core/__init__.py neurolang_apps /private/tmp/nl_hard2_combined/packages/neurolang_apps/neurolang_apps/__init__.py
+answer [(0.6353492122668076,)] solve seconds 0.5 | peak footprint 7.40 GB, after the build 5.84 GB; minimize=False
+nA=5 nB=10 shared=4 fill=0 default: answer [(0.5199199647977234,)], 0.4 s, peak footprint 0.12 GB [external peak 0.13 GB]
+  imports: neurolang /private/tmp/nl_hard2_combined/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl_hard2_combined/packages/nl_core/nl_core/__init__.py
+nA=5 nB=12 shared=4 fill=0 default: answer [(0.5409955303175872,)], 0.4 s, peak footprint 0.12 GB [external peak 0.13 GB]
+  imports: neurolang /private/tmp/nl_hard2_combined/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl_hard2_combined/packages/nl_core/nl_core/__init__.py
+nA=5 nB=13 shared=4 fill=0 default: answer [(0.5502709866443312,)], 0.4 s, peak footprint 0.13 GB [external peak 0.13 GB]
+  imports: neurolang /private/tmp/nl_hard2_combined/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl_hard2_combined/packages/nl_core/nl_core/__init__.py
+nA=5 nB=14 shared=4 fill=0 default: answer [(0.558795131008609,)], 0.4 s, peak footprint 0.13 GB [external peak 0.13 GB]
+  imports: neurolang /private/tmp/nl_hard2_combined/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl_hard2_combined/packages/nl_core/nl_core/__init__.py
+nA=5 nB=25 shared=4 fill=0 default: answer [(0.6173171384665478,)], 0.4 s, peak footprint 0.12 GB [external peak 0.13 GB]
+  imports: neurolang /private/tmp/nl_hard2_combined/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl_hard2_combined/packages/nl_core/nl_core/__init__.py
+nA=5 nB=25 shared=4 fill=5979 default: answer [(0.6173171384665479,)], 0.4 s, peak footprint 0.12 GB [external peak 0.12 GB]
+  imports: neurolang /private/tmp/nl_hard2_combined/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl_hard2_combined/packages/nl_core/nl_core/__init__.py
+turn released 2027-01-01 10:22:36, exit 0

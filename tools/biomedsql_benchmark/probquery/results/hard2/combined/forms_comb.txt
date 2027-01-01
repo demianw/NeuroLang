@@ -1,0 +1,77 @@
+# Written by hard2/forms_h2.py report forms_comb.jsonl
+Distinct programs with PROB written by agents on H21-H40, run with the lifted solvers alone (120 s, child cap); declined ones run again with the default solvers.
+template | programs | lifted | declined | declined, default answers | declined, default over the caps | declined, default error | other error | rewrite failed
+H21 | 53 | 19 | 23 | 23 | 0 | 0 | 11 | 0
+H22 | 55 | 39 | 1 | 1 | 0 | 0 | 15 | 0
+H23 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0
+H24 | 10 | 8 | 0 | 0 | 0 | 0 | 2 | 0
+H25 | 41 | 7 | 10 | 7 | 0 | 3 | 24 | 0
+H26 | 36 | 11 | 0 | 0 | 0 | 0 | 25 | 0
+H27 | 25 | 4 | 5 | 4 | 0 | 1 | 16 | 0
+H28 | 36 | 10 | 0 | 0 | 0 | 0 | 26 | 0
+H29 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0
+H30 | 78 | 27 | 4 | 1 | 3 | 0 | 47 | 0
+H31 | 108 | 45 | 2 | 2 | 0 | 0 | 61 | 0
+H32 | 94 | 35 | 13 | 12 | 0 | 1 | 46 | 0
+H33 | 62 | 16 | 19 | 18 | 0 | 1 | 27 | 0
+H34 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0
+H35 | 52 | 12 | 22 | 22 | 0 | 0 | 18 | 0
+H36 | 27 | 7 | 0 | 0 | 0 | 0 | 20 | 0
+H37 | 34 | 13 | 16 | 16 | 0 | 0 | 5 | 0
+H38 | 64 | 25 | 19 | 19 | 0 | 0 | 20 | 0
+H39 | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0
+H40 | 59 | 15 | 2 | 1 | 1 | 0 | 42 | 0
+all | 885 | 344 | 136 | 126 | 4 | 6 | 405 | 0
+templates with no program: none
+
+Reasons for declining, by template:
+  H21: 23 x NotUnateException
+  H22: 1 x NonLiftableException
+  H25: 7 x NotUnateException
+  H25: 3 x NonLiftableException
+  H27: 4 x NotUnateException
+  H27: 1 x NonLiftableException: normal form too large
+  H30: 3 x NotUnateException
+  H30: 1 x UnsupportedSolverError
+  H31: 2 x NotUnateException
+  H32: 4 x NotUnateException
+  H32: 4 x UnsupportedSolverError
+  H32: 3 x NonLiftableException
+  H32: 2 x NonLiftableException: normal form too large
+  H33: 14 x NotUnateException
+  H33: 4 x NonLiftableException
+  H33: 1 x NonLiftableException: normal form too large
+  H35: 17 x NonLiftableException
+  H35: 4 x NonLiftableException: normal form too large
+  H35: 1 x UnsupportedSolverError
+  H37: 15 x NonLiftableException
+  H37: 1 x NonLiftableException: normal form too large
+  H38: 19 x NotUnateException
+  H40: 1 x NonLiftableException
+  H40: 1 x NonLiftableException: normal form too large
+
+Declined programs over the caps with the default solvers, or slower than 30 s or above 4 GB:
+  H30-6 (qwen38-27b-ilaas-a22-e0-dev): 54.23 s, peak 8.79 GB, memory cap of the check (9000 MB)
+    ad_causal(a) :- ad_gwas(_, a, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(a, 'FBXO33', 'AD')
+    pd_causal(b) :- pd_gwas(_, b, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(b, 'FBXO33', 'PD')
+    ad1() :- ad_causal(a)
+    ad2() :- ad_causal(a1), ad_causal(a2), (a1 != a2)
+    pd_exists() :- pd_causal(b)
+    pd2() :- pd_causal(b1), pd_causal(b2), (b1 != b2)
+    ans(p) :- PROB[ ((ad1(), ~pd_exists()) | (ad2(), pd_exists(), ~pd2()))] = p
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): 54.79 s, peak 8.76 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[ad_causal(s), (~exists(t; pd_causal(t)) | ad_causal(s2), (s2 != s))] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): 54.7 s, peak 8.76 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[ad_causal(s), (~exists(t; pd_causal(t)) | exists(s2; ad_causal(s2), (s2 != s)))] = p.
+  H40-7 (qwen38-27b-ilaas-a22-e1-dev): 86.46 s, peak 8.36 GB, memory cap of the check (9000 MB)
+    under(k, k) :- rdfs:label(k, 'Hypogonadism').
+    under(c, k) :- rdfs:subClassOf(c, p), under(p, k).
+    h1(d) :- rdfs:label(k, 'Hypogonadism'), under(c, k), rdfs:label(c, m), indication_success(d, m).
+    under2(k, k) :- rdfs:label(k, 'Sex Chromosome Disorders').
+    under2(c, k) :- rdfs:subClassOf(c, p), under2(p, k).
+    h2(d) :- rdfs:label(k, 'Sex Chromosome Disorders'), under2(c, k), rdfs:label(c, m), indication_success(d, m).
+    ans(p) :- PROB[COUNT(d1; h1(d1), h2(d2)) > 4] = p.

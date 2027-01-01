@@ -62,7 +62,8 @@ def imports_line():
     import neurolang_apps
     import nl_core
     head = subprocess.run(["git", "-C", os.path.dirname(neurolang.__file__), "rev-parse", "HEAD"],
-                          capture_output=True, text=True).stdout.strip() or "not a git checkout"
+                          capture_output=True, text=True).stdout.strip() or (
+        f"copy of {os.environ['H2_BUILD_COMMIT']}" if os.environ.get("H2_BUILD_COMMIT") else "not a git checkout")
     return (f"imports: neurolang {neurolang.__file__}, nl_core {nl_core.__file__}, "
             f"neurolang_apps {neurolang_apps.__file__}; commit {head}")
 
@@ -71,14 +72,17 @@ def run_one(arm, text, cap):
     import threading
     from neurolang_apps.utils.llm import validation as v
     import ctypes
-    box, stop = {"peak": 0.0}, threading.Event()
+    box, stop = {"peak": 0.0, "rss": 0.0}, threading.Event()
     lib, info = ctypes.CDLL("/usr/lib/libproc.dylib"), (ctypes.c_uint64 * 64)()
 
-    def watch():  # ri_phys_footprint of the children in_child is running (validation.RUNNING), each second
+    def watch():  # the children in_child is running (validation.RUNNING), each second: ri_phys_footprint (the
+        # memory of the child's own, as in_child's cap measures it: without the pages of the loaded tables it shares
+        # with the parent) and ri_resident_size (ps rss: with the shared pages it has touched)
         while not stop.is_set():
             for pid in list(v.RUNNING):
                 if lib.proc_pid_rusage(pid, 2, info) == 0:
                     box["peak"] = max(box["peak"], info[9] / 2 ** 30)
+                    box["rss"] = max(box["rss"], info[8] / 2 ** 30)
             stop.wait(1)
     threading.Thread(target=watch, daemon=True).start()
     t0 = time.time()
@@ -93,7 +97,68 @@ def run_one(arm, text, cap):
     finally:
         stop.set()
     return {"answer": r.get("answer"), "error": r.get("error", ""), "seconds": round(time.time() - t0, 2),
-            "peak_gb": round(box["peak"], 2)}
+            "peak_gb": round(box["peak"], 2), "peak_rss_gb": round(box["rss"], 2)}
+
+
+def run_rss(arm, text, cap_gb, seconds):
+    """As the runner of the other session (rerun1880.py): a fork, stopped when its resident size (with the shared
+    tables) passes cap_gb or after seconds; also its footprint. Sampled each 0.1 s."""
+    import ctypes
+    import signal
+    lib, info = ctypes.CDLL("/usr/lib/libproc.dylib"), (ctypes.c_uint64 * 64)()
+    r, w = os.pipe()
+    t0 = time.time()
+    pid = os.fork()
+    if pid == 0:
+        os.close(r)
+        try:
+            msg = arm.evaluate(text)
+            msg = {"answer": msg.get("answer"), "error": msg.get("error", "")}
+        except BaseException as e:  # noqa: BLE001
+            msg = {"answer": None, "error": f"{type(e).__name__}: {str(e)[:200]}"}
+        os.write(w, json.dumps(msg).encode())
+        os._exit(0)
+    os.close(w)
+    rss = fp = 0.0
+    why = None
+    while os.waitpid(pid, os.WNOHANG) == (0, 0):
+        if lib.proc_pid_rusage(pid, 2, info) == 0:
+            rss, fp = max(rss, info[8] / 2 ** 30), max(fp, info[9] / 2 ** 30)
+        if rss > cap_gb or time.time() - t0 > seconds:
+            why = f"memory cap ({cap_gb} GB resident)" if rss > cap_gb else f"time limit ({seconds} s)"
+            os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
+            break
+        time.sleep(0.1)
+    data = os.read(r, 65536)
+    os.close(r)
+    msg = {"answer": None, "error": why} if why else (json.loads(data) if data else {"answer": None, "error": "died"})
+    return {**msg, "seconds": round(time.time() - t0, 2), "peak_rss_gb": round(rss, 2), "peak_gb": round(fp, 2)}
+
+
+def over_caps(r):
+    """The program reached a memory or time cap of the check: with the default solvers, or with the lifted alone."""
+    e = (r.get("default") or r.get("lifted") or {}).get("error", "")
+    return "memory cap" in e or "time limit" in e
+
+
+def rss_pass(out_path, cap_gb, seconds):
+    """The programs of OUT over the caps, again with the default solvers, as rss_run (cap_gb resident, seconds), into
+    OUT.rssCAP.jsonl; the DatalogArm is built once and each program forks from it."""
+    from datalog_agent import DatalogArm
+    print(imports_line(), flush=True)
+    side = Path(out_path).with_suffix(f".rss{int(cap_gb)}.jsonl")
+    done = {(r["id"], r["text"]) for r in map(json.loads, open(side))} if side.exists() else set()
+    os.environ["PQ_SOLVERS"] = "default"
+    arm = DatalogArm()
+    with open(side, "a") as out:
+        for r in load(out_path):
+            if r.get("text") and over_caps(r) and (r["id"], r["text"]) not in done:
+                while free_gb() < float(os.environ.get("H2_MIN_FREE_GB", 0)):
+                    time.sleep(30)
+                out.write(json.dumps({"id": r["id"], "text": r["text"], "template": r["template"],
+                                      "rss": run_rss(arm, r["text"], cap_gb, seconds)}) + "\n")
+                out.flush()
 
 
 def free_gb():
@@ -236,7 +301,9 @@ def report(path):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] in ("report", "fill"):
+    if sys.argv[1] == "rss":
+        rss_pass(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]))
+    elif sys.argv[1] in ("report", "fill"):
         (report if sys.argv[1] == "report" else fill)(sys.argv[2])
     else:
         run(sys.argv[1], sys.argv[2:])

@@ -37,7 +37,8 @@ def imports_line():
     import neurolang_apps
     import nl_core
     head = subprocess.run(["git", "-C", os.path.dirname(neurolang.__file__), "rev-parse", "HEAD"],
-                          capture_output=True, text=True).stdout.strip() or "not a git checkout"
+                          capture_output=True, text=True).stdout.strip() or (
+        f"copy of {os.environ['H2_BUILD_COMMIT']}" if os.environ.get("H2_BUILD_COMMIT") else "not a git checkout")
     return (f"imports: neurolang {neurolang.__file__}, nl_core {nl_core.__file__}, "
             f"neurolang_apps {neurolang_apps.__file__}; commit {head}")
 

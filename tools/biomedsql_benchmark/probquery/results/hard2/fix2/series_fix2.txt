@@ -1,0 +1,19 @@
+fix worktree HEAD e4b0d13b66c71f20ce7610a48e257d9c262f668d, status: 0 changed files, 2027-01-01 04:09:24
+free 48 GB
+turn taken 2027-01-01 04:09:24
+imports: neurolang /private/tmp/nl-1880/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl-1880/packages/nl_core/nl_core/__init__.py neurolang_apps /private/tmp/nl_hard2_m6/venv/lib/python3.12/site-packages/neurolang_apps/__init__.py
+answer [(0.6353492122668076,)] solve seconds 0.5 | peak footprint 7.67 GB, after the build 7.67 GB; minimize=False
+nA=5 nB=10 shared=4 fill=0 default: answer [(0.5199199647977234,)], 0.4 s, peak footprint 0.12 GB [external peak 0.13 GB]
+  imports: neurolang /private/tmp/nl-1880/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl-1880/packages/nl_core/nl_core/__init__.py
+nA=5 nB=12 shared=4 fill=0 default: answer [(0.5409955303175872,)], 0.3 s, peak footprint 0.12 GB [external peak 0.12 GB]
+  imports: neurolang /private/tmp/nl-1880/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl-1880/packages/nl_core/nl_core/__init__.py
+nA=5 nB=13 shared=4 fill=0 default: answer [(0.5502709866443313,)], 0.4 s, peak footprint 0.12 GB [external peak 0.12 GB]
+  imports: neurolang /private/tmp/nl-1880/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl-1880/packages/nl_core/nl_core/__init__.py
+nA=5 nB=14 shared=4 fill=0 default: answer [(0.558795131008609,)], 0.4 s, peak footprint 0.13 GB [external peak 0.13 GB]
+  imports: neurolang /private/tmp/nl-1880/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl-1880/packages/nl_core/nl_core/__init__.py
+nA=5 nB=25 shared=4 fill=0 default: answer [(0.6173171384665479,)], 0.5 s, peak footprint 0.14 GB [external peak 0.14 GB]
+  imports: neurolang /private/tmp/nl-1880/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl-1880/packages/nl_core/nl_core/__init__.py
+nA=5 nB=25 shared=4 fill=5979 default: answer [(0.6173171384665478,)], 0.5 s, peak footprint 0.13 GB [external peak 0.14 GB]
+  imports: neurolang /private/tmp/nl-1880/packages/neurolang/neurolang/__init__.py nl_core /private/tmp/nl-1880/packages/nl_core/nl_core/__init__.py
+turn released 2027-01-01 04:10:20, exit 0
+fix worktree HEAD e4b0d13b66c71f20ce7610a48e257d9c262f668d, status: 0 changed files, 2027-01-01 04:10:20
