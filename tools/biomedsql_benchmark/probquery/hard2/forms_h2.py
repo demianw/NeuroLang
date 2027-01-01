@@ -122,7 +122,39 @@ def run(out_path, stored):
 
 
 def declined(err):
-    return err.startswith(("NotUnateException", "NonLiftableException"))
+    """The lifted solvers refuse the query (with the default solvers it goes to model counting)."""
+    return err.startswith(("NotUnateException", "NonLiftableException", "UnsupportedSolverError"))
+
+
+def fill(out_path):
+    """Runs the default solvers on the records of OUT whose refusal was not counted as one when they ran, into
+    OUT.fill.jsonl, which load() merges."""
+    from datalog_agent import DatalogArm
+    cap = os.environ.get("H2_CHILD_MB", "9000")
+    side = Path(out_path).with_suffix(".fill.jsonl")
+    done = {(r["id"], r["text"]) for r in map(json.loads, open(side))} if side.exists() else set()
+    os.environ["PQ_SOLVERS"] = "default"
+    default = DatalogArm()
+    with open(side, "a") as out:
+        for r in map(json.loads, open(out_path)):
+            if (r.get("text") and "default" not in r and r["lifted"]["answer"] is None
+                    and declined(r["lifted"]["error"]) and (r["id"], r["text"]) not in done):
+                while free_gb() < float(os.environ.get("H2_MIN_FREE_GB", 0)):
+                    time.sleep(30)
+                out.write(json.dumps({"id": r["id"], "text": r["text"], "default": run_one(default, r["text"], cap)})
+                          + "\n")
+                out.flush()
+
+
+def load(path):
+    recs = [json.loads(l) for l in open(path)]
+    side = Path(path).with_suffix(".fill.jsonl")
+    if side.exists():
+        extra = {(r["id"], r["text"]): r["default"] for r in map(json.loads, open(side))}
+        for r in recs:
+            if (r["id"], r.get("text")) in extra:
+                r["default"] = extra[r["id"], r["text"]]
+    return recs
 
 
 def reason(err):
@@ -133,7 +165,7 @@ def reason(err):
 
 def report(path):
     from collections import Counter, defaultdict
-    recs = [json.loads(l) for l in open(path)]
+    recs = load(path)
     by = defaultdict(Counter)
     reasons = defaultdict(Counter)
     slow = defaultdict(list)
@@ -190,4 +222,7 @@ def report(path):
 
 
 if __name__ == "__main__":
-    report(sys.argv[2]) if sys.argv[1] == "report" else run(sys.argv[1], sys.argv[2:])
+    if sys.argv[1] in ("report", "fill"):
+        (report if sys.argv[1] == "report" else fill)(sys.argv[2])
+    else:
+        run(sys.argv[1], sys.argv[2:])

@@ -1,0 +1,6 @@
+fix worktree HEAD eebbe78dffdd3ba6dcbd0a7de3800966f318423a, status: 0 changed files, 2027-01-01 01:03:41
+/private/tmp/nl-1880/packages/neurolang/neurolang/__init__.py /private/tmp/nl-1880/packages/nl_core/nl_core/__init__.py /private/tmp/nl_hard2_m3/venv/lib/python3.12/site-packages/neurolang_apps/__init__.py
+turn taken 2027-01-01 01:03:41
+answer [(0.6353492122668076,)] solve seconds 0.5 | peak footprint 7.69 GB, after the build 7.64 GB; minimize=False
+turn released 2027-01-01 01:03:49, exit 0
+fix worktree HEAD eebbe78dffdd3ba6dcbd0a7de3800966f318423a, status: 0 changed files, 2027-01-01 01:03:49

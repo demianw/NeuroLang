@@ -1,0 +1,548 @@
+# Written by hard2/compare_builds_h2.py: m3, pr1882, mcfix
+
+## Engine check (888 stored programs, both settings)
+build | programs | right | WRONG NUMBER | no answer | right on m3, not here
+m3 | 888 | 797 | 0 | 91 | -
+pr1882 | 888 | 798 | 0 | 90 | 1
+mcfix | 888 | 799 | 0 | 89 | 0
+
+WRONG NUMBERS: 0
+
+Right on m3, not right here: 1
+  pr1882 default stored:qwen38-27b-ilaas-a18-qg H2-0: memory cap of the check (9000 MB) (238.11 s; m3 246.65 s)
+    ans(p) :- PROB[ ((exists(d1; test_evidence(d1, 'AP4M1', 'PSP'), dataset_reliable(d1)), exists(d2; test_evidence(d2, 'CEP57', 'PSP'), dataset_reliable(d2))) |
+      (exists(d1; test_evidence(d1, 'AP4M1', 'PSP'), dataset_reliable(d1)), exists(d3; test_evidence(d3, 'MAPT-AS1', 'PSP'), dataset_reliable(d3))) |
+      (exists(d1; test_evidence(d1, 'AP4M1', 'PSP'), dataset_reliable(d1)), exists(d4; test_evidence(d4, 'MTMR2', 'PSP'), dataset_reliable(d4))) |
+      (exists(d2; test_evidence(d2, 'CEP57', 'PSP'), dataset_reliable(d2)), exists(d3; test_evidence(d3, 'MAPT-AS1', 'PSP'), dataset_reliable(d3))) |
+      (exists(d2; test_evidence(d2, 'CEP57', 'PSP'), dataset_reliable(d2)), exists(d4; test_evidence(d4, 'MTMR2', 'PSP'), dataset_reliable(d4))) |
+      (exists(d3; test_evidence(d3, 'MAPT-AS1', 'PSP'), dataset_reliable(d3)), exists(d4; test_evidence(d4, 'MTMR2', 'PSP'), dataset_reliable(d4))))] = p.
+
+Programs not answered right, or slower than 30 s, on any build (engine check):
+  default ref H14-1: m3 memory cap of the check (9000 MB) 65.96 s; pr1882 memory cap of the check (9000 MB) 66.75 s; mcfix right 1.23 s
+  default ref H9-2: m3 memory cap of the check (9000 MB) 72.69 s; pr1882 memory cap of the check (9000 MB) 70.87 s; mcfix right 0.6 s
+  default stored:qwen38-27b-ilaas-a18-qg H2-0: m3 right 246.65 s; pr1882 memory cap of the check (9000 MB) 238.11 s; mcfix right 7.97 s
+  lifted ref H10-0: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s
+  lifted ref H10-1: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.38 s
+  lifted ref H10-10: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.37 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.41 s
+  lifted ref H10-11: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.41 s
+  lifted ref H10-2: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.38 s
+  lifted ref H10-3: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.38 s
+  lifted ref H10-4: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s
+  lifted ref H10-5: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s
+  lifted ref H10-6: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.43 s
+  lifted ref H10-7: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.38 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.41 s
+  lifted ref H10-8: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.37 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.39 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.42 s
+  lifted ref H10-9: m3 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.37 s; pr1882 NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.46 s; mcfix NotUnateException: Query ∃{S{fresh_00000020: Unknown} st ∃{S 0.4 s
+  lifted ref H11-0: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.32 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.32 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.32 s
+  lifted ref H11-1: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.32 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s
+  lifted ref H11-10: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s
+  lifted ref H11-11: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s
+  lifted ref H11-2: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.32 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s
+  lifted ref H11-3: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.32 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s
+  lifted ref H11-4: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.32 s
+  lifted ref H11-5: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.33 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.29 s
+  lifted ref H11-6: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s
+  lifted ref H11-7: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s
+  lifted ref H11-8: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s
+  lifted ref H11-9: m3 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.31 s; pr1882 NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s; mcfix NotUnateException: Query ∃{S{fresh_00000015: Unknown} st ∃{S 0.3 s
+  lifted ref H13-0: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.26 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.26 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.38 s
+  lifted ref H13-1: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.24 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.4 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.24 s
+  lifted ref H13-10: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.25 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.24 s
+  lifted ref H13-11: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.24 s
+  lifted ref H13-2: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.41 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.25 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.38 s
+  lifted ref H13-3: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.24 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.4 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.24 s
+  lifted ref H13-4: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.38 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.24 s
+  lifted ref H13-5: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.25 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.37 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.38 s
+  lifted ref H13-6: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.25 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.24 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.23 s
+  lifted ref H13-7: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.25 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.4 s
+  lifted ref H13-8: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.23 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s
+  lifted ref H13-9: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.38 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.39 s
+  lifted ref H14-0: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.89 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.7 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.73 s
+  lifted ref H14-1: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.72 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.72 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.73 s
+  lifted ref H14-10: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.71 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.71 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.75 s
+  lifted ref H14-11: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.87 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.85 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.74 s
+  lifted ref H14-2: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.86 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.9 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.73 s
+  lifted ref H14-3: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.78 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.76 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.8 s
+  lifted ref H14-4: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.86 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.92 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.74 s
+  lifted ref H14-5: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.85 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.74 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.78 s
+  lifted ref H14-6: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.69 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.79 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.77 s
+  lifted ref H14-7: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.7 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.75 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.73 s
+  lifted ref H14-8: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.76 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.73 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.73 s
+  lifted ref H14-9: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.68 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.79 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.74 s
+  lifted ref H19-0: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s
+  lifted ref H19-1: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s
+  lifted ref H19-10: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s
+  lifted ref H19-11: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s
+  lifted ref H19-2: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s
+  lifted ref H19-3: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s
+  lifted ref H19-4: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s
+  lifted ref H19-5: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s
+  lifted ref H19-6: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s
+  lifted ref H19-7: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s
+  lifted ref H19-8: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s
+  lifted ref H19-9: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.27 s
+  lifted ref H9-0: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s
+  lifted ref H9-1: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s
+  lifted ref H9-10: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.25 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s
+  lifted ref H9-11: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.25 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s
+  lifted ref H9-2: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s
+  lifted ref H9-3: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s
+  lifted ref H9-4: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s
+  lifted ref H9-5: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s
+  lifted ref H9-6: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.22 s
+  lifted ref H9-7: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.22 s
+  lifted ref H9-8: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.25 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.25 s
+  lifted ref H9-9: m3 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s; pr1882 NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.23 s; mcfix NotUnateException: Query ∃{S{d2: str} st ∃{S{d1: str} st ∀{S 0.24 s
+  lifted stored:qwen38-27b-ilaas-a18-qg H2-0: m3 NonLiftableException: A normal form of 81 formulas, more tha 7.26 s; pr1882 NonLiftableException: A normal form of 81 formulas, more tha 7.49 s; mcfix NonLiftableException: A normal form of 81 formulas, more tha 7.15 s
+  lifted stored:qwen38-27b-ilaas-a18-qg H2-1: m3 NonLiftableException: A normal form of 81 formulas, more tha 7.1 s; pr1882 NonLiftableException: A normal form of 81 formulas, more tha 7.27 s; mcfix NonLiftableException: A normal form of 81 formulas, more tha 6.99 s
+  lifted stored:qwen38-27b-ilaas-a18-qg H2-3: m3 NonLiftableException: A normal form of 81 formulas, more tha 7.13 s; pr1882 NonLiftableException: A normal form of 81 formulas, more tha 7.26 s; mcfix NonLiftableException: A normal form of 81 formulas, more tha 6.95 s
+  lifted stored:qwen38-27b-ilaas-a18-qg H2-5: m3 NonLiftableException: A normal form of 81 formulas, more tha 7.07 s; pr1882 NonLiftableException: A normal form of 81 formulas, more tha 7.18 s; mcfix NonLiftableException: A normal form of 81 formulas, more tha 7.03 s
+  lifted stored:qwen38-27b-ilaas-a18-qg-rep2 H2-3: m3 NonLiftableException: A normal form of 81 formulas, more tha 7.34 s; pr1882 NonLiftableException: A normal form of 81 formulas, more tha 7.13 s; mcfix NonLiftableException: A normal form of 81 formulas, more tha 6.77 s
+  lifted stored:qwen38-27b-ilaas-a18-qg-rep3 H2-4: m3 NonLiftableException: A normal form of 81 formulas, more tha 7.02 s; pr1882 NonLiftableException: A normal form of 81 formulas, more tha 7.25 s; mcfix NonLiftableException: A normal form of 81 formulas, more tha 6.81 s
+  lifted stored:qwen38-27b-ilaas-a18-qg-rep3 H2-5: m3 NonLiftableException: A normal form of 81 formulas, more tha 7.19 s; pr1882 NonLiftableException: A normal form of 81 formulas, more tha 7.32 s; mcfix NonLiftableException: A normal form of 81 formulas, more tha 6.98 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H21-6: m3 NotUnateException: Query ∃{S{fresh_00000017: Unknown} st ∀{S 0.42 s; pr1882 right 1.21 s; mcfix NotUnateException: Query ∃{S{fresh_00000017: Unknown} st ∀{S 0.27 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H22-6: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.52 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.48 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.37 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H25-6: m3 NotUnateException: Query ∃{S{h1: str} st ∃{S{fresh_00000140: 1.98 s; pr1882 NotUnateException: Query ∃{S{h1: str} st ∃{S{fresh_00000140: 1.99 s; mcfix NotUnateException: Query ∃{S{h1: str} st ∃{S{fresh_00000140: 1.86 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H25-7: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.67 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.7 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.58 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H27-6: m3 NotUnateException: Query ∃{S{fresh_00000096: Unknown} st ∃{S 0.55 s; pr1882 right 2.33 s; mcfix NotUnateException: Query ∃{S{fresh_00000096: Unknown} st ∃{S 0.41 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H30-6: m3 NotUnateException: Query ∃{S{fresh_00000186: Unknown} st ∃{S 1.15 s; pr1882 NonLiftableException: A normal form of 59049 formulas, more  3.32 s; mcfix NotUnateException: Query ∃{S{fresh_00000185: Unknown} st ∃{S 1.2 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H33-7: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.48 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.45 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.38 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H35-6: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.86 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 1.0 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.92 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H37-6: m3 NonLiftableException: ("Query %s not liftable, algorithm can 0.29 s; pr1882 NonLiftableException: ("Query %s not liftable, algorithm can 0.28 s; mcfix NonLiftableException: ("Query %s not liftable, algorithm can 0.19 s
+  lifted stored:qwen38-27b-ilaas-a22-e2-dev H38-6: m3 NotUnateException: Query ∃{S{d: str} st ∃{S{fresh_00000036:  0.41 s; pr1882 NotUnateException: Query ∃{S{d: str} st ∃{S{fresh_00000036:  0.42 s; mcfix NotUnateException: Query ∃{S{d: str} st ∃{S{fresh_00000036:  0.31 s
+
+## Forms check (885 agent programs on H21-H40)
+template | m3: lifted / declined, default answers / declined, over the caps | pr1882: lifted / declined, default answers / declined, over the caps | mcfix: lifted / declined, default answers / declined, over the caps
+H21 | 19 / 9 / 14 | 38 / 2 / 2 | 19 / 23 / 0
+H22 | 15 / 11 / 13 | 15 / 11 / 13 | 15 / 11 / 13
+H23 | 7 / 0 / 2 | 7 / 0 / 2 | 7 / 0 / 2
+H24 | 8 / 0 / 0 | 8 / 0 / 0 | 8 / 0 / 0
+H25 | 7 / 7 / 0 | 7 / 7 / 0 | 7 / 7 / 0
+H26 | 11 / 0 / 0 | 11 / 0 / 0 | 11 / 0 / 0
+H27 | 4 / 4 / 0 | 7 / 1 / 0 | 4 / 4 / 0
+H28 | 10 / 0 / 0 | 10 / 0 / 0 | 10 / 0 / 0
+H29 | 6 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0
+H30 | 15 / 1 / 14 | 15 / 1 / 15 | 15 / 1 / 15
+H31 | 23 / 3 / 21 | 25 / 1 / 21 | 23 / 4 / 20
+H32 | 35 / 12 / 0 | 38 / 9 / 0 | 35 / 12 / 0
+H33 | 16 / 19 / 0 | 24 / 10 / 0 | 16 / 19 / 0
+H34 | 10 / 0 / 0 | 10 / 0 / 0 | 10 / 0 / 0
+H35 | 12 / 22 / 0 | 12 / 21 / 1 | 12 / 22 / 0
+H36 | 7 / 0 / 0 | 7 / 0 / 0 | 7 / 0 / 0
+H37 | 13 / 16 / 0 | 13 / 16 / 0 | 13 / 16 / 0
+H38 | 25 / 8 / 11 | 25 / 8 / 11 | 25 / 19 / 0
+H39 | 26 / 0 / 0 | 26 / 0 / 0 | 26 / 0 / 0
+H40 | 14 / 1 / 1 | 14 / 1 / 1 | 14 / 1 / 1
+all | 283 / 113 / 76 | 318 / 88 / 66 | 283 / 139 / 51
+other outcomes (default error / other error / rewrite failed): m3 8 / 405 / 0; pr1882 8 / 405 / 0; mcfix 8 / 404 / 0
+
+Forms programs declined by the lifted solvers that are over the caps, fail, or take more than 30 s or 4 GB with the default solvers on any build (time s, peak GB, outcome per build):
+  H21-7 (qwen38-27b-ilaas-a22-e2-dev): m3 88.65 s 8.73 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.66 s 0.03 GB; mcfix 0.63 s 0.0 GB 0.635349
+    a() :- exists(d1; test_evidence(d1, 'AMIGO1', 'PD'), dataset_reliable(d1)).
+    b() :- exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2)).
+    ans(p) :- PROB[ ((a(), ~b()) | (~a(), b()))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e1-dev): m3 72.29 s 8.75 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.58 s 0.03 GB; mcfix 0.6 s 0.0 GB 0.635349
+    amigo_has_evidence() :- test_evidence(d, 'AMIGO1', 'PD'), dataset_reliable(d)
+    cenpv_has_evidence() :- test_evidence(d, 'CENPV', 'PD'), dataset_reliable(d)
+    ans(p) :- PROB[ ((amigo_has_evidence(), ~cenpv_has_evidence()) | (cenpv_has_evidence(), ~amigo_has_evidence()))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e2-dev): m3 67.8 s 8.65 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.54 s 0.03 GB; mcfix 0.65 s 0.0 GB 0.635349
+    ans(p) :- PROB[ ((exists(d1; test_evidence(d1, 'AMIGO1', 'PD'), dataset_reliable(d1)), ~exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2))) | (~exists(d1; test_evidence(d1, 'AMIGO1', 'PD'), dataset_reliable(d1)), exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2))))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e1-dev): m3 58.02 s 8.59 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.56 s 0.03 GB; mcfix 0.63 s 0.0 GB 0.635349
+    ans(p) :- PROB[ ((exists(d; test_evidence(d, 'AMIGO1', 'PD'), dataset_reliable(d)), ~exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2))) | (exists(d; test_evidence(d, 'CENPV', 'PD'), dataset_reliable(d)), ~exists(d2; test_evidence(d2, 'AMIGO1', 'PD'), dataset_reliable(d2))))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e2-dev): m3 82.08 s 8.67 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.6 s 0.03 GB; mcfix 0.68 s 0.0 GB 0.635349
+    ev(gene) :- test_evidence(d, gene, 'PD'), dataset_reliable(d).
+    ans(p) :- PROB[ ((ev('AMIGO1'), ~ev('CENPV')) | (~ev('AMIGO1'), ev('CENPV')))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e2-dev): m3 63.24 s 8.75 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.6 s 0.03 GB; mcfix 0.69 s 0.0 GB 0.635349
+    ev(gene, d) :- test_evidence(d, gene, 'PD'), dataset_reliable(d).
+    ans(p) :- PROB[ ((exists(d; ev('AMIGO1', d)), ~exists(d2; ev('CENPV', d2))) | (exists(d2; ev('CENPV', d2)), ~exists(d; ev('AMIGO1', d))))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e2-dev): m3 72.99 s 8.64 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.6 s 0.03 GB; mcfix 0.63 s 0.0 GB 0.635349
+    evA() :- exists(d1; test_evidence(d1, 'AMIGO1', 'PD'), dataset_reliable(d1)).
+    evB() :- exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2)).
+    ans(p) :- PROB[ ((evA(), ~evB()) | (~evA(), evB()))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e2-dev): m3 72.44 s 8.74 GB memory cap of the check (9000 MB); pr1882 72.42 s 8.77 GB memory cap of the check (9000 MB); mcfix 0.68 s 0.0 GB 0.635349
+    evA() :- exists(d1; test_evidence(d1, 'AMIGO1', 'PD'), dataset_reliable(d1)).
+    evB() :- exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2)).
+    ans(p) :- PROB[(evA() | evB()), ~(evA(), evB())] = p
+  H21-7 (qwen38-27b-ilaas-a22-e2-dev): m3 80.1 s 8.81 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.56 s 0.03 GB; mcfix 0.63 s 0.0 GB 0.635349
+    evA() :- exists(d1; test_evidence(d1, 'AMIGO1', 'PD'), dataset_reliable(d1)).
+    evB() :- exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2)).
+    notA() :- ~exists(d1; test_evidence(d1, 'AMIGO1', 'PD'), dataset_reliable(d1)).
+    notB() :- ~exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2)).
+    ans(p) :- PROB[ ((evA(), notB()) | (notA(), evB()))] = p
+  H21-7 (trace_H21-7_dev): m3 87.94 s 8.71 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.58 s 0.03 GB; mcfix 0.63 s 0.0 GB 0.635349
+    ev_amigo :- test_evidence(d, 'AMIGO1', 'PD'), dataset_reliable(d).
+    ev_cenpv :- test_evidence(d, 'CENPV', 'PD'), dataset_reliable(d).
+    ans(p) :- PROB[((ev_amigo & ~ev_cenpv) | (~ev_amigo & ev_cenpv))] = p.
+  H21-7 (qwen38-27b-ilaas-a22-e0-dev): m3 73.0 s 8.68 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.43 s 0.04 GB; mcfix 0.6 s 0.0 GB 0.635349
+    ev_amigo() :- test_evidence(d, 'AMIGO1', 'PD'), dataset_reliable(d)
+    ev_cenpv() :- test_evidence(d, 'CENPV', 'PD'), dataset_reliable(d)
+    ans(p) :- PROB[ ((ev_amigo(), ~ev_cenpv()) | (~ev_amigo(), ev_cenpv()))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e0-dev): m3 73.57 s 8.73 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.45 s 0.04 GB; mcfix 0.58 s 0.0 GB 0.635349
+    ev_amigo() :- test_evidence(d, 'AMIGO1', 'PD'), dataset_reliable(d)
+    ev_cenpv() :- test_evidence(d, 'CENPV', 'PD'), dataset_reliable(d)
+    ans(p) :- PROB[ ((ev_amigo, ~ev_cenpv) | (ev_cenpv, ~ev_amigo))] = p
+  H21-7 (qwen38-27b-ilaas-a22-e0-dev): m3 58.28 s 8.78 GB memory cap of the check (9000 MB); pr1882 70.64 s 8.7 GB memory cap of the check (9000 MB); mcfix 0.59 s 0.0 GB 0.635349
+    ev_amigo() :- test_evidence(d, 'AMIGO1', 'PD'), dataset_reliable(d)
+    ev_cenpv() :- test_evidence(d, 'CENPV', 'PD'), dataset_reliable(d)
+    ans(p) :- PROB[(ev_amigo() | ev_cenpv()), ~(ev_amigo(), ev_cenpv())] = p
+  H21-7 (qwen38-27b-ilaas-a22-e1-dev): m3 58.28 s 8.76 GB memory cap of the check (9000 MB); pr1882 lifted setting:  1.66 s 0.03 GB; mcfix 0.66 s 0.0 GB 0.635349
+    has_evidence(gene) :- test_evidence(d, gene, 'PD'), dataset_reliable(d)
+    ans(p) :- PROB[ ((has_evidence('AMIGO1'), ~has_evidence('CENPV')) | (~has_evidence('AMIGO1'), has_evidence('CENPV')))] = p
+  H22-6 (qwen38-27b-ilaas-a22-e1-dev): m3 25.35 s 1.27 GB 0.463936; pr1882 31.3 s 1.34 GB 0.463936; mcfix 0.76 s 0.0 GB 0.463936
+    ans(p) :- PROB[COUNT(d; ((dataset_reliable(d), test_evidence(d, 'RNF40', 'LBD')) | (dataset_reliable(d), test_evidence(d, 'SLC26A1', 'LBD')))) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): m3 24.61 s 1.19 GB 0.463936; pr1882 37.08 s 1.19 GB 0.463936; mcfix 0.64 s 0.0 GB 0.463936
+    ans(p) :- PROB[COUNT(d; dataset_reliable(d), (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): m3 24.74 s 1.19 GB 0.463936; pr1882 30.16 s 1.19 GB 0.463936; mcfix 0.7 s 0.0 GB 0.463936
+    ans(p) :- PROB[dataset_reliable(d1), (test_evidence(d1, 'RNF40', 'LBD') | test_evidence(d1, 'SLC26A1', 'LBD')), dataset_reliable(d2), (test_evidence(d2, 'RNF40', 'LBD') | test_evidence(d2, 'SLC26A1', 'LBD')), (d1 != d2)] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): m3 24.31 s 1.19 GB 0.463936; pr1882 32.9 s 1.19 GB 0.463936; mcfix 0.66 s 0.0 GB 0.463936
+    ev(d) :- (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))
+    ans(p) :- PROB[COUNT(d; dataset_reliable(d), ev(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e1-dev): m3 24.18 s 1.19 GB 0.463936; pr1882 31.0 s 1.19 GB 0.463936; mcfix 0.82 s 0.0 GB 0.463936
+    ev(d) :- test_evidence(d, 'RNF40', 'LBD')
+    ev(d) :- test_evidence(d, 'SLC26A1', 'LBD')
+    ans(p) :- PROB[COUNT(d; dataset_reliable(d), ev(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): m3 27.96 s 1.35 GB 0.463936; pr1882 40.99 s 1.34 GB 0.463936; mcfix 0.63 s 0.0 GB 0.463936
+    ev1(d) :- dataset_reliable(d), test_evidence(d, 'RNF40', 'LBD')
+    ev2(d) :- dataset_reliable(d), test_evidence(d, 'SLC26A1', 'LBD')
+    ans(p) :- PROB[COUNT(d; (ev1(d) | ev2(d))) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): m3 24.37 s 1.19 GB 0.463936; pr1882 36.62 s 1.19 GB 0.463936; mcfix 0.68 s 0.0 GB 0.463936
+    evidence_lbd(d) :- dataset_reliable(d), (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))
+    ans(p) :- PROB[COUNT(d; evidence_lbd(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): m3 25.8 s 1.27 GB 0.463936; pr1882 38.6 s 1.27 GB 0.463936; mcfix 0.62 s 0.0 GB 0.463936
+    evidence_lbd(d) :- dataset_reliable(d), test_evidence(d, 'RNF40', 'LBD')
+    evidence_lbd(d) :- dataset_reliable(d), test_evidence(d, 'SLC26A1', 'LBD')
+    ans(p) :- PROB[COUNT(d; evidence_lbd(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e1-dev): m3 24.47 s 1.19 GB 0.463936; pr1882 33.45 s 1.19 GB 0.463936; mcfix 0.8 s 0.0 GB 0.463936
+    qualifies(d) :- dataset_reliable(d), (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e1-dev): m3 25.64 s 1.27 GB 0.463936; pr1882 35.43 s 1.4 GB 0.463936; mcfix 0.77 s 0.0 GB 0.463936
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'RNF40', 'LBD')
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'SLC26A1', 'LBD')
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e2-dev): m3 27.11 s 1.19 GB 0.463936; pr1882 33.72 s 1.24 GB 0.463936; mcfix 0.77 s 0.0 GB 0.463936
+    supporting(d) :- dataset_reliable(d), (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))
+    ans(p) :- PROB[COUNT(d; supporting(d)) >= 2] = p
+  H22-7 (qwen38-27b-ilaas-a22-e2-dev): m3 73.47 s 8.41 GB memory cap of the check (9000 MB); pr1882 105.81 s 8.44 GB memory cap of the check (9000 MB); mcfix 95.41 s 8.44 GB memory cap of the check (9000 MB)
+    counts(d) :- dataset_reliable(d), (test_evidence(d, 'KLHL7-AS1', 'PD') | test_evidence(d, 'SNX17', 'PD'))
+    ans(p) :- PROB[COUNT(d; counts(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): m3 72.42 s 8.32 GB memory cap of the check (9000 MB); pr1882 102.67 s 8.75 GB memory cap of the check (9000 MB); mcfix 91.99 s 8.36 GB memory cap of the check (9000 MB)
+    ev(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    ev(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    ans(p) :- PROB[COUNT(d; ev(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): m3 71.49 s 8.23 GB memory cap of the check (9000 MB); pr1882 110.5 s 8.79 GB memory cap of the check (9000 MB); mcfix 93.59 s 8.74 GB memory cap of the check (9000 MB)
+    ev1(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    ev2(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    qualifying(d) :- ev1(d)
+    qualifying(d) :- ev2(d)
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e1-dev): m3 73.95 s 7.71 GB memory cap of the check (9000 MB); pr1882 83.51 s 8.61 GB memory cap of the check (9000 MB); mcfix 94.18 s 8.28 GB memory cap of the check (9000 MB)
+    ev1(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD').
+    ev2(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD').
+    qualifies(d) :- (ev1(d) | ev2(d)).
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p.
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): m3 72.5 s 8.42 GB memory cap of the check (9000 MB); pr1882 98.93 s 8.22 GB memory cap of the check (9000 MB); mcfix 94.68 s 8.68 GB memory cap of the check (9000 MB)
+    qual(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    qual(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    ans(p) :- PROB[COUNT(d; qual(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e1-dev): m3 72.25 s 8.68 GB memory cap of the check (9000 MB); pr1882 84.69 s 8.28 GB memory cap of the check (9000 MB); mcfix 93.36 s 8.79 GB memory cap of the check (9000 MB)
+    qualifies(d) :- dataset_reliable(d), (test_evidence(d, 'KLHL7-AS1', 'PD') | test_evidence(d, 'SNX17', 'PD')).
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p.
+  H22-7 (qwen38-27b-ilaas-a22-e2-dev): m3 72.19 s 8.8 GB memory cap of the check (9000 MB); pr1882 84.5 s 8.49 GB memory cap of the check (9000 MB); mcfix 95.0 s 8.69 GB memory cap of the check (9000 MB)
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e1-dev): m3 72.15 s 8.84 GB memory cap of the check (9000 MB); pr1882 82.31 s 8.65 GB memory cap of the check (9000 MB); mcfix 94.03 s 8.34 GB memory cap of the check (9000 MB)
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD').
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD').
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p.
+  H22-7 (qwen38-27b-ilaas-a22-e2-dev): m3 67.62 s 7.88 GB memory cap of the check (9000 MB); pr1882 83.99 s 8.18 GB memory cap of the check (9000 MB); mcfix 94.56 s 8.77 GB memory cap of the check (9000 MB)
+    qualifies(d) :- test_evidence(d, 'KLHL7-AS1', 'PD'), dataset_reliable(d)
+    qualifies(d) :- test_evidence(d, 'SNX17', 'PD'), dataset_reliable(d)
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): m3 72.53 s 8.07 GB memory cap of the check (9000 MB); pr1882 102.57 s 8.79 GB memory cap of the check (9000 MB); mcfix 91.99 s 8.28 GB memory cap of the check (9000 MB)
+    qualifying(d) :- dataset_reliable(d), (test_evidence(d, 'KLHL7-AS1', 'PD') | test_evidence(d, 'SNX17', 'PD'))
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): m3 73.38 s 8.23 GB memory cap of the check (9000 MB); pr1882 120.29 s 2.54 GB time limit of the check (120 s); mcfix 91.88 s 7.74 GB memory cap of the check (9000 MB)
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): m3 72.06 s 8.86 GB memory cap of the check (9000 MB); pr1882 114.43 s 8.86 GB memory cap of the check (9000 MB); mcfix 96.56 s 8.74 GB memory cap of the check (9000 MB)
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 10] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): m3 120.29 s 1.81 GB time limit of the check (120 s); pr1882 120.24 s 1.68 GB time limit of the check (120 s); mcfix 120.31 s 2.82 GB time limit of the check (120 s)
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 13] = p
+  H23-6 (qwen38-27b-ilaas-a22-e2-dev): m3 37.32 s 8.74 GB memory cap of the check (9000 MB); pr1882 44.53 s 8.65 GB memory cap of the check (9000 MB); mcfix 55.91 s 8.77 GB memory cap of the check (9000 MB)
+    evidence(d) :- test_evidence(d, 'GRIN3B', 'AD'), dataset_reliable(d).
+    causal_in_ad(snp) :- snp_causal(snp, 'GRIN3B', 'AD'), ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'GRIN3B').
+    ans(p) :- PROB[exists(d; evidence(d)), ~exists(snp; causal_in_ad(snp))] = p
+  H23-6 (qwen38-27b-ilaas-a22-e2-dev): m3 37.8 s 8.55 GB memory cap of the check (9000 MB); pr1882 47.95 s 8.4 GB memory cap of the check (9000 MB); mcfix 55.17 s 8.8 GB memory cap of the check (9000 MB)
+    evidence(d) :- test_evidence(d, 'GRIN3B', 'AD'), dataset_reliable(d).
+    causal_snp(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'GRIN3B'), snp_causal(snp, 'GRIN3B', 'AD').
+    ans(p) :- PROB[exists(d; evidence(d)), ~exists(snp; causal_snp(snp))] = p
+  H25-7 (qwen38-27b-ilaas-a22-e2-dev): m3 1.18 s 0.08 GB 0 rows, not one; pr1882 1.12 s 0.12 GB 0 rows, not one; mcfix 1.03 s 0.11 GB 0 rows, not one
+    sub_of(c, p) :- rdfs:subClassOf(c, p).
+    sub_of(c, p) :- rdfs:subClassOf(c, m), sub_of(m, p).
+    srd_h(h) :- rdfs:label(c, h), rdfs:label(c, 'Substance-Related Disorders').
+    srd_h(h) :- rdfs:label(c, h), rdfs:label(c, 'Substance-Related Disorders'), sub_of(c, c2).
+    ans(p) :- PROB[exists(h; indication_success('Varenicline Tartrate', h), srd_h(h)), ~exists(h2; indication_success('Varenicline Tartrate', h2), ~srd_h(h2))] = p.
+  H25-7 (qwen38-27b-ilaas-a22-e0-dev): m3 1.35 s 1.17 GB 0 rows, not one; pr1882 1.59 s 1.08 GB 0 rows, not one; mcfix 1.45 s 1.19 GB 0 rows, not one
+    under(<http://probquery.example/mesh/Substance-Related%20Disorders>) :- rdfs:label(<http://probquery.example/mesh/Substance-Related%20Disorders>, 'Substance-Related Disorders').
+    under(c) :- rdfs:subClassOf(c, p), under(p).
+    indication(h) :- drug_indication(_, _, 'Varenicline Tartrate', _, _, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _).
+    success_under(h) :- indication(h), under(h), indication_success('Varenicline Tartrate', h).
+    nonunder_success(h) :- indication(h), ~under(h), indication_success('Varenicline Tartrate', h).
+    ans(p) :- PROB[exists(h; success_under(h)), ~exists(h2; nonunder_success(h2))] = p.
+  H25-7 (qwen38-27b-ilaas-a22-e0-dev): m3 1.33 s 1.17 GB 0 rows, not one; pr1882 1.75 s 1.08 GB 0 rows, not one; mcfix 1.44 s 1.19 GB 0 rows, not one
+    under(<http://probquery.example/mesh/Substance-Related%20Disorders>) :- rdfs:label(<http://probquery.example/mesh/Substance-Related%20Disorders>, 'Substance-Related Disorders').
+    under(c) :- rdfs:subClassOf(c, p), under(p).
+    under_heading(h) :- rdfs:label(c, h), under(c).
+    indication(h) :- drug_indication(_, _, 'Varenicline Tartrate', _, _, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _, _).
+    under_indication(h) :- indication(h), under_heading(h).
+    nonunder_indication(h) :- indication(h), ~under_heading(h).
+    ans(p) :- PROB[exists(h1; under_indication(h1), indication_success('Varenicline Tartrate', h1)), ~exists(h2; nonunder_indication(h2), indication_success('Varenicline Tartrate', h2))] = p.
+  H26-6 (qwen38-27b-ilaas-a22-e2-dev): m3 lifted setting: time limit of the check (120 s) 120.27 s 1.32 GB; pr1882 lifted setting: time limit of the check (120 s) 120.26 s 1.32 GB; mcfix lifted setting: time limit of the check (120 s) 120.17 s 1.21 GB
+    ans(p) :- PROB[COUNT(d; drug_indication(_, _, d, _, _, _, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _), under(h)) >= 7] = p
+    under(c) :- rdfs:label(c, 'Nephritis')
+    under(c) :- rdfs:subClassOf(c, p), under(p)
+  H26-6 (qwen38-27b-ilaas-a22-e0-dev): m3 0.67 s 0.0 GB 0 rows, not one; pr1882 0.86 s 0.0 GB 0 rows, not one; mcfix 0.75 s 0.0 GB 0 rows, not one
+    neph_sub(c) :- rdfs:subClassOf(c, <http://probquery.example/mesh/Nephritis>).
+    neph_sub(c) :- rdfs:subClassOf(c, p), neph_sub(p).
+    drug_succeeds_neph(d) :- indication_success(d, <http://probquery.example/mesh/Nephritis>).
+    drug_succeeds_neph(d) :- indication_success(d, h), neph_sub(h).
+    ans(p) :- PROB[COUNT(d; drug_succeeds_neph(d)) >= 7] = p.
+  H26-6 (qwen38-27b-ilaas-a22-e0-dev): m3 0.66 s 0.0 GB 0 rows, not one; pr1882 0.85 s 0.0 GB 0 rows, not one; mcfix 0.75 s 0.0 GB 0 rows, not one
+    neph_sub(c) :- rdfs:subClassOf(c, <http://probquery.example/mesh/Nephritis>).
+    neph_sub(c) :- rdfs:subClassOf(c, p), rdfs:subClassOf(p, <http://probquery.example/mesh/Nephritis>).
+    drug_succeeds_neph(d) :- indication_success(d, <http://probquery.example/mesh/Nephritis>).
+    drug_succeeds_neph(d) :- indication_success(d, h), neph_sub(h).
+    ans(p) :- PROB[COUNT(d; drug_succeeds_neph(d)) >= 7] = p.
+  H26-6 (qwen38-27b-ilaas-a22-e2-dev): m3 lifted setting: time limit of the check (120 s) 120.36 s 1.19 GB; pr1882 lifted setting: time limit of the check (120 s) 120.31 s 1.32 GB; mcfix lifted setting: time limit of the check (120 s) 120.3 s 1.21 GB
+    under(c) :- rdfs:label(c, 'Nephritis')
+    under(c) :- rdfs:subClassOf(c, p), under(p)
+    ans(p) :- PROB[COUNT(d; drug_indication(_, _, d, _, _, _, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _), under(h)) >= 7] = p
+  H26-6 (qwen38-27b-ilaas-a22-e2-dev): m3 lifted setting: time limit of the check (120 s) 120.27 s 1.19 GB; pr1882 lifted setting: time limit of the check (120 s) 120.33 s 1.32 GB; mcfix lifted setting: time limit of the check (120 s) 120.31 s 1.22 GB
+    under1(c) :- rdfs:label(c, 'Nephritis')
+    under1(c) :- rdfs:subClassOf(c, p), rdfs:label(p, 'Nephritis')
+    under2(c) :- rdfs:subClassOf(c, p), under1(p)
+    under3(c) :- rdfs:subClassOf(c, p), under2(p)
+    under(c) :- under1(c)
+    under(c) :- under2(c)
+    under(c) :- under3(c)
+    ans(p) :- PROB[COUNT(d; drug_indication(_, _, d, _, _, _, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _), under(h)) >= 7] = p
+  H27-7 (qwen38-27b-ilaas-a22-e0-dev): m3 1.55 s 0.75 GB UnboundVariablesError: In a rule body: the variable v0 appea; pr1882 2.46 s 0.96 GB UnboundVariablesError: In a rule body: the variable v0 appea; mcfix 1.58 s 0.71 GB UnboundVariablesError: In a rule body: the variable v0 appea
+    label(iri, h) :- rdfs:label(iri, h).
+    under(iri, K) :- (iri == K).
+    under(iri, K) :- rdfs:subClassOf(iri, p), under(p, K).
+    ind_h(h) :- drug_indication(_, _, 'Irinotecan Hydrochloride', _, _, _, _, _, _, _, _, _, _, _, _, h, _, _, _, _, _, _, _).
+    ind_iri(iri, h) :- ind_h(h), label(iri, h).
+    virus_ind(h) :- ind_iri(iri, h), under(iri, <http://probquery.example/mesh/Virus%20Diseases>).
+    immune_ind(h) :- ind_iri(iri, h), under(iri, <http://probquery.example/mesh/Immune%20System%20Diseases>).
+    vs(h) :- virus_ind(h), indication_success('Irinotecan Hydrochloride', h).
+    is(h) :- immune_ind(h), indication_success('Irinotecan Hydrochloride', h).
+    m(v, i, v0) :- vs(v), is(i), (v != v0).
+    covered(i, v0) :- m(v, i, v0).
+    uncov(i, v0) :- is(i), ~covered(i, v0).
+    uncov2(v0) :- uncov(i, v0).
+    conflict(v0) :- m(v, i1, v0), m(v, i2, v0), (i1 != i2).
+    E(v0) :- vs(v0), ~conflict(v0), ~uncov2(v0).
+    ans(p) :- PROB[exists(v0; E(v0))] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e0-dev): m3 52.56 s 8.61 GB memory cap of the check (9000 MB); pr1882 60.74 s 8.51 GB memory cap of the check (9000 MB); mcfix 60.74 s 8.78 GB memory cap of the check (9000 MB)
+    ad_causal(a) :- ad_gwas(_, a, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(a, 'FBXO33', 'AD')
+    pd_causal(b) :- pd_gwas(_, b, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(b, 'FBXO33', 'PD')
+    ad1() :- ad_causal(a)
+    ad2() :- ad_causal(a1), ad_causal(a2), (a1 != a2)
+    pd_exists() :- pd_causal(b)
+    pd2() :- pd_causal(b1), pd_causal(b2), (b1 != b2)
+    ans(p) :- PROB[ ((ad1(), ~pd_exists()) | (ad2(), pd_exists(), ~pd2()))] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): m3 51.76 s 8.59 GB memory cap of the check (9000 MB); pr1882 63.61 s 8.61 GB memory cap of the check (9000 MB); mcfix 120.92 s 7.2 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a)) == 1] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): m3 49.71 s 8.53 GB memory cap of the check (9000 MB); pr1882 45.21 s 8.63 GB memory cap of the check (9000 MB); mcfix 120.94 s 7.23 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a)) >= 2] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): m3 106.0 s 8.61 GB memory cap of the check (9000 MB); pr1882 86.63 s 8.72 GB memory cap of the check (9000 MB); mcfix 120.89 s 6.53 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a), snp_causal('rs80051900', 'FBXO33', 'PD')) >= 2] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): m3 lifted setting: time limit of the check (120 s) 121.11 s 7.61 GB; pr1882 87.29 s 8.15 GB memory cap of the check (9000 MB); mcfix 121.07 s 7.42 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a), exists(p; pd_causal(p))) > 1] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): m3 111.87 s 8.81 GB memory cap of the check (9000 MB); pr1882 90.34 s 8.09 GB memory cap of the check (9000 MB); mcfix 120.85 s 7.4 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a), pd_causal(p)) > 1] = p
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): m3 38.59 s 8.38 GB memory cap of the check (9000 MB); pr1882 53.35 s 8.75 GB memory cap of the check (9000 MB); mcfix 121.1 s 7.15 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[COUNT(s; ad_causal(s)) > 1] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): m3 38.92 s 8.26 GB memory cap of the check (9000 MB); pr1882 42.15 s 8.88 GB memory cap of the check (9000 MB); mcfix 120.88 s 7.21 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[COUNT(s; ad_causal(s)) >= 2] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): m3 49.52 s 8.62 GB memory cap of the check (9000 MB); pr1882 58.5 s 8.72 GB memory cap of the check (9000 MB); mcfix 89.94 s 8.78 GB memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[ad_causal(s), (~exists(t; pd_causal(t)) | ad_causal(s2), (s2 != s))] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): m3 50.25 s 8.72 GB memory cap of the check (9000 MB); pr1882 55.73 s 8.41 GB memory cap of the check (9000 MB); mcfix 59.2 s 8.8 GB memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[ad_causal(s), (~exists(t; pd_causal(t)) | exists(s2; ad_causal(s2), (s2 != s)))] = p.
+  H30-7 (qwen38-27b-ilaas-a22-e2-dev): m3 47.09 s 8.05 GB memory cap of the check (9000 MB); pr1882 61.92 s 8.44 GB memory cap of the check (9000 MB); mcfix 56.07 s 8.77 GB memory cap of the check (9000 MB)
+    ad_cand(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD').
+    pd_cand(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'PD').
+    ans(p) :- PROB[COUNT(a; ad_cand(a), ~exists(b; pd_cand(b))) > 0] = p.
+  H30-7 (qwen38-27b-ilaas-a22-e2-dev): m3 46.93 s 8.15 GB memory cap of the check (9000 MB); pr1882 57.09 s 8.32 GB memory cap of the check (9000 MB); mcfix 55.62 s 8.78 GB memory cap of the check (9000 MB)
+    ad_cand(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD').
+    pd_cand(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'PD').
+    ans(p) :- PROB[COUNT(s; ad_cand(s), ~exists(s2; pd_cand(s2))) > 0] = p.
+  H30-7 (qwen38-27b-ilaas-a22-e0-dev): m3 42.48 s 8.54 GB memory cap of the check (9000 MB); pr1882 44.26 s 8.83 GB memory cap of the check (9000 MB); mcfix 120.85 s 7.14 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD')
+    ans(p) :- PROB[COUNT(s1; ad_causal(s1)) > 3] = p
+  H30-7 (qwen38-27b-ilaas-a22-e0-dev): m3 93.79 s 8.68 GB memory cap of the check (9000 MB); pr1882 103.4 s 8.1 GB memory cap of the check (9000 MB); mcfix 121.08 s 8.0 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD')
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'PD')
+    ans(p) :- PROB[COUNT(s1; ad_causal(s1), pd_causal(s2)) == 2] = p
+  H30-7 (qwen38-27b-ilaas-a22-e0-dev): m3 113.41 s 8.05 GB memory cap of the check (9000 MB); pr1882 116.65 s 8.88 GB memory cap of the check (9000 MB); mcfix 120.81 s 7.44 GB time limit of the check (120 s)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD')
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'PD')
+    ans(p) :- PROB[COUNT(s1; ad_causal(s1), pd_causal(s2)) > 3] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 109.0 s 8.6 GB memory cap of the check (9000 MB); pr1882 77.09 s 8.07 GB memory cap of the check (9000 MB); mcfix 92.05 s 8.76 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 10] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 38.89 s 8.24 GB memory cap of the check (9000 MB); pr1882 39.88 s 8.17 GB memory cap of the check (9000 MB); mcfix 55.58 s 8.78 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 1] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 39.74 s 8.38 GB memory cap of the check (9000 MB); pr1882 40.97 s 8.17 GB memory cap of the check (9000 MB); mcfix 55.92 s 8.78 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 2] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 43.27 s 8.82 GB memory cap of the check (9000 MB); pr1882 41.18 s 8.82 GB memory cap of the check (9000 MB); mcfix 56.09 s 8.77 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 3] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 46.37 s 8.89 GB memory cap of the check (9000 MB); pr1882 45.98 s 8.1 GB memory cap of the check (9000 MB); mcfix 58.75 s 8.78 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 4] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 54.54 s 8.66 GB memory cap of the check (9000 MB); pr1882 45.97 s 8.36 GB memory cap of the check (9000 MB); mcfix 60.99 s 8.77 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 5] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 58.85 s 8.45 GB memory cap of the check (9000 MB); pr1882 49.11 s 8.08 GB memory cap of the check (9000 MB); mcfix 63.76 s 8.78 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 6] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 63.4 s 8.81 GB memory cap of the check (9000 MB); pr1882 59.5 s 8.79 GB memory cap of the check (9000 MB); mcfix 68.15 s 8.78 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 7] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 68.48 s 8.68 GB memory cap of the check (9000 MB); pr1882 59.86 s 8.43 GB memory cap of the check (9000 MB); mcfix 80.32 s 8.79 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 8] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 85.44 s 8.18 GB memory cap of the check (9000 MB); pr1882 65.89 s 8.47 GB memory cap of the check (9000 MB); mcfix 92.06 s 8.76 GB memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 9] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 121.14 s 6.09 GB time limit of the check (120 s); pr1882 69.92 s 8.4 GB memory cap of the check (9000 MB); mcfix 120.83 s 6.18 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 10] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 57.08 s 8.74 GB memory cap of the check (9000 MB); pr1882 39.93 s 8.34 GB memory cap of the check (9000 MB); mcfix 120.92 s 7.2 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 2] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 65.03 s 8.55 GB memory cap of the check (9000 MB); pr1882 40.45 s 8.62 GB memory cap of the check (9000 MB); mcfix 120.89 s 7.19 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 3] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 86.85 s 8.27 GB memory cap of the check (9000 MB); pr1882 41.98 s 8.06 GB memory cap of the check (9000 MB); mcfix 120.87 s 7.1 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 4] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 79.67 s 8.44 GB memory cap of the check (9000 MB); pr1882 44.17 s 8.77 GB memory cap of the check (9000 MB); mcfix 120.88 s 7.05 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 5] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 74.43 s 8.28 GB memory cap of the check (9000 MB); pr1882 47.49 s 8.69 GB memory cap of the check (9000 MB); mcfix 121.04 s 6.91 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 6] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 81.84 s 8.7 GB memory cap of the check (9000 MB); pr1882 51.61 s 8.52 GB memory cap of the check (9000 MB); mcfix 121.1 s 6.8 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 7] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 95.35 s 8.6 GB memory cap of the check (9000 MB); pr1882 57.19 s 8.05 GB memory cap of the check (9000 MB); mcfix 120.81 s 6.58 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 8] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): m3 97.44 s 8.35 GB memory cap of the check (9000 MB); pr1882 63.06 s 8.23 GB memory cap of the check (9000 MB); mcfix 120.97 s 6.4 GB time limit of the check (120 s)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 9] = p
+  H31-7 (qwen38-27b-ilaas-a22-e0-dev): m3 32.82 s 8.35 GB memory cap of the check (9000 MB); pr1882 32.83 s 8.32 GB memory cap of the check (9000 MB); mcfix 120.61 s 3.74 GB time limit of the check (120 s)
+    r1 :- dataset_reliable('blood_mcrae').
+    r2 :- dataset_reliable('brain_mMeta').
+    causal_nearest(s) :- snp_causal(s,'FGFRL1','PD'), pd_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FGFRL1').
+    ans(p) :- PROB[COUNT(s; r1, r2, causal_nearest(s)) <= 1] = p.
+  H31-7 (qwen38-27b-ilaas-a22-e2-dev): m3 21.74 s 8.87 GB memory cap of the check (9000 MB); pr1882 26.41 s 8.56 GB memory cap of the check (9000 MB); mcfix 115.8 s 6.45 GB 0.588384
+    trust(d) :- test_evidence(d, 'FGFRL1', 'PD'), dataset_reliable(d).
+    causal(s) :- pd_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FGFRL1'), snp_causal(s, 'FGFRL1', 'PD').
+    ans(p) :- PROB[trust('blood_mcrae'), ~causal('rs28696013')] = p.
+  H32-7 (qwen38-27b-ilaas-a22-e0-dev): m3 0.46 s 0.0 GB NegativeFormulaNotSafeRangeException: Negative predicate ¬(t; pr1882 0.72 s 0.0 GB NegativeFormulaNotSafeRangeException: Negative predicate ¬(t; mcfix 0.51 s 0.0 GB NegativeFormulaNotSafeRangeException: Negative predicate ¬(t
+    ba(d) :- test_evidence(d, 'PRKRIP1', 'AD'), dataset_reliable(d), dataset_organ(d, 'brain').
+    nb(d) :- test_evidence(d, 'PRKRIP1', 'AD'), dataset_reliable(d), dataset_organ(d, organ), (organ != 'brain').
+    two_ba :- ba(b1), ba(b2), (b1 != b2).
+    one_ba :- ba(b).
+    n_active :- nb(n).
+    ans(p) :- PROB[~two_ba, ~(one_ba, ~n_active)] = p.
+  H33-7 (qwen38-27b-ilaas-a22-e0-dev): m3 0.26 s 0.0 GB UnboundVariablesError: In a rule body: the variable s₀ appea; pr1882 0.35 s 0.0 GB UnboundVariablesError: In a rule body: the variable s₀ appea; mcfix 0.31 s 0.0 GB UnboundVariablesError: In a rule body: the variable s₀ appea
+    ev(d) :- test_evidence(d, 'KAT8', 'LBD'), dataset_reliable(d)
+    other(d) :- ev(d2), (d2 != d)
+    exactly_one() :- ev(d), ~other(d)
+    ans(p) :- PROB[exists(d; ev(d), dataset_organ(d, 'brain')) // exactly_one()] = p
+  H35-6 (qwen38-27b-ilaas-a22-e0-dev): m3 113.6 s 3.39 GB 0.900000; pr1882 120.37 s 3.45 GB time limit of the check (120 s); mcfix 1.33 s 0.09 GB 0.900000
+    ev(d) :- test_evidence(d, 'RP11-259G18.1', 'PSP'), dataset_reliable(d).
+    two_ev() :- ev(d1), ev(d2), (d1 != d2).
+    ans(p) :- PROB[dataset_reliable('Brain_Cortex'), test_evidence('Brain_Cortex', 'RP11-259G18.1', 'PSP') // two_ev()] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): m3 120.52 s 5.31 GB time limit of the check (120 s); pr1882 120.44 s 5.56 GB time limit of the check (120 s); mcfix 1.05 s 0.1 GB 1.000000
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    ans(p) :- PROB[exists(d; plek_pd(d)) // ~exists(d; plek_pd(d), ~lrrc_pd(d))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): m3 120.48 s 5.29 GB time limit of the check (120 s); pr1882 120.58 s 5.52 GB time limit of the check (120 s); mcfix 0.79 s 0.0 GB 0.178136
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    ans(p) :- PROB[exists(d; plek_pd(d), lrrc_pd(d)), ~exists(d; plek_pd(d), ~lrrc_pd(d))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): m3 120.54 s 5.16 GB time limit of the check (120 s); pr1882 120.58 s 5.56 GB time limit of the check (120 s); mcfix 0.81 s 0.0 GB 0.178136
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    plek_lrrc(d) :- plek_pd(d), lrrc_pd(d).
+    plek_only(d) :- plek_pd(d), ~lrrc_pd(d).
+    all_ok() :- ~exists(d; plek_only(d)).
+    ans(p) :- PROB[exists(d; plek_lrrc(d)), all_ok()] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): m3 120.48 s 4.95 GB time limit of the check (120 s); pr1882 120.45 s 5.51 GB time limit of the check (120 s); mcfix 0.78 s 0.0 GB 0.178136
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    plek_lrrc(d) :- plek_pd(d), lrrc_pd(d).
+    plek_only(d) :- plek_pd(d), ~lrrc_pd(d).
+    ans(p) :- PROB[exists(d; plek_lrrc(d)), ~exists(d; plek_only(d))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): m3 120.5 s 5.33 GB time limit of the check (120 s); pr1882 120.62 s 5.57 GB time limit of the check (120 s); mcfix 0.82 s 0.0 GB 0.178136
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    plek_lrrc(d) :- plek_pd(d), lrrc_pd(d).
+    plek_only(d) :- plek_pd(d), ~lrrc_pd(d).
+    no_plek_only() :- ~exists(d; plek_only(d)).
+    ans(p) :- PROB[exists(d; plek_lrrc(d)), no_plek_only()] = p
+  H38-7 (qwen38-27b-ilaas-a22-e2-dev): m3 120.52 s 4.88 GB time limit of the check (120 s); pr1882 120.59 s 5.4 GB time limit of the check (120 s); mcfix 0.75 s 0.0 GB 0.178136
+    plekhm1_brain(d) :- test_evidence(d, 'PLEKHM1', 'PD'), dataset_reliable(d), dataset_organ(d, 'brain')
+    lrrc37a_brain(d) :- test_evidence(d, 'LRRC37A', 'PD'), dataset_reliable(d), dataset_organ(d, 'brain')
+    ans(p) :- PROB[exists(d; plekhm1_brain(d)), ~exists(d2; plekhm1_brain(d2), ~lrrc37a_brain(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): m3 120.4 s 3.1 GB time limit of the check (120 s); pr1882 120.39 s 3.06 GB time limit of the check (120 s); mcfix 0.69 s 0.0 GB 0.178136
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    ans(p) :- PROB[exists(d; reliable_brain(d), evP(d)), ~exists(d2; reliable_brain(d2), evP(d2), ~evL(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): m3 120.41 s 3.1 GB time limit of the check (120 s); pr1882 120.29 s 2.6 GB time limit of the check (120 s); mcfix 0.73 s 0.0 GB 0.178136
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    ans(p) :- PROB[exists(d; reliable_brain(d), evP(d), evL(d)), ~exists(d2; reliable_brain(d2), evP(d2), ~evL(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): m3 120.41 s 3.11 GB time limit of the check (120 s); pr1882 120.25 s 2.44 GB time limit of the check (120 s); mcfix 0.76 s 0.0 GB 0.178136
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    ans(p) :- PROB[reliable_brain(d), evP(d), evL(d), ~exists(d2; reliable_brain(d2), evP(d2), ~evL(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): m3 120.34 s 3.1 GB time limit of the check (120 s); pr1882 120.33 s 2.5 GB time limit of the check (120 s); mcfix 0.69 s 0.0 GB 0.178136
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    ans(p) :- PROB[reliable_brain(d), evP(d), ~exists(d2; reliable_brain(d2), evP(d2), ~evL(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): m3 120.5 s 3.1 GB time limit of the check (120 s); pr1882 120.35 s 2.87 GB time limit of the check (120 s); mcfix 0.66 s 0.0 GB 0.178136
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    bad(d) :- reliable_brain(d), evP(d), ~evL(d).
+    ans(p) :- PROB[exists(d; reliable_brain(d), evP(d)), ~exists(d2; bad(d2))] = p
+  H40-7 (qwen38-27b-ilaas-a22-e1-dev): m3 84.62 s 8.41 GB memory cap of the check (9000 MB); pr1882 79.23 s 8.98 GB memory cap of the check (9000 MB); mcfix 85.67 s 8.33 GB memory cap of the check (9000 MB)
+    under(k, k) :- rdfs:label(k, 'Hypogonadism').
+    under(c, k) :- rdfs:subClassOf(c, p), under(p, k).
+    h1(d) :- rdfs:label(k, 'Hypogonadism'), under(c, k), rdfs:label(c, m), indication_success(d, m).
+    under2(k, k) :- rdfs:label(k, 'Sex Chromosome Disorders').
+    under2(c, k) :- rdfs:subClassOf(c, p), under2(p, k).
+    h2(d) :- rdfs:label(k, 'Sex Chromosome Disorders'), under2(c, k), rdfs:label(c, m), indication_success(d, m).
+    ans(p) :- PROB[COUNT(d1; h1(d1), h2(d2)) > 4] = p.
+
+Forms programs whose answers differ by more than 1e-6 between builds or between the two solver settings (no reference exists for these programs; a difference means one of the numbers is wrong):
+  differences: 0

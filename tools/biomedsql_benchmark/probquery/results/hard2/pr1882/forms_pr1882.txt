@@ -1,0 +1,341 @@
+# Written by hard2/forms_h2.py report forms_pr1882.jsonl
+Distinct programs with PROB written by agents on H21-H40, run with the lifted solvers alone (120 s, child cap); declined ones run again with the default solvers.
+template | programs | lifted | declined | declined, default answers | declined, default over the caps | declined, default error | other error | rewrite failed
+H21 | 53 | 38 | 4 | 2 | 2 | 0 | 11 | 0
+H22 | 55 | 15 | 24 | 11 | 13 | 0 | 16 | 0
+H23 | 9 | 7 | 2 | 0 | 2 | 0 | 0 | 0
+H24 | 10 | 8 | 0 | 0 | 0 | 0 | 2 | 0
+H25 | 41 | 7 | 10 | 7 | 0 | 3 | 24 | 0
+H26 | 36 | 11 | 2 | 0 | 0 | 2 | 23 | 0
+H27 | 25 | 7 | 2 | 1 | 0 | 1 | 16 | 0
+H28 | 36 | 10 | 0 | 0 | 0 | 0 | 26 | 0
+H29 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0
+H30 | 78 | 15 | 16 | 1 | 15 | 0 | 47 | 0
+H31 | 108 | 25 | 22 | 1 | 21 | 0 | 61 | 0
+H32 | 94 | 38 | 10 | 9 | 0 | 1 | 46 | 0
+H33 | 62 | 24 | 11 | 10 | 0 | 1 | 27 | 0
+H34 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0
+H35 | 52 | 12 | 22 | 21 | 1 | 0 | 18 | 0
+H36 | 27 | 7 | 0 | 0 | 0 | 0 | 20 | 0
+H37 | 34 | 13 | 16 | 16 | 0 | 0 | 5 | 0
+H38 | 64 | 25 | 19 | 8 | 11 | 0 | 20 | 0
+H39 | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0
+H40 | 59 | 14 | 2 | 1 | 1 | 0 | 43 | 0
+all | 885 | 318 | 162 | 88 | 66 | 8 | 405 | 0
+templates with no program: none
+
+Reasons for declining, by template:
+  H21: 4 x NotUnateException
+  H22: 13 x UnsupportedSolverError
+  H22: 11 x NonLiftableException
+  H23: 2 x UnsupportedSolverError
+  H25: 7 x NotUnateException
+  H25: 3 x NonLiftableException
+  H26: 2 x UnsupportedSolverError
+  H27: 1 x NotUnateException
+  H27: 1 x NonLiftableException: normal form too large
+  H30: 10 x NonLiftableException
+  H30: 5 x UnsupportedSolverError
+  H30: 1 x NonLiftableException: normal form too large
+  H31: 21 x NonLiftableException
+  H31: 1 x UnsupportedSolverError
+  H32: 5 x NonLiftableException
+  H32: 3 x NonLiftableException: normal form too large
+  H32: 2 x UnsupportedSolverError
+  H33: 6 x NotUnateException
+  H33: 4 x NonLiftableException
+  H33: 1 x NonLiftableException: normal form too large
+  H35: 17 x NonLiftableException
+  H35: 4 x NonLiftableException: normal form too large
+  H35: 1 x UnsupportedSolverError
+  H37: 15 x NonLiftableException
+  H37: 1 x NonLiftableException: normal form too large
+  H38: 19 x NotUnateException
+  H40: 1 x NonLiftableException
+  H40: 1 x NonLiftableException: normal form too large
+
+Declined programs over the caps with the default solvers, or slower than 30 s or above 4 GB:
+  H21-7 (qwen38-27b-ilaas-a22-e0-dev): 70.64 s, peak 8.7 GB, memory cap of the check (9000 MB)
+    ev_amigo() :- test_evidence(d, 'AMIGO1', 'PD'), dataset_reliable(d)
+    ev_cenpv() :- test_evidence(d, 'CENPV', 'PD'), dataset_reliable(d)
+    ans(p) :- PROB[(ev_amigo() | ev_cenpv()), ~(ev_amigo(), ev_cenpv())] = p
+  H21-7 (qwen38-27b-ilaas-a22-e2-dev): 72.42 s, peak 8.77 GB, memory cap of the check (9000 MB)
+    evA() :- exists(d1; test_evidence(d1, 'AMIGO1', 'PD'), dataset_reliable(d1)).
+    evB() :- exists(d2; test_evidence(d2, 'CENPV', 'PD'), dataset_reliable(d2)).
+    ans(p) :- PROB[(evA() | evB()), ~(evA(), evB())] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): 36.62 s, peak 1.19 GB, answer 0.463936
+    evidence_lbd(d) :- dataset_reliable(d), (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))
+    ans(p) :- PROB[COUNT(d; evidence_lbd(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): 38.6 s, peak 1.27 GB, answer 0.463936
+    evidence_lbd(d) :- dataset_reliable(d), test_evidence(d, 'RNF40', 'LBD')
+    evidence_lbd(d) :- dataset_reliable(d), test_evidence(d, 'SLC26A1', 'LBD')
+    ans(p) :- PROB[COUNT(d; evidence_lbd(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): 37.08 s, peak 1.19 GB, answer 0.463936
+    ans(p) :- PROB[COUNT(d; dataset_reliable(d), (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): 40.99 s, peak 1.34 GB, answer 0.463936
+    ev1(d) :- dataset_reliable(d), test_evidence(d, 'RNF40', 'LBD')
+    ev2(d) :- dataset_reliable(d), test_evidence(d, 'SLC26A1', 'LBD')
+    ans(p) :- PROB[COUNT(d; (ev1(d) | ev2(d))) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): 32.9 s, peak 1.19 GB, answer 0.463936
+    ev(d) :- (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))
+    ans(p) :- PROB[COUNT(d; dataset_reliable(d), ev(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e0-dev): 30.16 s, peak 1.19 GB, answer 0.463936
+    ans(p) :- PROB[dataset_reliable(d1), (test_evidence(d1, 'RNF40', 'LBD') | test_evidence(d1, 'SLC26A1', 'LBD')), dataset_reliable(d2), (test_evidence(d2, 'RNF40', 'LBD') | test_evidence(d2, 'SLC26A1', 'LBD')), (d1 != d2)] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): 102.57 s, peak 8.79 GB, memory cap of the check (9000 MB)
+    qualifying(d) :- dataset_reliable(d), (test_evidence(d, 'KLHL7-AS1', 'PD') | test_evidence(d, 'SNX17', 'PD'))
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): 110.5 s, peak 8.79 GB, memory cap of the check (9000 MB)
+    ev1(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    ev2(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    qualifying(d) :- ev1(d)
+    qualifying(d) :- ev2(d)
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): 120.29 s, peak 2.54 GB, time limit of the check (120 s)
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): 102.67 s, peak 8.75 GB, memory cap of the check (9000 MB)
+    ev(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    ev(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    ans(p) :- PROB[COUNT(d; ev(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): 120.24 s, peak 1.68 GB, time limit of the check (120 s)
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 13] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): 114.43 s, peak 8.86 GB, memory cap of the check (9000 MB)
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    qualifying(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    ans(p) :- PROB[COUNT(d; qualifying(d)) >= 10] = p
+  H22-7 (qwen38-27b-ilaas-a22-e0-dev): 98.93 s, peak 8.22 GB, memory cap of the check (9000 MB)
+    qual(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    qual(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    ans(p) :- PROB[COUNT(d; qual(d)) >= 14] = p
+  H22-6 (qwen38-27b-ilaas-a22-e1-dev): 33.45 s, peak 1.19 GB, answer 0.463936
+    qualifies(d) :- dataset_reliable(d), (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e1-dev): 35.43 s, peak 1.4 GB, answer 0.463936
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'RNF40', 'LBD')
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'SLC26A1', 'LBD')
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e1-dev): 31.0 s, peak 1.19 GB, answer 0.463936
+    ev(d) :- test_evidence(d, 'RNF40', 'LBD')
+    ev(d) :- test_evidence(d, 'SLC26A1', 'LBD')
+    ans(p) :- PROB[COUNT(d; dataset_reliable(d), ev(d)) >= 2] = p
+  H22-6 (qwen38-27b-ilaas-a22-e1-dev): 31.3 s, peak 1.34 GB, answer 0.463936
+    ans(p) :- PROB[COUNT(d; ((dataset_reliable(d), test_evidence(d, 'RNF40', 'LBD')) | (dataset_reliable(d), test_evidence(d, 'SLC26A1', 'LBD')))) >= 2] = p
+  H22-7 (qwen38-27b-ilaas-a22-e1-dev): 84.69 s, peak 8.28 GB, memory cap of the check (9000 MB)
+    qualifies(d) :- dataset_reliable(d), (test_evidence(d, 'KLHL7-AS1', 'PD') | test_evidence(d, 'SNX17', 'PD')).
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p.
+  H22-7 (qwen38-27b-ilaas-a22-e1-dev): 83.51 s, peak 8.61 GB, memory cap of the check (9000 MB)
+    ev1(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD').
+    ev2(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD').
+    qualifies(d) :- (ev1(d) | ev2(d)).
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p.
+  H22-7 (qwen38-27b-ilaas-a22-e1-dev): 82.31 s, peak 8.65 GB, memory cap of the check (9000 MB)
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD').
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD').
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p.
+  H22-6 (qwen38-27b-ilaas-a22-e2-dev): 33.72 s, peak 1.24 GB, answer 0.463936
+    supporting(d) :- dataset_reliable(d), (test_evidence(d, 'RNF40', 'LBD') | test_evidence(d, 'SLC26A1', 'LBD'))
+    ans(p) :- PROB[COUNT(d; supporting(d)) >= 2] = p
+  H22-7 (qwen38-27b-ilaas-a22-e2-dev): 105.81 s, peak 8.44 GB, memory cap of the check (9000 MB)
+    counts(d) :- dataset_reliable(d), (test_evidence(d, 'KLHL7-AS1', 'PD') | test_evidence(d, 'SNX17', 'PD'))
+    ans(p) :- PROB[COUNT(d; counts(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e2-dev): 84.5 s, peak 8.49 GB, memory cap of the check (9000 MB)
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'KLHL7-AS1', 'PD')
+    qualifies(d) :- dataset_reliable(d), test_evidence(d, 'SNX17', 'PD')
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p
+  H22-7 (qwen38-27b-ilaas-a22-e2-dev): 83.99 s, peak 8.18 GB, memory cap of the check (9000 MB)
+    qualifies(d) :- test_evidence(d, 'KLHL7-AS1', 'PD'), dataset_reliable(d)
+    qualifies(d) :- test_evidence(d, 'SNX17', 'PD'), dataset_reliable(d)
+    ans(p) :- PROB[COUNT(d; qualifies(d)) >= 14] = p
+  H23-6 (qwen38-27b-ilaas-a22-e2-dev): 47.95 s, peak 8.4 GB, memory cap of the check (9000 MB)
+    evidence(d) :- test_evidence(d, 'GRIN3B', 'AD'), dataset_reliable(d).
+    causal_snp(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'GRIN3B'), snp_causal(snp, 'GRIN3B', 'AD').
+    ans(p) :- PROB[exists(d; evidence(d)), ~exists(snp; causal_snp(snp))] = p
+  H23-6 (qwen38-27b-ilaas-a22-e2-dev): 44.53 s, peak 8.65 GB, memory cap of the check (9000 MB)
+    evidence(d) :- test_evidence(d, 'GRIN3B', 'AD'), dataset_reliable(d).
+    causal_in_ad(snp) :- snp_causal(snp, 'GRIN3B', 'AD'), ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'GRIN3B').
+    ans(p) :- PROB[exists(d; evidence(d)), ~exists(snp; causal_in_ad(snp))] = p
+  H30-6 (qwen38-27b-ilaas-a22-e0-dev): 60.74 s, peak 8.51 GB, memory cap of the check (9000 MB)
+    ad_causal(a) :- ad_gwas(_, a, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(a, 'FBXO33', 'AD')
+    pd_causal(b) :- pd_gwas(_, b, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(b, 'FBXO33', 'PD')
+    ad1() :- ad_causal(a)
+    ad2() :- ad_causal(a1), ad_causal(a2), (a1 != a2)
+    pd_exists() :- pd_causal(b)
+    pd2() :- pd_causal(b1), pd_causal(b2), (b1 != b2)
+    ans(p) :- PROB[ ((ad1(), ~pd_exists()) | (ad2(), pd_exists(), ~pd2()))] = p
+  H30-7 (qwen38-27b-ilaas-a22-e0-dev): 44.26 s, peak 8.83 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD')
+    ans(p) :- PROB[COUNT(s1; ad_causal(s1)) > 3] = p
+  H30-7 (qwen38-27b-ilaas-a22-e0-dev): 116.65 s, peak 8.88 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD')
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'PD')
+    ans(p) :- PROB[COUNT(s1; ad_causal(s1), pd_causal(s2)) > 3] = p
+  H30-7 (qwen38-27b-ilaas-a22-e0-dev): 103.4 s, peak 8.1 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD')
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'PD')
+    ans(p) :- PROB[COUNT(s1; ad_causal(s1), pd_causal(s2)) == 2] = p
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): 53.35 s, peak 8.75 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[COUNT(s; ad_causal(s)) > 1] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): 42.15 s, peak 8.88 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[COUNT(s; ad_causal(s)) >= 2] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): 58.5 s, peak 8.72 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[ad_causal(s), (~exists(t; pd_causal(t)) | ad_causal(s2), (s2 != s))] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e1-dev): 55.73 s, peak 8.41 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD').
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD').
+    ans(p) :- PROB[ad_causal(s), (~exists(t; pd_causal(t)) | exists(s2; ad_causal(s2), (s2 != s)))] = p.
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): 90.34 s, peak 8.09 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a), pd_causal(p)) > 1] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): 87.29 s, peak 8.15 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    pd_causal(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'PD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a), exists(p; pd_causal(p))) > 1] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): 86.63 s, peak 8.72 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a), snp_causal('rs80051900', 'FBXO33', 'PD')) >= 2] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): 45.21 s, peak 8.63 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a)) >= 2] = p
+  H30-6 (qwen38-27b-ilaas-a22-e2-dev): 63.61 s, peak 8.61 GB, memory cap of the check (9000 MB)
+    ad_causal(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FBXO33'), snp_causal(snp, 'FBXO33', 'AD')
+    ans(p) :- PROB[COUNT(a; ad_causal(a)) == 1] = p
+  H30-7 (qwen38-27b-ilaas-a22-e2-dev): 57.09 s, peak 8.32 GB, memory cap of the check (9000 MB)
+    ad_cand(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD').
+    pd_cand(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'PD').
+    ans(p) :- PROB[COUNT(s; ad_cand(s), ~exists(s2; pd_cand(s2))) > 0] = p.
+  H30-7 (qwen38-27b-ilaas-a22-e2-dev): 61.92 s, peak 8.44 GB, memory cap of the check (9000 MB)
+    ad_cand(snp) :- ad_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'AD').
+    pd_cand(snp) :- pd_gwas(_, snp, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'VKORC1'), snp_causal(snp, 'VKORC1', 'PD').
+    ans(p) :- PROB[COUNT(a; ad_cand(a), ~exists(b; pd_cand(b))) > 0] = p.
+  H31-7 (qwen38-27b-ilaas-a22-e0-dev): 32.83 s, peak 8.32 GB, memory cap of the check (9000 MB)
+    r1 :- dataset_reliable('blood_mcrae').
+    r2 :- dataset_reliable('brain_mMeta').
+    causal_nearest(s) :- snp_causal(s,'FGFRL1','PD'), pd_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FGFRL1').
+    ans(p) :- PROB[COUNT(s; r1, r2, causal_nearest(s)) <= 1] = p.
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 39.88 s, peak 8.17 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 1] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 40.97 s, peak 8.17 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 2] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 41.18 s, peak 8.82 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 3] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 45.98 s, peak 8.1 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 4] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 45.97 s, peak 8.36 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 5] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 49.11 s, peak 8.08 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 6] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 59.5 s, peak 8.79 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 7] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 59.86 s, peak 8.43 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 8] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 65.89 s, peak 8.47 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 9] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 77.09 s, peak 8.07 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) == 10] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 39.93 s, peak 8.34 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 2] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 40.45 s, peak 8.62 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 3] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 41.98 s, peak 8.06 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 4] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 44.17 s, peak 8.77 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 5] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 47.49 s, peak 8.69 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 6] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 51.61 s, peak 8.52 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 7] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 57.19 s, peak 8.05 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 8] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 63.06 s, peak 8.23 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 9] = p
+  H31-6 (qwen38-27b-ilaas-a22-e1-dev): 69.92 s, peak 8.4 GB, memory cap of the check (9000 MB)
+    ans(p) :- PROB[COUNT(s; ad_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'DGKQ'), snp_causal(s, 'DGKQ', 'AD')) >= 10] = p
+  H31-7 (qwen38-27b-ilaas-a22-e2-dev): 26.41 s, peak 8.56 GB, memory cap of the check (9000 MB)
+    trust(d) :- test_evidence(d, 'FGFRL1', 'PD'), dataset_reliable(d).
+    causal(s) :- pd_gwas(_, s, _, _, _, _, _, _, _, _, _, _, ng), str_contains(ng, 'FGFRL1'), snp_causal(s, 'FGFRL1', 'PD').
+    ans(p) :- PROB[trust('blood_mcrae'), ~causal('rs28696013')] = p.
+  H35-6 (qwen38-27b-ilaas-a22-e0-dev): 120.37 s, peak 3.45 GB, time limit of the check (120 s)
+    ev(d) :- test_evidence(d, 'RP11-259G18.1', 'PSP'), dataset_reliable(d).
+    two_ev() :- ev(d1), ev(d2), (d1 != d2).
+    ans(p) :- PROB[dataset_reliable('Brain_Cortex'), test_evidence('Brain_Cortex', 'RP11-259G18.1', 'PSP') // two_ev()] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): 120.33 s, peak 2.5 GB, time limit of the check (120 s)
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    ans(p) :- PROB[reliable_brain(d), evP(d), ~exists(d2; reliable_brain(d2), evP(d2), ~evL(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): 120.39 s, peak 3.06 GB, time limit of the check (120 s)
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    ans(p) :- PROB[exists(d; reliable_brain(d), evP(d)), ~exists(d2; reliable_brain(d2), evP(d2), ~evL(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): 120.35 s, peak 2.87 GB, time limit of the check (120 s)
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    bad(d) :- reliable_brain(d), evP(d), ~evL(d).
+    ans(p) :- PROB[exists(d; reliable_brain(d), evP(d)), ~exists(d2; bad(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): 120.29 s, peak 2.6 GB, time limit of the check (120 s)
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    ans(p) :- PROB[exists(d; reliable_brain(d), evP(d), evL(d)), ~exists(d2; reliable_brain(d2), evP(d2), ~evL(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e0-dev): 120.25 s, peak 2.44 GB, time limit of the check (120 s)
+    reliable_brain(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    evP(d) :- test_evidence(d, 'PLEKHM1', 'PD').
+    evL(d) :- test_evidence(d, 'LRRC37A', 'PD').
+    ans(p) :- PROB[reliable_brain(d), evP(d), evL(d), ~exists(d2; reliable_brain(d2), evP(d2), ~evL(d2))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): 120.45 s, peak 5.51 GB, time limit of the check (120 s)
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    plek_lrrc(d) :- plek_pd(d), lrrc_pd(d).
+    plek_only(d) :- plek_pd(d), ~lrrc_pd(d).
+    ans(p) :- PROB[exists(d; plek_lrrc(d)), ~exists(d; plek_only(d))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): 120.58 s, peak 5.56 GB, time limit of the check (120 s)
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    plek_lrrc(d) :- plek_pd(d), lrrc_pd(d).
+    plek_only(d) :- plek_pd(d), ~lrrc_pd(d).
+    all_ok() :- ~exists(d; plek_only(d)).
+    ans(p) :- PROB[exists(d; plek_lrrc(d)), all_ok()] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): 120.58 s, peak 5.52 GB, time limit of the check (120 s)
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    ans(p) :- PROB[exists(d; plek_pd(d), lrrc_pd(d)), ~exists(d; plek_pd(d), ~lrrc_pd(d))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): 120.44 s, peak 5.56 GB, time limit of the check (120 s)
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    ans(p) :- PROB[exists(d; plek_pd(d)) // ~exists(d; plek_pd(d), ~lrrc_pd(d))] = p
+  H38-7 (qwen38-27b-ilaas-a22-e1-dev): 120.62 s, peak 5.57 GB, time limit of the check (120 s)
+    brain_reliable(d) :- dataset_reliable(d), dataset_organ(d, 'brain').
+    plek_pd(d) :- test_evidence(d, 'PLEKHM1', 'PD'), brain_reliable(d).
+    lrrc_pd(d) :- test_evidence(d, 'LRRC37A', 'PD'), brain_reliable(d).
+    plek_lrrc(d) :- plek_pd(d), lrrc_pd(d).
+    plek_only(d) :- plek_pd(d), ~lrrc_pd(d).
+    no_plek_only() :- ~exists(d; plek_only(d)).
+    ans(p) :- PROB[exists(d; plek_lrrc(d)), no_plek_only()] = p
+  H38-7 (qwen38-27b-ilaas-a22-e2-dev): 120.59 s, peak 5.4 GB, time limit of the check (120 s)
+    plekhm1_brain(d) :- test_evidence(d, 'PLEKHM1', 'PD'), dataset_reliable(d), dataset_organ(d, 'brain')
+    lrrc37a_brain(d) :- test_evidence(d, 'LRRC37A', 'PD'), dataset_reliable(d), dataset_organ(d, 'brain')
+    ans(p) :- PROB[exists(d; plekhm1_brain(d)), ~exists(d2; plekhm1_brain(d2), ~lrrc37a_brain(d2))] = p
+  H40-7 (qwen38-27b-ilaas-a22-e1-dev): 79.23 s, peak 8.98 GB, memory cap of the check (9000 MB)
+    under(k, k) :- rdfs:label(k, 'Hypogonadism').
+    under(c, k) :- rdfs:subClassOf(c, p), under(p, k).
+    h1(d) :- rdfs:label(k, 'Hypogonadism'), under(c, k), rdfs:label(c, m), indication_success(d, m).
+    under2(k, k) :- rdfs:label(k, 'Sex Chromosome Disorders').
+    under2(c, k) :- rdfs:subClassOf(c, p), under2(p, k).
+    h2(d) :- rdfs:label(k, 'Sex Chromosome Disorders'), under2(c, k), rdfs:label(c, m), indication_success(d, m).
+    ans(p) :- PROB[COUNT(d1; h1(d1), h2(d2)) > 4] = p.
