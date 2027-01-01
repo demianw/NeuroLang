@@ -1,0 +1,11 @@
+# Written by hard2/guidance_forms_h2.py; solvers lifted
+imports: neurolang /private/tmp/nl_hard2_m024/code/packages/neurolang/neurolang/__init__.py, nl_core /private/tmp/nl_hard2_m024/code/packages/nl_core/nl_core/__init__.py, neurolang_apps /private/tmp/nl_hard2_m024/venv/lib/python3.12/site-packages/neurolang_apps/__init__.py; commit copy of 024d86ffe812c929db55056c8f529b4f7895b239
+[V2] ans(p) :- PROB[a('u', y) // b('u')] = p -> right | got [(0.7,)] | possible worlds [(0.7,)]
+[combined] ans(p) :- PROB[exists(y; a('u', y)) // b('u')] = p -> right | got [(0.7,)] | possible worlds [(0.7,)]
+[combined] ans(x, p) :- c(x), PROB[b(x) // exists(y; a(x, y))] = p -> right | got [('u', 0.6), ('z', 0.2)] | possible worlds [('u', 0.6), ('z', 0.2)]
+[V2] ans(n) :- EXPECT[1; exists(y; a(x, y))] = n -> right | got [(1.0,)] | possible worlds [(1.0,)]
+[V2] ans(n) :- EXPECT[1; a(x, y)] = n -> right | got [(1.2,)] | possible worlds [(1.2,)]
+[V2] ans(x, p) :- PROB[a(x, 'v')] = p -> right | got [('u', 0.5), ('z', 0.3)] | possible worlds [('u', 0.5), ('z', 0.3)]
+[V2] h(x) :- a(x, y) | h(x) :- b(x) | ans(p) :- PROB[h('u')] = p -> right | got [(0.88,)] | possible worlds [(0.88,)]
+[combined] h(x) :- a(x, y) | h(x) :- b(x) | ans(x) :- c(x), PROB[h(x)] > 0.5 -> right | got [('u',)] | possible worlds [('u',)]
+8 programs: right 8, declined 0, WRONG 0, ERROR 0
