@@ -1,0 +1,9 @@
+# Written by hard2/sql_mem_h2.py report sql_mem.jsonl
+SQL texts: 1812; ran: 1197; final queries: 361
+quantile | seconds | peak resident GB | peak footprint GB   (texts that ran)
+0.5 | 1.06 | 0.107 | 0.068
+0.9 | 1.27 | 0.269 | 0.191
+0.99 | 1.58 | 0.379 | 0.254
+1.0 | 2.77 | 1.624 | 1.290
+over the caps (30 GB resident, 300 s): 1
+  H5-5: memory cap (30 GB resident) 17.69 s, peak resident 30.221 GB
