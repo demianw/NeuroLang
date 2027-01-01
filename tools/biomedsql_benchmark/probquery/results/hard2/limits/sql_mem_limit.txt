@@ -1,0 +1,8 @@
+# Written by hard2/sql_mem_h2.py report sql_mem_limit.jsonl
+SQL texts: 1812; ran: 1600; final queries: 361
+quantile | seconds | peak resident GB | peak footprint GB   (texts that ran)
+0.5 | 1.07 | 0.107 | 0.069
+0.9 | 1.38 | 0.235 | 0.129
+0.99 | 1.70 | 0.383 | 0.255
+1.0 | 2.93 | 1.685 | 1.500
+over the caps (30 GB resident, 300 s): 0

@@ -10,7 +10,7 @@ first engine answered right and this one does not answer is listed.
 
 On Lucha (H2_CHILD_MB set), each program runs in a forked child (neurolang_apps' in_child) that is stopped when its own
 memory passes H2_CHILD_MB MB, so that the check keeps under the memory limit of the shared Mac; a program so stopped is
-recorded with the error "memory cap of the check" and listed as not answered. With H2_MIN_FREE_GB set, each child waits until free + inactive + speculative memory reaches it.
+recorded with the error "memory cap of the check" and listed as not answered.
 """
 import json
 import os
@@ -23,32 +23,10 @@ sys.path[:0] = [str(PQ)]
 PIN = PQ / "results" / "hard2" / "replay.jsonl"
 
 
-def free_gb():
-    import subprocess
-    pages = {l.split(":")[0]: int(l.split(":")[1].strip(" .")) for l in subprocess.run(
-        ["vm_stat"], capture_output=True, text=True).stdout.splitlines()[1:] if ":" in l}
-    return sum(pages[f"Pages {k}"] for k in ("free", "inactive", "speculative")) * 4096 / 2 ** 30
-
-
-def imports_line():
-    """The files of the imported NeuroLang packages, and the git commit of the checkout neurolang comes from."""
-    import subprocess
-    import neurolang
-    import neurolang_apps
-    import nl_core
-    head = subprocess.run(["git", "-C", os.path.dirname(neurolang.__file__), "rev-parse", "HEAD"],
-                          capture_output=True, text=True).stdout.strip() or (
-        f"copy of {os.environ['H2_BUILD_COMMIT']}" if os.environ.get("H2_BUILD_COMMIT") else "not a git checkout")
-    return (f"imports: neurolang {neurolang.__file__}, nl_core {nl_core.__file__}, "
-            f"neurolang_apps {neurolang_apps.__file__}; commit {head}")
-
-
 def evaluate(arm, text):
     cap = os.environ.get("H2_CHILD_MB")
     if not cap:
         return arm.evaluate(text)
-    while free_gb() < float(os.environ.get("H2_MIN_FREE_GB", 0)):
-        time.sleep(30)
     from neurolang_apps.utils.llm.validation import QueryTimeout, QueryTooLarge, in_child
     try:
         return in_child(lambda: arm.evaluate(text), 600, float(cap))
@@ -60,7 +38,6 @@ def evaluate(arm, text):
 
 def run(out_path):
     from datalog_agent import DatalogArm
-    print(imports_line(), flush=True)
     items = [json.loads(l) for l in open(PIN)]
     done = set()
     if Path(out_path).exists():

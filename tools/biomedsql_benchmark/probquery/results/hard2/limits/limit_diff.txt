@@ -1,0 +1,13 @@
+# Written by hard2/limit_diff_h2.py
+
+## Engine check (888 programs): without the option (9,000 MB check cap), with PQ_QUERY_LIMIT_MB=16000
+same outcome: 888; changed: 0; stopped with the option: 3
+  default ref H9-2: memory limit (16000 MB), 169.23 s
+  default ref H14-1: memory limit (16000 MB), 131.25 s
+  default stored:qwen38-27b-ilaas-a18-qg H2-0: time limit (300 s), 330.99 s
+
+## SQL queries: without the option, with PQ_QUERY_LIMIT_MB=16000
+  CHANGED H5-5: without False memory cap (30 GB resident) (17.6 s, 30.094 GB); with False Error: memory limit (16000 MB). (150.39 s, 16.542 GB)
+  CHANGED H14-5: without False memory cap (30 GB resident) (11.72 s, 30.351 GB); with False Error: memory limit (16000 MB). (181.63 s, 15.988 GB)
+  CHANGED H14-5: without False memory cap (30 GB resident) (11.79 s, 30.153 GB); with False Error: memory limit (16000 MB). (180.28 s, 16.015 GB)
+same outcome: 1809; changed: 3

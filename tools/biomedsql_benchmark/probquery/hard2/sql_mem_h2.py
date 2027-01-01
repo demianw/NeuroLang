@@ -6,7 +6,8 @@ Every distinct SQL text of the STORED records (run_sql calls and final queries) 
 (sql_agent.Database: DuckDB in memory, 4 threads, views over the parquet tables), in a fresh Python process of its own
 (a fork of a process with DuckDB's threads deadlocks), stopped at 30 GB resident or at the arms' 300 s. Recorded:
 seconds (with the start of the process, about a second), peak resident size and peak footprint of the process
-(libproc, each 0.1 s), and whether it ran or the error.
+(libproc, each 0.1 s), and whether it ran or the error. With PQ_QUERY_LIMIT_MB set, each process runs with the SQL
+limit of hard2/query_limits.py.
 """
 import ctypes
 import json
@@ -35,7 +36,10 @@ def texts(stored):
 
 CHILD = r"""
 import json, sys
-sys.path.insert(0, sys.argv[1])
+sys.path[:0] = [sys.argv[1], sys.argv[1] + "/hard2"]
+import query_limits
+if query_limits.limit_mb():
+    query_limits.apply_sql(query_limits.limit_mb())
 from sql_agent import Database
 res = Database().run(sys.stdin.read())
 print(json.dumps({"ok": not res.startswith("Error"), "error": res[:200] if res.startswith("Error") else ""}))
@@ -68,8 +72,9 @@ def run(out_path, stored):
                 time.sleep(0.1)
             data = p.stdout.read().strip().splitlines()
             try:
-                msg = {"ok": False, "error": why} if why else json.loads(data[-1])
-            except (IndexError, ValueError):
+                # the last line may follow DuckDB's progress bar on the same line
+                msg = {"ok": False, "error": why} if why else json.loads(data[-1][data[-1].rindex('{"ok"'):])
+            except (IndexError, ValueError):  # no record written: the process died
                 msg = {"ok": False, "error": "died"}
             out.write(json.dumps({**it, **msg, "seconds": round(time.time() - t0, 2), "peak_rss_gb": round(rss, 3),
                                   "peak_gb": round(fp, 3)}) + "\n")
