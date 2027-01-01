@@ -1,0 +1,27 @@
+# Written by hard2/compare_v3_h2.py results/hard2/v3/replay_m024.jsonl results/hard2/m6/replay_m6.jsonl results/hard2/limits/replay_m6_limit.jsonl
+
+build | setting | programs | right | WRONG | declined | memory | time | other
+V3 | default | 444 | 444 | 0 | 0 | 0 | 0 | 0
+V3 | lifted | 444 | 358 | 0 | 86 | 0 | 0 | 0
+6c807edef (9,000 MB check cap) | default | 444 | 441 | 0 | 0 | 2 | 1 | 0
+6c807edef (9,000 MB check cap) | lifted | 444 | 355 | 0 | 89 | 0 | 0 | 0
+6c807edef (limit 16,000 MB / 300 s) | default | 444 | 441 | 0 | 0 | 2 | 1 | 0
+6c807edef (limit 16,000 MB / 300 s) | lifted | 444 | 355 | 0 | 89 | 0 | 0 | 0
+
+## 6c807edef (9,000 MB check cap) -> V3: transitions (same program, same setting)
+  declined -> declined: 86
+  declined -> right: 3
+  memory -> right: 2
+  right -> right: 796
+  time -> right: 1
+  right on master, not right on V3: 0
+
+## 6c807edef (limit 16,000 MB / 300 s) -> V3: transitions (same program, same setting)
+  declined -> declined: 86
+  declined -> right: 3
+  memory -> right: 2
+  right -> right: 796
+  time -> right: 1
+  right on master, not right on V3: 0
+
+V3 programs with a wrong number or another error: 0

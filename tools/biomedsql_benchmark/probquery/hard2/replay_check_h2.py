@@ -4,7 +4,7 @@ checks of 31 December to 1 January ran this file under the name hard2/replay_mas
 
 PROTOCOL_HARD2_V2.md: the engine check with no model call, on the engine of the second freeze (hard2/ENGINE_V2).
 
-    PQ_MESH=E python hard2/replay_master_h2.py OUT.jsonl      # then: python hard2/replay_master_h2.py report OUT.jsonl
+    PQ_MESH=E python hard2/replay_check_h2.py OUT.jsonl      # then: python hard2/replay_check_h2.py report OUT.jsonl
 
 Runs again, on the build of hard2/ENGINE_V2, every program of the engine check of the first freeze
 (results/hard2/replay.jsonl: the reference programs of H1-H20 and the stored right programs, rewritten to the new syntax),
@@ -95,8 +95,10 @@ def report(path):
     from collections import Counter
     recs = [json.loads(l) for l in open(path)]
     right = lambda a, g: a is not None and abs(a - g) <= 1e-3
-    lines = [f"# Written by hard2/replay_master_h2.py report {Path(path).name}",
-             "The programs of results/hard2/replay.jsonl run again on hard2/ENGINE_V2; right: within 1e-3 of the reference.",
+    sha = Path(__file__).resolve().parents[4] / "SHA"   # code/SHA of a build made by lucha/h2l_setup.sh or h3l_setup.sh
+    engine = sha.read_text().strip() if sha.exists() else "the engine of this Python"
+    lines = [f"# Written by hard2/replay_check_h2.py report {Path(path).name}",
+             f"The programs of results/hard2/replay.jsonl run again on {engine}; right: within 1e-3 of the reference.",
              "setting | source | programs | right | WRONG NUMBER | refused or time limit | right on the pin, not here"]
     c, wrong, lost, refused = Counter(), [], [], Counter()
     for r in recs:

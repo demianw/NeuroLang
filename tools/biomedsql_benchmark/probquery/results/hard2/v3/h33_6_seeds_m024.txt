@@ -1,0 +1,8 @@
+turn taken 2027-01-01 22:54:02
+seed 0
+imports: neurolang /private/tmp/nl_hard2_m024/code/packages/neurolang/neurolang/__init__.py, nl_core /private/tmp/nl_hard2_m024/code/packages/nl_core/nl_core/__init__.py, neurolang_apps /private/tmp/nl_hard2_m024/venv/lib/python3.12/site-packages/neurolang_apps/__init__.py; commit not a git checkout | seed 0 | solvers lifted | answer 0.37823882998032576 | error  | 4.0 s
+seed 1
+imports: neurolang /private/tmp/nl_hard2_m024/code/packages/neurolang/neurolang/__init__.py, nl_core /private/tmp/nl_hard2_m024/code/packages/nl_core/nl_core/__init__.py, neurolang_apps /private/tmp/nl_hard2_m024/venv/lib/python3.12/site-packages/neurolang_apps/__init__.py; commit not a git checkout | seed 1 | solvers lifted | answer 0.37823882998032576 | error  | 4.0 s
+seed 2
+imports: neurolang /private/tmp/nl_hard2_m024/code/packages/neurolang/neurolang/__init__.py, nl_core /private/tmp/nl_hard2_m024/code/packages/nl_core/nl_core/__init__.py, neurolang_apps /private/tmp/nl_hard2_m024/venv/lib/python3.12/site-packages/neurolang_apps/__init__.py; commit not a git checkout | seed 2 | solvers lifted | answer 0.37823882998032576 | error  | 4.3 s
+turn released 2027-01-01 22:54:47, exit 0
