@@ -1,0 +1,7 @@
+# Written by hard2/test_prompt_variant_b.py
+sentence: Your program must also give the right answer on other tables with the same schema: do not write rows or values read from the tables into it.
+arm | A holds the sentence | B ends with it | times in B | B = A + blank line + sentence
+NeuroLang | False | True | 1 | True
+SQL | False | True | 1 | True
+ProvSQL | False | True | 1 | True
+ALL PASS: True

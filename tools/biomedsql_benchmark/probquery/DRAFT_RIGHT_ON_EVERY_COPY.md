@@ -46,7 +46,8 @@ This file is a draft. It is not part of `PROTOCOL_HARD2_V4.md` and applies to no
 - **Variant A:** the prompts unchanged (`results/hard2/prompts_v4/`).
 - **Variant B:** one sentence, identical in every arm (NeuroLang N and NL, SQL, ProvSQL), added as the last paragraph of the system prompt:
   > Your program must also give the right answer on other tables with the same schema: do not write rows or values read from the tables into it.
-  - Added at run time by `hard2/prompt_variant_b.py` (`apply()`), which wraps the three prompt builders; no frozen file changes. Its prompts: `results/hard2/prompts_b/`; its leak check: `results/hard2/leaks_b.txt`; the comparison with A and the sha256 of both sets: `results/hard2/prompts_b_vs_a.txt`.
+  - Added at run time by `hard2/prompt_variant_b.py` (`apply()`), which wraps the three prompt builders; no frozen file changes. `hard2/test_prompt_variant_b.py` checks, without a model, that the system message each arm builds ends with the sentence, once, and that A holds none of it (`results/hard2/test_prompt_variant_b.txt`: all pass). No cell runner calls `apply()` yet: wiring it in belongs to the freeze that would adopt B.
+  - The leak check's gate covers the two guidance parts of N and NL, which B does not change, so its PASSED holds by construction; the informative result is that its output for B is identical to A's below the first line (only the S and P prompts, printed for information, gain the sentence). Its prompts: `results/hard2/prompts_b/`; its leak check: `results/hard2/leaks_b.txt`; the comparison with A and the sha256 of both sets: `results/hard2/prompts_b_vs_a.txt`.
 - **What B does to comparability with the first 20 templates.** The first set (H1-H20) was run with prompts without the sentence. If the new set is run with B:
   - a difference between the two sets mixes the effect of the sentence with the effect of the templates; it cannot be read as a template effect alone;
   - the contrast between languages within the new set stays clean: every arm reads the same sentence.
@@ -56,9 +57,23 @@ This file is a draft. It is not part of `PROTOCOL_HARD2_V4.md` and applies to no
 
 All in `results/hard2/copies2/` (the copies of both kinds in `/private/tmp/nl-hard2-copies2/`, not in git). The first trial, with one kind combining both alterations, is kept in `results/hard2/copies/`, not used.
 
-- **References** (`refcheck.txt`, 400 questions: H21-H40 and H1-H20): REFCHECK
-- **SQL dry run** (`report_sql.txt`): the stored SQL records of the first set (S1E, three runs, H1-H20), on the original tables and the six copies. SQLRESULT
-- **NeuroLang dry run** (`report_datalog.txt`): the 444 programs of the engine check in the default setting (204 reference programs of H1-H20 and 240 stored agent programs). NLRESULT
+- **References** (`refcheck.txt`, 400 questions: H21-H40 and H1-H20):
+  - On the original tables they equal the frozen gold, 400 of 400. The longest computation on a copy is 2.8 s.
+  - **Probabilities copies:** no reference at 0 or 1. Within 1e-3 of the original answer: 4, 2, 2 of 160 (H21-H40) and 3, 0, 5 of 240 (H1-H20). Median change 0.024-0.036.
+  - **Rows copies: two trial criteria are not met.**
+    - References at 0 or 1: 6, 4, 3 of 160 (H21-H40) and 13, 5, 7 of 240 (H1-H20). Deleted rows remove every row that supports the event (or make it certain). The leave-out rule above is a proposal written after seeing these counts; the SQL results are given with and without it.
+    - Answers that do not move: within 1e-3 of the original on 50, 60, 51 of 160 (H21-H40) and 92, 100, 111 of 240 (H1-H20). For those questions a rows copy tests nothing. Median change 0.018-0.026 (H21-H40), 0.002-0.009 (H1-H20).
+  - An earlier version of the rows kind (named entities' rows never deleted; added rows with any probability) left about two thirds of the answers unchanged and added certain rows; it was replaced before any program was replayed on it.
+- **SQL dry run** (`report_sql.txt`; without the leave-out rule `report_sql_keep_degenerate.txt`): the stored SQL records of the first set (S1E, three runs, H1-H20; 358 records with an answer), on the original tables and the six copies.
+  - The rule reproduces the recorded answer on the original tables for 349 of the 358 records. The 9 others hold a number found in no query result (computed outside SQL): not replayable.
+  - Right on the original tables: 85, 89, 81 in the three runs (rep2, rep3, run 1).
+  - Right on the original and every probabilities copy: 65, 66, 62.
+  - Right on the original and every rows copy: 55, 56, 53 with the leave-out rule (14 question-copy pairs left out per run); 48, 49, 45 without it.
+  - Right on the original and every copy of both kinds: 52, 52, 48 with the rule; 45, 45, 41 without it.
+  - No question had all three rows copies left out.
+  - No query was stopped by the memory or time limit.
+  - Most programs lost on the probabilities copies carry the probabilities as literal numbers (for example H10-1: `SELECT 0.81 * (1 - POWER(1-0.0874,2)) ...`); they give the same value on every copy.
+- **NeuroLang dry run** (`report_datalog.txt`): the 444 programs of the engine check in the default setting (204 reference programs of H1-H20 and 240 stored agent programs), compared with the answer each program recorded (`pin_answer`), not with the engine check's own output. It runs after the NeuroLang development lanes end (one NeuroLang process at a time), each table set in its heavy-queue turn and under the experiment lock. Not yet run.
 
 ## Open choices for the owner
 

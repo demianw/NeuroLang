@@ -156,7 +156,8 @@ def items(sources, solvers):
             if "text" in r and "setting" in r:
                 if r["setting"] == solvers:
                     yield {"source": f"{Path(src).name}:{r['source']}", "id": r["id"], "text": r["text"],
-                           "record_answer": r.get("answer"), "cell": None}
+                           "record_answer": r.get("pin_answer", r.get("answer")), "cell": None}
+                    # pin_answer: the answer recorded by the agent run (or the reference program), not the check's
             elif r.get("answer") is not None and "log" in r and r.get("arm") == "S1":
                 c = answer_cell(r)
                 yield {"source": name, "id": r["id"], "text": c["query"] if c else "", "record_answer": r["answer"],
@@ -235,7 +236,9 @@ def run(out, data, lang, solvers, sources):
 
 
 # ---------------------------------------------------------------- report
-def report(out, ref_path, runs):
+def report(out, ref_path, runs, leave_out=True):
+    """leave_out: a copy whose reference is 0 or 1 is left out for that question (the draft's proposal); False: it
+    is read like any other copy."""
     refs = {(r["id"], r["data"]): r["ref"] for r in map(json.loads, open(ref_path))}
     copies = sorted({d for _, d in refs if d != "original"})
     by = defaultdict(dict)                  # (source, id, key, lang, solvers) -> data -> record
@@ -252,7 +255,7 @@ def report(out, ref_path, runs):
         if o is None or len(d) < len(copies) + 1:
             s["incomplete"] += 1
             continue
-        rep = o["answer"] is not None and matches(o["answer"], o["record_answer"])
+        rep = o["answer"] is not None and o["record_answer"] is not None and matches(o["answer"], o["record_answer"])
         s["replayable"] += rep
         if not rep:
             unrep.append(f"  {src} {qid} {k}: recorded {o['record_answer']}, replay {o['answer']} {o['error'][:100]}")
@@ -260,17 +263,20 @@ def report(out, ref_path, runs):
         s["right on the original"] += right0
         kinds = sorted({c.split("-")[0] for c in copies})
         every = {kd: right0 for kd in kinds}
+        read = {kd: 0 for kd in kinds}
         for c in copies:
-            if refs[(qid, c)] <= 1e-9 or refs[(qid, c)] >= 1 - 1e-9:
+            if leave_out and (refs[(qid, c)] <= 1e-9 or refs[(qid, c)] >= 1 - 1e-9):
                 s["copies left out (reference 0 or 1)"] += 1   # the rule of the draft: read on its other copies
                 continue
             rc = close(d[c]["answer"], refs[(qid, c)])
+            read[c.split("-")[0]] += 1
             s[f"right on {c}"] += rc
             every[c.split("-")[0]] &= rc
             s["memory stops on copies"] += d[c]["stops"]["memory"] > 0 or d[c]["error"].startswith("memory limit")
             s["time stops on copies"] += d[c]["stops"]["time"] > 0 or d[c]["error"].startswith("time limit")
         for kd in kinds:
             s[f"right on the original and every {kd} copy"] += every[kd]
+            s[f"every {kd} copy left out (counted right on every {kd} copy)"] += read[kd] == 0
         both = all(every.values())
         s["right on the original and every copy of both kinds"] += both
         if right0 and not both:
@@ -280,8 +286,11 @@ def report(out, ref_path, runs):
     cols = ["programs", "incomplete", "replayable", "right on the original"] + [f"right on {c}" for c in copies] + [
         f"right on the original and every {kd} copy" for kd in kinds] + [
         "right on the original and every copy of both kinds", "memory stops on copies", "time stops on copies",
-        "copies left out (reference 0 or 1)"]
-    L = [f"# Written by hard2/replay_copies_h2.py report {ref_path} " + " ".join(map(str, runs)), "",
+        "copies left out (reference 0 or 1)"] + [f"every {kd} copy left out (counted right on every {kd} copy)"
+                                                 for kd in kinds]
+    L = [f"# Written by hard2/replay_copies_h2.py report{'' if leave_out else ' --keep-degenerate'} {ref_path} "
+         + " ".join(map(str, runs)),
+         "copies whose reference is 0 or 1: " + ("left out for that question" if leave_out else "read like any other"), "",
          "source | language | solvers | " + " | ".join(cols)]
     L += [f"{src} | {lang} | {solv} | " + " | ".join(str(s[c]) for c in cols) for (src, lang, solv), s in rows.items()]
     L += ["", f"records whose replay on the original tables does not give the recorded answer: {len(unrep)}"] + unrep
@@ -305,8 +314,11 @@ def main():
         run(args[0], args[1], args[2], solvers, args[3:])
     elif mode == "refcheck":
         refcheck(sys.argv[2], sys.argv[3])
-    elif mode == "report":
-        report(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif mode == "report":          # report OUT REF RUN... [--keep-degenerate]
+        args = sys.argv[2:]
+        keep = "--keep-degenerate" in args
+        args = [a for a in args if a != "--keep-degenerate"]
+        report(args[0], args[1], args[2:], leave_out=not keep)
 
 
 if __name__ == "__main__":
