@@ -1,0 +1,63 @@
+# Written by hard2/why_nl_h4.py (development records, engine 9939e25be; not scored)
+
+## 1. Outcomes on the 40 development questions
+model | arm | records | right | wrong | no answer
+deepseek-v4-flash-albert | NeuroLang | 40 | 28 | 4 | 8
+deepseek-v4-flash-albert | SQL | 40 | 31 | 7 | 2
+qwen-ilaas | NeuroLang | 40 | 31 | 3 | 6
+qwen-ilaas | SQL | 40 | 30 | 9 | 1
+
+## 2. NeuroLang records not right, one cause each
+### deepseek-v4-flash-albert
+  H23-7 | wrong | (c) the program computes evidence in a reliable dataset and no causal variant among those whose nearest gene is exactly AP4M1 (the variant listed with two nearest genes is left out): independent value 0.404893326, engine 0.404893326 | steps 11; errors returned: parse error x3, UnsupportedProgramError x2, NeuroLangException x1, NeuroLangFrontendException x1
+  H26-7 | wrong | (c) the program computes the probability that the heading 'Diabetic Neuropathies' exists (a certain fact); the agent had computed the count event, then submitted this other query: independent value 1.000000000, engine 1.000000000 | steps 17; errors returned: UnsupportedQueryError x1, NeuroLangFrontendException x1
+  H27-7 | none | (d) wrote a comparison of two counts 2 times (refused: not in the language) | steps 26; errors returned: parse error x9, ParserError x2, UnsupportedQueryError x2, NeuroLangFrontendException x1
+  H28-6 | none | (e) a run_query result held the reference answer, then the steps ran out | steps 25; errors returned: parse error x1
+  H30-6 | none | (e) a run_query result held the reference answer, then the steps ran out | steps 25; errors returned: ParserError x4, parse error x1
+  H30-7 | none | (d) wrote a comparison of two counts 4 times (refused: not in the language) | steps 27; errors returned: parse error x14, UnsupportedQueryError x4, UnboundVariablesError x2, NeuroLangFrontendException x2
+  H31-6 | none | (d) wrote a comparison of two counts 5 times (refused: not in the language) | steps 28; errors returned: parse error x7, UnsupportedQueryError x2, NeuroLangFrontendException x1
+  H31-7 | wrong | (c) the program computes the two counts with two variants only (the three variants listed with two nearest genes left out): independent value 0.560862600, engine 0.560862600 | steps 25; errors returned: parse error x9, ParserError x2, NeuroLangFrontendException x1
+  H35-7 | wrong | (c) the program computes the reliability of the dataset alone, without the condition 'given evidence in at least two reliable datasets': independent value 0.900000000, engine 0.900000000 | steps 10; errors returned: NeuroLangFrontendException x2, UnsupportedQueryError x1
+  H39-6 | none | (c) final program returns 3 rows, one value per item, not the one event | steps 21; errors returned: UnsupportedQueryError x1
+  H40-6 | none | (d) wrote a comparison of two counts 3 times (refused: not in the language) | steps 27; errors returned: parse error x9, UnsupportedQueryError x2, NeuroLangFrontendException x1, UnsupportedProgramError x1, ParserError x1
+  H40-7 | none | (d) wrote a comparison of two counts 3 times (refused: not in the language) | steps 26; errors returned: parse error x7, UnsupportedQueryError x2
+  counts: (a) 0, (b) 0, (c) 5, (d) 5, (e) 2, (f) 0
+### qwen-ilaas
+  H27-6 | none | (d) wrote a comparison of two counts 4 times (refused: not in the language) | steps 29; errors returned: parse error x4, Fol2DatalogTranslationException x4, UnsupportedProgramError x4, NeuroLangException x2, UnsupportedQueryError x1
+  H30-7 | none | (d) wrote a comparison of two counts 4 times (refused: not in the language) | steps 26; errors returned: parse error x9, UnsupportedQueryError x3, ParserError x2, NegativeFormulaNotSafeRangeException x2, NeuroLangFrontendException x1
+  H31-6 | none | (d) wrote a comparison of two counts 11 times (refused: not in the language) | steps 26; errors returned: parse error x20, UnsupportedQueryError x5, NeuroLangFrontendException x3
+  H31-7 | none | (e) a run_query result held the reference answer, then the steps ran out | steps 25; errors returned: parse error x6, ParserError x6, NeuroLangFrontendException x1
+  H32-6 | none | (c) final program returns 6 rows, one value per item, not the one event | steps 15; errors returned: UnsupportedQueryError x1, parse error x1, ParserError x1
+  H33-6 | wrong | (c) the program computes exactly one of the datasets reliable, from the reliability table alone (the evidence rows are left out): independent value 0.586956522, engine 0.586956522 | steps 7; errors returned: NeuroLangFrontendException x2
+  H33-7 | wrong | (c) the program computes exactly one of the datasets reliable, from the reliability table alone (the evidence rows are left out): independent value 0.529411765, engine 0.529411765 | steps 8; errors returned: none
+  H40-6 | wrong | (c) the program computes one hand-picked combination of indication rows, not the comparison of the two counts: independent value 0.043593560, engine 0.043593560 | steps 10; errors returned: none
+  H40-7 | none | (d) wrote a comparison of two counts 4 times (refused: not in the language) | steps 25; errors returned: parse error x4
+  counts: (a) 0, (b) 0, (c) 4, (d) 4, (e) 1, (f) 0
+
+## 3. Overlap by question (NeuroLang, not right)
+question | deepseek-v4-flash-albert | qwen-ilaas
+H23-7 | c | right
+H26-7 | c | right
+H27-6 | right | d
+H27-7 | d | right
+H28-6 | e | right
+H30-6 | e | right
+H30-7 | d | d
+H31-6 | d | d
+H31-7 | c | e
+H32-6 | right | c
+H33-6 | right | c
+H33-7 | right | c
+H35-7 | c | right
+H39-6 | c | right
+H40-6 | d | c
+H40-7 | d | d
+not right for both: 5; DeepSeek only: 7; Qwen only: 4
+template family | questions | DeepSeek not right | Qwen not right
+count comparison (H27 H30 H31 H32 H40) | 10 | 7 | 7
+the other 15 templates | 30 | 5 | 2
+
+## 4. Effort per question (NeuroLang)
+model | mean steps | mean errors returned by the engine
+deepseek-v4-flash-albert | 14.7 | 3.5
+qwen-ilaas | 11.9 | 3.5

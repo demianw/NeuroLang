@@ -1,0 +1,11 @@
+# Written by hard2/scan_eq_rules_h4.py (development records of engine 9939e25be)
+tag | records | records with such a rule in a tool query | in the final program | of those: ontology used | of those (final): wrong or no answer
+qwen38-27b-ilaas-h2set-n | 40 | 0 | 0 | 0 | 0
+qwen38-27b-ilaas-h2set-nl | 11 | 0 | 0 | 0 | 0
+deepseekv4f-albert-h2set-n | 40 | 0 | 0 | 0 | 0
+
+records:
+  none
+errors returned to the agent, qwen38-27b-ilaas-h2set-n: UnsupportedQueryError x18 (first in H25-7); ParserError x16 (first in H21-7); NeuroLangFrontendException x14 (first in H23-6); NegativeFormulaNotSafeRangeException x5 (first in H23-7); Fol2DatalogTranslationException x4 (first in H27-6); UnsupportedProgramError x4 (first in H27-6); NeuroLangException x2 (first in H27-6); UnboundVariablesError x1 (first in H25-7)
+errors returned to the agent, qwen38-27b-ilaas-h2set-nl: ParserError x3 (first in H21-6); NotUnateException x3 (first in H25-6); UnsupportedQueryError x2 (first in H25-6); NegativeFormulaNotSafeRangeException x1 (first in H23-7); Fol2DatalogTranslationException x1 (first in H25-6); NeuroLangFrontendException x1 (first in H25-6)
+errors returned to the agent, deepseekv4f-albert-h2set-n: UnsupportedQueryError x23 (first in H22-7); NeuroLangFrontendException x18 (first in H22-7); ParserError x15 (first in H21-7); UnsupportedProgramError x3 (first in H23-7); UnboundVariablesError x3 (first in H27-6); NeuroLangException x1 (first in H23-7); NegativeFormulaNotSafeRangeException x1 (first in H25-6); Fol2DatalogTranslationException x1 (first in H33-6)

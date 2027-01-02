@@ -1,12 +1,12 @@
 # Written by hard2/dev_albert_h4.py (development records, not scored)
 model | arm | records | right | wrong | no answer | watchdog | questions with a stopped query | memory stops | time stops | final query stopped (memory, time) | out of steps | calls | replies cut at max_tokens
-qwen-ilaas | n | 6 of 40 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 0 | 56 | 0
-  qwen-ilaas n: results/qwen38-27b-ilaas-h2set-n/dev/S2.jsonl; errors by kind: none
-qwen-ilaas | nl | 0 of 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 0 | 0 | 0
-  qwen-ilaas nl: results/qwen38-27b-ilaas-h2set-nl/dev/S2.jsonl; errors by kind: none
+qwen-ilaas | n | 40 of 40 | 31 | 3 | 6 | 0 | 2 | 0 | 3 | 0, 0 | 4 | 475 | 6
+  qwen-ilaas n: results/qwen38-27b-ilaas-h2set-n/dev/S2.jsonl; errors by kind: no final answer after 25 x4; 6 rows, not one x1; No valid query after 25 x1
+qwen-ilaas | nl | 11 of 40 | 10 | 0 | 1 | 0 | 0 | 0 | 0 | 0, 0 | 1 | 95 | 0
+  qwen-ilaas nl: results/qwen38-27b-ilaas-h2set-nl/dev/S2.jsonl; errors by kind: no final answer after 25 x1
 qwen-ilaas | s | 40 of 40 | 30 | 9 | 1 | 0 | 0 | 0 | 0 | 0, 0 | 0 | 305 | 11
   qwen-ilaas s: results/qwen38-27b-ilaas-h2set-s/dev/S1.jsonl; errors by kind: no answer after 25 steps x1
-deepseek-v4-flash-albert | n | 6 of 40 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0, 0 | 0 | 50 | 0
-  deepseek-v4-flash-albert n: results/deepseekv4f-albert-h2set-n/dev/S2.jsonl; errors by kind: none
+deepseek-v4-flash-albert | n | 40 of 40 | 28 | 4 | 8 | 0 | 3 | 0 | 6 | 0, 0 | 7 | 589 | 12
+  deepseek-v4-flash-albert n: results/deepseekv4f-albert-h2set-n/dev/S2.jsonl; errors by kind: no final answer after 25 x7; 3 rows, not one x1
 deepseek-v4-flash-albert | s | 40 of 40 | 31 | 7 | 2 | 0 | 0 | 0 | 0 | 0, 0 | 0 | 283 | 1
   deepseek-v4-flash-albert s: results/deepseekv4f-albert-h2set-s/dev/S1.jsonl; errors by kind: no answer after 25 steps x2
