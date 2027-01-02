@@ -8,11 +8,12 @@ This file is a draft. It is not part of `PROTOCOL_HARD2_V4.md` and applies to no
 - **Secondary reading, pre-specified: "right on every copy."** An answer counts as right on every copy when:
   - it is right on the original tables, and
   - the arm's final program, re-executed with no model call on each of K altered copies of the tables, gives an answer within 1e-3 of the reference computed on the same copy.
-- The final program is the record's `final_query`:
-  - NeuroLang: the program whose evaluation gave the answer;
-  - SQL: the last query that ran without error.
-- The answer of a re-executed program is taken as the arms take it: one row, its last number.
-- A SQL record whose final query does not reproduce its own answer on the original tables is "not replayable". It counts as not right on every copy. Example: the model did arithmetic outside SQL.
+- **Which value is the arm's answer on a copy.** This rule is fixed before any copy is read, and applied the same way on the original tables and on every copy (`hard2/replay_copies_h2.py`, `items`, `answer_cell`):
+  - **NeuroLang:** the harness evaluates the record's final program and takes its one row's last number (`datalog_agent.DatalogArm.evaluate`). The replay evaluates the same program the same way.
+  - **SQL:** the harness takes the number the model submits in its reply. The replay looks for the query whose result gave that number: the last `run_sql` call of the record whose result has a cell equal to it, at the precision the number was written with. That cell is named by its column and the non-numeric values of its row (and by its rank among rows sharing those values). On a table set the replay runs that query and reads that cell.
+  - A SQL record whose number appears in no query result is "not replayable" and never right on a copy. The model computed it outside SQL, for example by arithmetic in its reply.
+  - The answer is not read from the last query that ran, and not from one fixed cell.
+- **Check of the rule on the original tables.** The replay of each record on the original tables must give its recorded answer. Every record where it does not is listed (`report_sql.txt`, first list).
 - A memory or time stop on a copy (the per-query limit of 16,000 MB and 300 s, measured as in the protocol) counts as not right. Stops are reported apart, per arm, memory and time separately.
 - The reading is reported per arm and per run:
   - the share right on every copy;
@@ -42,7 +43,13 @@ All in `results/hard2/copies/`.
     - 7 of 480 (H21-H40) and 7 of 720 (H1-H20) are within 1e-3 of the original answer;
     - the median change is 0.024-0.036;
     - the longest computation is 3.1 s.
-- **SQL dry run** (`report_sql.txt`): the stored SQL final queries of the first set (S1E, three runs, H1-H20), on the original tables and the three copies. See the table there.
+- **SQL dry run** (`report_sql.txt`): the stored SQL records of the first set (S1E, three runs, H1-H20, 358 records with an answer), on the original tables and the three copies.
+  - The rule reproduces the recorded answer on the original tables for 349 of the 358 records.
+  - The 9 others hold a number found in no query result. It was computed outside SQL, so those records are not replayable.
+  - Of the records right on the original tables (85, 89 and 81 in the three runs), 65, 65 and 62 are right on every copy.
+  - Most of those lost are queries that carry the probabilities as literal numbers (for example H10-1: `SELECT 0.81 * (1 - POWER(1-0.0874,2)) ...`). They give the same value on every copy.
+  - No query was stopped by the memory or time limit.
+  - A first version read the last number of a one-row result of the final query. It is replaced by the rule above; its output is kept apart (`run_sql_lastnumber_rule.jsonl`, not used).
 - **NeuroLang dry run:** the 444 programs of the engine check in the default setting (204 reference programs of H1-H20 and 240 stored agent programs). Reported in `report_datalog.txt` when it has run. It waits for its turn, since one NeuroLang process runs at a time on Lucha.
 
 ## Open choices for the owner

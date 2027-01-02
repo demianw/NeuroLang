@@ -12,10 +12,18 @@
         original answer
     python hard2/replay_copies_h2.py report OUT.txt REF.jsonl RUN.jsonl ...
 
-A SOURCE is either a result file of an arm (its records with an answer and a final_query) or an engine-check file
-(results/hard2/replay.jsonl: "text" and "setting"; only the lines of the --solvers setting). The answer of a program is
-taken as the arms take it: NeuroLang, datalog_agent.DatalogArm.evaluate (one row, its last number); SQL, the same rule
-on the rows of sql_agent.Database.run (one row, its last number).
+A SOURCE is either a result file of an arm (its records with an answer) or an engine-check file
+(results/hard2/replay.jsonl: "text" and "setting"; only the lines of the --solvers setting). Which value is the arm's
+answer on a copy, fixed here before any copy is read, the same on the original tables and on every copy:
+- NeuroLang: the harness evaluates the final program and takes its one row's last number
+  (datalog_agent.DatalogArm.evaluate); the replay evaluates the same program the same way.
+- SQL: the harness takes the number the model submits in its reply. The replay finds the query whose result gave it:
+  the last run_sql call of the record whose result has a cell equal to the submitted number (at the precision it was
+  written with), and that cell, named by its column and the non-numeric values of its row (answer_cell). On a table
+  set, the replay runs that query and reads that cell. A record whose number is in no query result (computed outside
+  SQL) is not replayable and is never right on a copy.
+The check of the rule: on the original tables, each replay must give the recorded answer (at the same precision);
+every record where it does not is listed by the report.
 
 Report, per source: programs; replayable (on the original tables the replay gives the record's answer within 1e-3; a
 SQL record whose answer was not computed by its final query is not); right on the original tables; right on copy i
@@ -94,16 +102,64 @@ def refcheck(out, ref_path):
 
 
 # ---------------------------------------------------------------- replay
+def matches(cell, answer):
+    """A result cell gives the submitted answer: equal to it at the precision the answer was written with."""
+    d = len(repr(float(answer)).split(".")[1]) if "." in repr(float(answer)) else 0
+    return abs(float(cell) - answer) <= max(0.5 * 10 ** -d, 1e-12)
+
+
+def table(text):
+    """(columns, rows) of a sql_agent.Database.run result, or None for an error."""
+    lines = text.split("\n")
+    if not re.match(r"(\d+) rows:|More than", lines[0]) or len(lines) < 2:
+        return None
+    return lines[1].split("\t"), [l.split("\t") for l in lines[2:] if l and l != "[cut]"]
+
+
+def ident_of(cols, row):
+    return tuple((cols[k], x) for k, x in enumerate(row) if k < len(cols) and not number(x))
+
+
+def answer_cell(record):
+    """The rule for SQL, written before any copy is read: the arm's answer is the number the model submitted (the
+    harness parses it from its reply). The query that gave it is the last run_sql call of the record's log whose
+    result has a cell equal to that number (at the precision it was written with); the cell is named by its column
+    and by the non-numeric values of its row (and, when several rows share those values, by its rank among them in
+    the result's order). None when no query result holds it (the model computed it outside SQL):
+    such a record is not replayable."""
+    for step in reversed(record.get("log") or []):
+        if step.get("tool") != "run_sql" or "query" not in (step.get("arguments") or {}):
+            continue
+        t = table(step.get("result") or "")
+        if not t:
+            continue
+        cols, rows = t
+        idents = [ident_of(cols, row) for row in rows]
+        for i, row in enumerate(rows):
+            for j, v in enumerate(row):
+                if j < len(cols) and number(v) and matches(v, record["answer"]):
+                    return {"query": step["arguments"]["query"], "column": cols[j], "row": idents[i],
+                            "rank": idents[:i].count(idents[i]), "n_rows": len(rows)}
+    return None
+
+
 def items(sources, solvers):
+    """NeuroLang: the program whose evaluation gave the answer (the record's final_query, or an engine-check text),
+    read on a copy as datalog_agent.DatalogArm.evaluate reads it (one row, its last number). SQL: answer_cell()."""
     for src in sources:
+        name = str(Path(src).relative_to(PQ) if Path(src).is_relative_to(PQ) else src)
         for r in map(json.loads, open(src)):
             if "text" in r and "setting" in r:
                 if r["setting"] == solvers:
                     yield {"source": f"{Path(src).name}:{r['source']}", "id": r["id"], "text": r["text"],
-                           "record_answer": r.get("answer")}
+                           "record_answer": r.get("answer"), "cell": None}
+            elif r.get("answer") is not None and "log" in r and r.get("arm") == "S1":
+                c = answer_cell(r)
+                yield {"source": name, "id": r["id"], "text": c["query"] if c else "", "record_answer": r["answer"],
+                       "cell": c}
             elif r.get("final_query") and r.get("answer") is not None:
-                yield {"source": str(Path(src).relative_to(PQ) if Path(src).is_relative_to(PQ) else src),
-                       "id": r["id"], "text": r["final_query"], "record_answer": r["answer"]}
+                yield {"source": name, "id": r["id"], "text": r["final_query"], "record_answer": r["answer"],
+                       "cell": None}
 
 
 def number(v):
@@ -114,15 +170,22 @@ def number(v):
         return False
 
 
-def sql_answer(text):
+def sql_answer(text, cell):
+    """The value of the answer cell (column, row by its non-numeric values) in the query's result on these tables."""
     if text.startswith("Error"):
         return {"error": text[:300]}
-    lines = text.split("\n")
-    m = re.match(r"(\d+) rows:", lines[0])
-    if not m or int(m.group(1)) != 1:
-        return {"error": f"not one row: {lines[0][:60]}"}
-    values = [v for v in lines[2].split("\t") if number(v)]
-    return {"answer": float(values[-1])} if values else {"error": "no number in the answer row"}
+    t = table(text)
+    if not t:
+        return {"error": text[:120]}
+    cols, rows = t
+    if cell["column"] not in cols:
+        return {"error": f"no column {cell['column']}"}
+    j = cols.index(cell["column"])
+    hits = [row for row in rows if ident_of(cols, row) == tuple(map(tuple, cell["row"]))]
+    if len(hits) <= cell["rank"]:
+        return {"error": f"the answer's row is missing ({len(hits)} rows share its values)"}
+    v = hits[cell["rank"]][j]
+    return {"answer": float(v)} if number(v) else {"error": "the answer cell is not a number"}
 
 
 def run(out, data, lang, solvers, sources):
@@ -142,13 +205,18 @@ def run(out, data, lang, solvers, sources):
     else:
         import sql_agent
         db = sql_agent.Database()
-        do = lambda text: sql_answer(db.run(text))  # noqa: E731
+        do = None
     print(imports_line(), f"| data {data} | {lang} {solvers} | {len(todo)} programs", flush=True)
     with open(out, "a") as f:
         for it in todo:
             query_limits.STOPS.update(memory=0, time=0)
             t0 = time.time()
-            r = do(it["text"])
+            if lang == "datalog":
+                r = do(it["text"])
+            elif it["cell"] is None:
+                r = {"error": "not replayable: no query result holds the submitted answer"}
+            else:
+                r = sql_answer(db.run(it["text"]), it["cell"])
             f.write(json.dumps({**{k: it[k] for k in ("source", "id", "record_answer")}, "key": key(it["text"]),
                                 "lang": lang, "solvers": solvers, "data": data.name if data.name.startswith("copy")
                                 else "original", "answer": r.get("answer"), "error": (r.get("error") or "")[:300],
@@ -166,7 +234,7 @@ def report(out, ref_path, runs):
             by[(r["source"], r["id"], r["key"], r["lang"], r["solvers"])][r["data"]] = r
     close = lambda a, b: a is not None and b is not None and abs(a - b) <= TOL  # noqa: E731
     rows = defaultdict(lambda: defaultdict(int))
-    lost = []
+    lost, unrep = [], []
     for (src, qid, k, lang, solv), d in sorted(by.items()):
         s = rows[(src, lang, solv)]
         s["programs"] += 1
@@ -174,7 +242,10 @@ def report(out, ref_path, runs):
         if o is None or len(d) < len(copies) + 1:
             s["incomplete"] += 1
             continue
-        s["replayable"] += close(o["answer"], o["record_answer"])
+        rep = o["answer"] is not None and matches(o["answer"], o["record_answer"])
+        s["replayable"] += rep
+        if not rep:
+            unrep.append(f"  {src} {qid} {k}: recorded {o['record_answer']}, replay {o['answer']} {o['error'][:100]}")
         right0 = close(o["answer"], refs[(qid, "original")])
         s["right on the original"] += right0
         every = right0
@@ -193,6 +264,7 @@ def report(out, ref_path, runs):
     L = [f"# Written by hard2/replay_copies_h2.py report {ref_path} " + " ".join(map(str, runs)), "",
          "source | language | solvers | " + " | ".join(cols)]
     L += [f"{src} | {lang} | {solv} | " + " | ".join(str(s[c]) for c in cols) for (src, lang, solv), s in rows.items()]
+    L += ["", f"records whose replay on the original tables does not give the recorded answer: {len(unrep)}"] + unrep
     L += ["", f"right on the original tables, not on every copy: {len(lost)}"] + lost
     text = "\n".join(L) + "\n"
     print(text, end="")

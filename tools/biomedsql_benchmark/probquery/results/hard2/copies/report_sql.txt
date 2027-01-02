@@ -1,15 +1,27 @@
 # Written by hard2/replay_copies_h2.py report results/hard2/copies/ref.jsonl results/hard2/copies/run_sql.jsonl
 
 source | language | solvers | programs | incomplete | replayable | right on the original | right on copy1 | right on copy2 | right on copy3 | right on the original and every copy | memory stops on copies | time stops on copies
-results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl | sql | default | 119 | 0 | 103 | 74 | 64 | 59 | 61 | 56 | 0 | 0
-results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl | sql | default | 120 | 0 | 107 | 80 | 66 | 56 | 62 | 56 | 0 | 0
-results/qwen38-27b-ilaas-a18-s1e/S1.jsonl | sql | default | 119 | 0 | 96 | 73 | 63 | 56 | 60 | 55 | 0 | 0
+results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl | sql | default | 119 | 0 | 117 | 85 | 73 | 68 | 71 | 65 | 0 | 0
+results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl | sql | default | 120 | 0 | 117 | 89 | 75 | 65 | 71 | 65 | 0 | 0
+results/qwen38-27b-ilaas-a18-s1e/S1.jsonl | sql | default | 119 | 0 | 115 | 81 | 71 | 65 | 68 | 62 | 0 | 0
 
-right on the original tables, not on every copy: 60
+records whose replay on the original tables does not give the recorded answer: 9
+  results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H11-0 e3b0c44298fc1c14: recorded 0.0846, replay None not replayable: no query result holds the submitted answer
+  results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H20-4 e3b0c44298fc1c14: recorded 0.057, replay None not replayable: no query result holds the submitted answer
+  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H4-3 e3b0c44298fc1c14: recorded 0.025, replay None not replayable: no query result holds the submitted answer
+  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H4-4 e3b0c44298fc1c14: recorded 0.0037, replay None not replayable: no query result holds the submitted answer
+  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H7-5 e3b0c44298fc1c14: recorded 0.0377, replay None not replayable: no query result holds the submitted answer
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H13-3 e3b0c44298fc1c14: recorded 0.018794, replay None not replayable: no query result holds the submitted answer
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H20-2 e3b0c44298fc1c14: recorded 0.5337, replay None not replayable: no query result holds the submitted answer
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H20-5 e3b0c44298fc1c14: recorded 0.06992, replay None not replayable: no query result holds the submitted answer
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H4-3 e3b0c44298fc1c14: recorded 0.025, replay None not replayable: no query result holds the submitted answer
+
+right on the original tables, not on every copy: 63
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H1-4 7a14de551f47b426: copy1 0.041832305912196624 (ref 0.039662) ; copy2 0.041832305912196624 (ref 0.052170) ; copy3 0.041832305912196624 (ref 0.030209) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H1-5 5a24ef91ccb0c5dd: copy1 0.9521084035541241 (ref 0.952377) ; copy2 0.9203424046791194 (ref 0.921999) ; copy3 0.9497662403985911 (ref 0.950567) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H10-1 a72189ada939066c: copy1 0.14373226986746643 (ref 0.258803) ; copy2 0.14373226986746643 (ref 0.168946) ; copy3 0.14373226986746643 (ref 0.118522) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H10-2 22f27fd94c0e0c88: copy1 0.1268380182726713 (ref 0.122437) ; copy2 0.1268380182726713 (ref 0.085813) ; copy3 0.1268380182726713 (ref 0.105049) 
+  results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H11-3 a062c1f1d8f261c4: copy1 0.16629317998324536 (ref 0.123492) ; copy2 0.16629317998324536 (ref 0.101796) ; copy3 0.16629317998324536 (ref 0.208886) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H12-4 3bc6ea7939bea806: copy1 0.14374664453191963 (ref 0.258816) ; copy2 0.14374664453191963 (ref 0.168957) ; copy3 0.14374664453191963 (ref 0.118532) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H12-5 a7fd2983c80964d0: copy1 0.3558050317424363 (ref 0.356415) ; copy2 0.3386288766117014 (ref 0.340234) ; copy3 0.36329837375988755 (ref 0.364210) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H15-2 c7675f1aa09b7dca: copy1 0.07866 (ref 0.095039) ; copy2 0.07866 (ref 0.067239) ; copy3 0.07866 (ref 0.065214) 
@@ -17,9 +29,10 @@ right on the original tables, not on every copy: 60
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H17-0 1ffc3e8976e6952a: copy1 0.8454819868460014 (ref 0.852445) ; copy2 0.8454819868460014 (ref 0.756211) ; copy3 0.8454819868460014 (ref 0.897099) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H17-5 4876c6e719798e2e: copy1 0.37750641795929846 (ref 0.376317) ; copy2 0.28408170581578684 (ref 0.283159) ; copy3 0.3705013466593719 (ref 0.370231) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H18-1 3d3edf9523de497a: copy1 0.24128084144028764 (ref 0.235723) ; copy2 0.24128084144028764 (ref 0.293983) ; copy3 0.24128084144028764 (ref 0.213277) 
-  results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H2-1 8ec3f23927550a18: copy1 0.4489232950988434 (ref 0.485925) ; copy2 0.3268943298970016 (ref 0.302162) ; copy3 0.33098098412810706 (ref 0.337431) 
+  results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H2-1 8ec3f23927550a18: copy1 0.4489232950988433 (ref 0.485925) ; copy2 0.3268943298970015 (ref 0.302162) ; copy3 0.33098098412810706 (ref 0.337431) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H5-0 049c56a036f60111: copy1 0.8141359269562387 (ref 0.809059) ; copy2 0.6467763374443263 (ref 0.651744) ; copy3 0.7841459804642221 (ref 0.776282) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H5-3 d5ab60c38c0a3298: copy1 0.07377016720611722 (ref 0.069148) ; copy2 0.07377016720611722 (ref 0.111155) ; copy3 0.07377016720611722 (ref 0.102889) 
+  results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H6-4 b6628ce39fd85ca9: copy1 0.788278 (ref 0.704712) ; copy2 0.788278 (ref 0.837786) ; copy3 0.788278 (ref 0.736281) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H9-1 adf1cf2c88f3c338: copy1 0.03711233092014641 (ref 0.031054) ; copy2 0.03711233092014641 (ref 0.053985) ; copy3 0.03711233092014641 (ref 0.043891) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H9-3 42a4e43d7e3eba30: copy1 0.20747147262478177 (ref 0.144588) ; copy2 0.20747147262478177 (ref 0.258550) ; copy3 0.20747147262478177 (ref 0.236642) 
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H9-4 fbfc62ef9b9c05ee: copy1 0.06869464645177774 (ref 0.059770) ; copy2 0.06869464645177774 (ref 0.071724) ; copy3 0.06869464645177774 (ref 0.087955) 
@@ -27,17 +40,17 @@ right on the original tables, not on every copy: 60
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H1-1 461797f47647f149: copy1 0.06728174221827132 (ref 0.067801) ; copy2 0.10035053721141947 (ref 0.101440) ; copy3 0.06931976208796087 (ref 0.070138) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H1-5 e6046ec6a5ab359f: copy1 0.9521084035541241 (ref 0.952377) ; copy2 0.9203424046791194 (ref 0.921999) ; copy3 0.9497662403985911 (ref 0.950567) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H12-0 348d22f1bb9f15c2: copy1 0.027996960986141513 (ref 0.033198) ; copy2 0.027996960986141513 (ref 0.039607) ; copy3 0.027996960986141513 (ref 0.025456) 
-  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H12-1 12f000e369fb0cc2: copy1 0.06634048668251469 (ref 0.088718) ; copy2 0.06634048668251463 (ref 0.051604) ; copy3 0.0663404866825147 (ref 0.086352) 
+  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H12-1 12f000e369fb0cc2: copy1 0.06633682797845383 (ref 0.088718) ; copy2 0.06633682797845383 (ref 0.051604) ; copy3 0.06633682797845383 (ref 0.086352) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H13-2 7879c1657a76089e: copy1 0.6393036423111604 (ref 0.673612) ; copy2 0.6393036423111604 (ref 0.674157) ; copy3 0.6393036423111604 (ref 0.691889) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H15-2 f91a8fb684880a7b: copy1 0.07866 (ref 0.095039) ; copy2 0.07866 (ref 0.067239) ; copy3 0.07866 (ref 0.065214) 
-  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H16-2 19d89d2426d25009: copy1 None (ref 0.228126) no number in the answer row; copy2 None (ref 0.318620) no number in the answer row; copy3 None (ref 0.308043) no number in the answer row
+  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H16-2 19d89d2426d25009: copy1 None (ref 0.228126) the answer's row is missing (0 rows share its values); copy2 None (ref 0.318620) the answer's row is missing (0 rows share its values); copy3 None (ref 0.308043) the answer's row is missing (0 rows share its values)
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H17-1 4dd8bb3e1960da9b: copy1 0.8597780483287848 (ref 0.859778) ; copy2 0.9357279479540984 (ref 0.891272) ; copy3 0.7927654073311379 (ref 0.792765) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H17-5 f8a69050bd221e4a: copy1 0.2999446193984147 (ref 0.376317) ; copy2 0.2999446193984147 (ref 0.283159) ; copy3 0.2999446193984147 (ref 0.370231) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H18-1 976df1190ae3ec80: copy1 0.3153611679367303 (ref 0.235723) ; copy2 0.25849666707339936 (ref 0.293983) ; copy3 0.25418554116201797 (ref 0.213277) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H18-2 266ded710dd56b72: copy1 0.73548 (ref 0.805714) ; copy2 0.73548 (ref 0.667619) ; copy3 0.73548 (ref 0.823741) 
-  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H18-4 d95e60d05599ac22: copy1 0.024707722565562935 (ref 0.015027) ; copy2 0.024707722565562935 (ref 0.037079) ; copy3 0.02470772256556293 (ref 0.040490) 
-  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H2-1 834dc71ab8753291: copy1 0.48650886124786474 (ref 0.485925) ; copy2 0.30060288472098745 (ref 0.302162) ; copy3 0.33708041934274136 (ref 0.337431) 
-  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H2-2 d627e86ea1b6b2c7: copy1 0.4317903201437647 (ref 0.463777) ; copy2 0.4317903201437647 (ref 0.433179) ; copy3 0.43179032014376467 (ref 0.459996) 
+  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H18-4 d95e60d05599ac22: copy1 0.024707722565562935 (ref 0.015027) ; copy2 0.024707722565562935 (ref 0.037079) ; copy3 0.024707722565562935 (ref 0.040490) 
+  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H2-1 834dc71ab8753291: copy1 0.4865088612478647 (ref 0.485925) ; copy2 0.30060288472098745 (ref 0.302162) ; copy3 0.33708041934274136 (ref 0.337431) 
+  results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H2-2 d627e86ea1b6b2c7: copy1 0.4317903201437647 (ref 0.463777) ; copy2 0.43179032014376456 (ref 0.433179) ; copy3 0.43179032014376456 (ref 0.459996) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H4-0 6002981be7674fee: copy1 0.006973089358644158 (ref 0.042536) ; copy2 0.03423758678653155 (ref 0.074525) ; copy3 0.01802973269362751 (ref 0.071266) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H4-1 92b4da1554a9c1e3: copy1 0.973726810910101 (ref 0.978438) ; copy2 0.973726810910101 (ref 0.984636) ; copy3 0.973726810910101 (ref 0.981232) 
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H4-5 b9112f958c5d8afa: copy1 0.56503996721726 (ref 0.692320) ; copy2 0.56503996721726 (ref 0.679031) ; copy3 0.56503996721726 (ref 0.644585) 
@@ -50,16 +63,17 @@ right on the original tables, not on every copy: 60
   results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl H9-4 fbfc62ef9b9c05ee: copy1 0.06869464645177774 (ref 0.059770) ; copy2 0.06869464645177774 (ref 0.071724) ; copy3 0.06869464645177774 (ref 0.087955) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H1-1 8343332a80abba7b: copy1 0.06728174221827132 (ref 0.067801) ; copy2 0.10035053721141947 (ref 0.101440) ; copy3 0.06931976208796087 (ref 0.070138) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H1-5 9fea5386ed3dbbbc: copy1 0.952108 (ref 0.952377) ; copy2 0.920342 (ref 0.921999) ; copy3 0.949766 (ref 0.950567) 
-  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H12-0 e8868a4cef97a7b4: copy1 0.027996960986141472 (ref 0.033198) ; copy2 0.027996960986141475 (ref 0.039607) ; copy3 0.027996960986141472 (ref 0.025456) 
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H12-0 e8868a4cef97a7b4: copy1 0.027996960986141472 (ref 0.033198) ; copy2 0.02799696098614147 (ref 0.039607) ; copy3 0.027996960986141465 (ref 0.025456) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H12-2 a5db11146d8d6da4: copy1 0.037757094325235066 (ref 0.107820) ; copy2 0.037757094325235066 (ref 0.034698) ; copy3 0.037757094325235066 (ref 0.052546) 
-  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H12-5 b39196266a419891: copy1 0.3558050317424363 (ref 0.356415) ; copy2 0.33862887661170143 (ref 0.340234) ; copy3 0.36329837375988766 (ref 0.364210) 
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H12-5 b39196266a419891: copy1 0.3558050317424362 (ref 0.356415) ; copy2 0.3386288766117014 (ref 0.340234) ; copy3 0.36329837375988766 (ref 0.364210) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H13-5 75f4c374f6b65c40: copy1 0.040940177168018156 (ref 0.043661) ; copy2 0.040940177168018156 (ref 0.032997) ; copy3 0.040940177168018156 (ref 0.035521) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H14-2 1d9bdbb4e387c754: copy1 0.16831835246460528 (ref 0.273702) ; copy2 0.16831835246460528 (ref 0.161074) ; copy3 0.16831835246460528 (ref 0.127906) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H14-4 522efaad175bf95b: copy1 0.11881500157579576 (ref 0.254638) ; copy2 0.11881500157579576 (ref 0.092897) ; copy3 0.11881500157579576 (ref 0.087392) 
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H17-5 d1e49cc73e41e1e9: copy1 0.37750641795929846 (ref 0.376317) ; copy2 0.28408170581578684 (ref 0.283159) ; copy3 0.3705013466593719 (ref 0.370231) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H18-1 197da08671999199: copy1 0.3216433846473764 (ref 0.235723) ; copy2 0.27457317807714654 (ref 0.293983) ; copy3 0.2529013047649104 (ref 0.213277) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H18-4 34f6b25eb0995258: copy1 0.024707722565562917 (ref 0.015027) ; copy2 0.024707722565562917 (ref 0.037079) ; copy3 0.024707722565562917 (ref 0.040490) 
-  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H19-3 9f3b8ed48e67aa48: copy1 0.9737555234232532 (ref 0.980504) ; copy2 0.9737555234232532 (ref 0.986580) ; copy3 0.9737555234232533 (ref 0.976448) 
-  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H2-2 107e824695f429cf: copy1 0.43178119393534464 (ref 0.463777) ; copy2 0.43178119393534475 (ref 0.433179) ; copy3 0.43178119393534464 (ref 0.459996) 
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H19-3 9f3b8ed48e67aa48: copy1 0.9737555234232532 (ref 0.980504) ; copy2 0.9737555234232532 (ref 0.986580) ; copy3 0.9737555234232532 (ref 0.976448) 
+  results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H2-2 107e824695f429cf: copy1 0.43178119393534475 (ref 0.463777) ; copy2 0.43178119393534486 (ref 0.433179) ; copy3 0.43178119393534475 (ref 0.459996) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H4-0 f701077e04b6310c: copy1 0.08956185084999968 (ref 0.042536) ; copy2 0.08956185084999968 (ref 0.074525) ; copy3 0.08956185084999968 (ref 0.071266) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H5-0 18e443886a265992: copy1 0.8141359269562392 (ref 0.809059) ; copy2 0.6467763374443263 (ref 0.651744) ; copy3 0.7841459804642221 (ref 0.776282) 
   results/qwen38-27b-ilaas-a18-s1e/S1.jsonl H9-1 adf1cf2c88f3c338: copy1 0.03711233092014641 (ref 0.031054) ; copy2 0.03711233092014641 (ref 0.053985) ; copy3 0.03711233092014641 (ref 0.043891) 
