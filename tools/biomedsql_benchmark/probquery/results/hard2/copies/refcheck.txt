@@ -1,0 +1,10 @@
+# Written by hard2/replay_copies_h2.py refcheck results/hard2/copies/ref.jsonl
+
+questions: 400; reference equal to the gold on the original tables (1e-9): 400
+set | copy | questions | at 0 or 1 (1e-9) | within 1e-3 of the original | |change| median | max | seconds max
+H21-H40 | copy1 | 160 | 0 | 4 | 0.0285 | 0.3012 | 3.05
+H21-H40 | copy2 | 160 | 0 | 2 | 0.0358 | 0.3032 | 2.87
+H21-H40 | copy3 | 160 | 1 | 1 | 0.0363 | 0.5281 | 2.53
+H1-H20 | copy1 | 240 | 0 | 2 | 0.0340 | 0.2039 | 0.52
+H1-H20 | copy2 | 240 | 0 | 0 | 0.0272 | 0.2077 | 0.55
+H1-H20 | copy3 | 240 | 0 | 5 | 0.0239 | 0.1734 | 0.6
