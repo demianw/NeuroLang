@@ -1,0 +1,4 @@
+PASS request: pinned model, host, reasoning, seed, generic client name 
+PASS ledger: 3 calls logged (10.75 USD), the 4th refused with exit 4 
+PASS cell: no question started at the cap (exit 4) 
+ALL PASS

@@ -1,0 +1,11 @@
+imports: /private/tmp/nl_hard2_m9939/code/packages/neurolang/neurolang/__init__.py /private/tmp/nl_hard2_m9939/code/packages/nl_core/nl_core/__init__.py
+PASS {"case": "nl_off", "answer": 0.5199199647977231, "error": "", "stops": {"memory": 0, "time": 0}, "seconds": 0.9}
+PASS {"case": "nl_answer", "answer": 0.5199199647977231, "error": "", "stops": {"memory": 0, "time": 0}, "seconds": 1.0}
+PASS {"case": "nl_memory", "answer": null, "error": "memory limit (300 MB)", "stops": {"memory": 1, "time": 0}, "seconds": 0.6}
+PASS {"case": "nl_time", "answer": null, "error": "time limit (5 s)", "stops": {"memory": 0, "time": 1}, "seconds": 5.0}
+PASS {"case": "nl_tool_memory", "answer": null, "error": "QueryTooLarge: ", "stops": {"memory": 1, "time": 0}, "seconds": 0.3}
+PASS {"case": "sql_off", "answer": 42.0, "error": "", "stops": {"memory": 0, "time": 0}, "seconds": 0.0}
+PASS {"case": "sql_answer", "answer": 42.0, "error": "", "stops": {"memory": 0, "time": 0}, "seconds": 0.0}
+PASS {"case": "sql_memory", "answer": null, "error": "Error: memory limit (1000 MB).", "stops": {"memory": 1, "time": 0}, "seconds": 0.8}
+PASS {"case": "sql_time", "answer": null, "error": "Error: the query took more than 3 s.", "stops": {"memory": 0, "time": 1}, "seconds": 3.0}
+ALL PASS

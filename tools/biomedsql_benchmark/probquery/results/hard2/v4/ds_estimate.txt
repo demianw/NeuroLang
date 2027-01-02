@@ -1,0 +1,12 @@
+# Written by hard2/ds_estimate_h4.py
+
+arm | templates | Qwen records | mean input tokens / question | mean output tokens / question | replies cut at max_tokens
+N | H1-H20 | 360 | 174588 | 15085 | 128
+N | H21-H40 | 120 | 188541 | 22536 | 97
+S | H1-H20 | 360 | 41127 | 10278 | 218
+S | H21-H40 | 9 | 33070 | 9954 | 4
+
+DeepSeek, arms N and S, 160 questions each, the larger mean per arm: 36.7 M input, 5.25 M output
+price | USD | of which the 40 development questions
+deepinfra/fp8, the pinned host ($0.098 / $0.294) | 5.14 | 1.29
+OpenRouter list ($0.15 / $0.60) | 8.66 | 2.17

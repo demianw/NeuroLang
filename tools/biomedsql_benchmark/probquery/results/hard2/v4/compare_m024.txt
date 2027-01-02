@@ -1,0 +1,24 @@
+# Written by hard2/compare_v4_h2.py 9939e25be=results/hard2/v4/replay_m9939.jsonl 024d86ffe=results/hard2/v3/replay_m024.jsonl 6c807edef(limit)=results/hard2/limits/replay_m6_limit.jsonl
+
+build | setting | programs | right | WRONG | declined | memory | time | other
+9939e25be | default | 444 | 444 | 0 | 0 | 0 | 0 | 0
+9939e25be | lifted | 444 | 358 | 0 | 86 | 0 | 0 | 0
+024d86ffe | default | 444 | 444 | 0 | 0 | 0 | 0 | 0
+024d86ffe | lifted | 444 | 358 | 0 | 86 | 0 | 0 | 0
+6c807edef(limit) | default | 444 | 441 | 0 | 0 | 2 | 1 | 0
+6c807edef(limit) | lifted | 444 | 355 | 0 | 89 | 0 | 0 | 0
+
+## 024d86ffe -> 9939e25be: transitions (same program, same setting)
+  declined -> declined: 86
+  right -> right: 802
+  right on 024d86ffe, not right on 9939e25be: 0
+
+## 6c807edef(limit) -> 9939e25be: transitions (same program, same setting)
+  declined -> declined: 86
+  declined -> right: 3
+  memory -> right: 2
+  right -> right: 796
+  time -> right: 1
+  right on 6c807edef(limit), not right on 9939e25be: 0
+
+9939e25be programs with a wrong number or another error: 0
