@@ -41,7 +41,7 @@ def main(out, specs):
     L = [f"# Written by hard2/compare_builds_h2.py: {', '.join(b[0] for b in builds)}", ""]
     base = builds[0][0]
 
-    L.append("## Engine check (888 stored programs, both settings)")
+    L.append("## Engine check (888 programs, both settings: 204 NeuroLang reference programs of H1-H20 and 240 stored agent programs (172 of H1-H20, 68 of H21-H40), each in two settings; H21-H40 has no NeuroLang reference program)")
     L.append("build | programs | right | WRONG NUMBER | no answer | right on " + base + ", not here")
     keyed = {n: {(r["setting"], r["source"], r["id"], r["text"]): r for r in rp} for n, rp, _ in builds}
     wrongs, losts = [], []

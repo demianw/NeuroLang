@@ -1,6 +1,6 @@
 # Written by hard2/compare_builds_h2.py: m3, pr1882, mcfix
 
-## Engine check (888 stored programs, both settings)
+## Engine check (888 programs, both settings: 204 NeuroLang reference programs of H1-H20 and 240 stored agent programs (172 of H1-H20, 68 of H21-H40), each in two settings; H21-H40 has no NeuroLang reference program)
 build | programs | right | WRONG NUMBER | no answer | right on m3, not here
 m3 | 888 | 797 | 0 | 91 | -
 pr1882 | 888 | 798 | 0 | 90 | 1

@@ -60,7 +60,9 @@ All figures come from script-written files on branch `hard2-qwen-prep`, with no 
   master 6c807edef, 406 on PR #1882, 420 on the model-counting fix and 470 on the combined build. The other 405 are the
   agents' own errors (several rows, syntax), the same on every build.
 - **Test with the option on**, master 6c807edef, no model:
-  - **The 888 stored programs** (`results/hard2/limits/limit_diff.txt`): all 888 have the same outcome as without the
+  - **The 888 programs of the engine check** (204 NeuroLang reference programs of H1-H20 and 240 stored agent programs,
+    172 of H1-H20 and 68 of H21-H40, each in two settings; H21-H40 has no NeuroLang reference program;
+    `results/hard2/limits/limit_diff.txt`): all 888 have the same outcome as without the
     option. Three are stopped, none of which answered without the option either: two reference programs by the memory
     limit (131 s and 169 s), and one by the time limit.
   - **The stored SQL queries:** the same outcome for 1,809 of 1,812. The three that grew past 30 GB now stop with

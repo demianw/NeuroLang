@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 def main(out, r_off, r_on, s_off, s_on):
-    L = ["# Written by hard2/limit_diff_h2.py", "", "## Engine check (888 programs): without the option (9,000 MB check cap),"
+    L = ["# Written by hard2/limit_diff_h2.py", "", "## Engine check (888 programs, both settings: 204 NeuroLang reference programs of H1-H20 and 240 stored agent programs (172 of H1-H20, 68 of H21-H40), each in two settings; H21-H40 has no NeuroLang reference program): without the option (9,000 MB check cap),"
          " with PQ_QUERY_LIMIT_MB=16000"]
     key = lambda r: (r["setting"], r["source"], r["id"], r["text"])  # noqa: E731
     off = {key(r): r for r in map(json.loads, open(r_off))}

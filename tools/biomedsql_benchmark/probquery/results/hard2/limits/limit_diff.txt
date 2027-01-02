@@ -1,6 +1,6 @@
 # Written by hard2/limit_diff_h2.py
 
-## Engine check (888 programs): without the option (9,000 MB check cap), with PQ_QUERY_LIMIT_MB=16000
+## Engine check (888 programs, both settings: 204 NeuroLang reference programs of H1-H20 and 240 stored agent programs (172 of H1-H20, 68 of H21-H40), each in two settings; H21-H40 has no NeuroLang reference program): without the option (9,000 MB check cap), with PQ_QUERY_LIMIT_MB=16000
 same outcome: 888; changed: 0; stopped with the option: 3
   default ref H9-2: memory limit (16000 MB), 169.23 s
   default ref H14-1: memory limit (16000 MB), 131.25 s
