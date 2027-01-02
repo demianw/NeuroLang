@@ -1,7 +1,7 @@
 # Written by hard2/scan_eq_rules_h4.py (development records of engine 9939e25be)
 tag | records | records with such a rule in a tool query | in the final program | of those: ontology used | of those (final): wrong or no answer
 qwen38-27b-ilaas-h2set-n | 40 | 0 | 0 | 0 | 0
-qwen38-27b-ilaas-h2set-nl | 11 | 0 | 0 | 0 | 0
+qwen38-27b-ilaas-h2set-nl | 12 | 0 | 0 | 0 | 0
 deepseekv4f-albert-h2set-n | 40 | 0 | 0 | 0 | 0
 
 records:
