@@ -39,7 +39,7 @@ This file is a draft. It is not part of `PROTOCOL_HARD2_V4.md` and applies to no
   - every entity a question names is kept: an entity (gene, drug, MeSH heading, dataset; not the six diseases) whose rows would all be deleted keeps one of them, drawn at random;
   - 10% new rows are added: a row drawn at random with one of its key columns (drawn at random) replaced by a value drawn from that column; its probability drawn from the table's probabilities below 1; a key already present is drawn again.
   - `dataset_reliable` is unchanged.
-- **Unchanged in both kinds:** the deterministic tables, the MeSH tables and ontology, and the five BiomedSQL tables.
+- **Unchanged in both kinds:** the deterministic tables, the MeSH tables and ontology (copied byte for byte), and the five BiomedSQL tables (read from their own directory, `build_tables.DB`, not copied).
 - The builder takes its questions' parameters as an argument (`build(out_dir, named)`), so the refused and many-gene experiment, on the same tables, can call it unchanged.
 - **The reference on a copy** is the reference program of the question (`gold_hard2.TEMPLATES` / `gold_hard.TEMPLATES`, exact by BDD) run on the copy (`hard2/replay_copies_h2.py ref`).
 - **The replay:** `hard2/replay_copies_h2.py run`. It is one process per table set, with the arm's engine or database built on that set and each program under the per-query limit (`hard2/query_limits.py`).

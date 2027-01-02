@@ -16,7 +16,8 @@ Two kinds of copies, built and reported apart (KINDS below; seeds and sizes are 
   key already present drawn again.
 Writes OUT_DIR/<kind>-<i>/ for each seed of the kind: every table of build_tables.DATA (the same file names, so that
 the arms and the reference can read a copy in place of data/), the probabilistic tables altered and everything else
-copied byte for byte (the deterministic tables, the MeSH tables and ontology, the five BiomedSQL tables); and
+copied byte for byte (the deterministic tables, the MeSH tables and ontology; the five BiomedSQL tables
+are read from build_tables.DB, outside data/, and stay unchanged); and
 OUT_DIR/copies.json (parameters, protected entities, rows per table, sha256 of every file).
 
 build(out_dir, named, data=...) can be called by any experiment on these tables with its own questions' parameters.
