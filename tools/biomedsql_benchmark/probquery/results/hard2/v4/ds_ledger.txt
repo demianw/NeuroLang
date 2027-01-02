@@ -1,0 +1,5 @@
+# Written by hard2/ds_ledger_h4.py from /private/tmp/nl_hard2_m9939/deepseek_ledger.jsonl
+calls: 17; total 0.006264 USD of the 10.0 USD cap; first 2027-01-02T12:34:15, last 2027-01-02T12:35:42
+tags: ['deepseek41f-or-h2set-s']; hosts: ['DeepInfra']; cost source: ['api']
+kind: development spend (the OpenRouter gate of 2027-01-02, development questions H21-6 and H21-7 of the SQL arm, results/deepseek41f-or-h2set-s/dev/S1.jsonl); no scored call
+remaining under the cap: 9.993736 USD

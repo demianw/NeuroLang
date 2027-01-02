@@ -259,7 +259,7 @@ def report(out, ref_path, runs, leave_out=True):
         s["replayable"] += rep
         if not rep:
             unrep.append(f"  {src} {qid} {k}: recorded {o['record_answer']}, replay {o['answer']} {o['error'][:100]}")
-        right0 = close(o["answer"], refs[(qid, "original")])
+        right0 = rep and close(o["answer"], refs[(qid, "original")])   # not replayable: not right, every language
         s["right on the original"] += right0
         kinds = sorted({c.split("-")[0] for c in copies})
         every = {kd: right0 for kd in kinds}
@@ -283,7 +283,9 @@ def report(out, ref_path, runs, leave_out=True):
             lost.append(f"  {src} {qid} {k}: " + "; ".join(
                 f"{c} {d[c]['answer']} (ref {refs[(qid, c)]:.6f}) {d[c]['error'][:80]}" for c in copies))
     kinds = sorted({c.split("-")[0] for c in copies})
-    cols = ["programs", "incomplete", "replayable", "right on the original"] + [f"right on {c}" for c in copies] + [
+    for s in rows.values():
+        s["not replayable"] = s["programs"] - s["incomplete"] - s["replayable"]
+    cols = ["programs", "incomplete", "replayable", "not replayable", "right on the original"] + [f"right on {c}" for c in copies] + [
         f"right on the original and every {kd} copy" for kd in kinds] + [
         "right on the original and every copy of both kinds", "memory stops on copies", "time stops on copies",
         "copies left out (reference 0 or 1)"] + [f"every {kd} copy left out (counted right on every {kd} copy)"

@@ -1,10 +1,10 @@
 # Written by hard2/replay_copies_h2.py report results/hard2/copies2/ref.jsonl results/hard2/copies2/run_sql.jsonl
 copies whose reference is 0 or 1: left out for that question
 
-source | language | solvers | programs | incomplete | replayable | right on the original | right on probabilities-1 | right on probabilities-2 | right on probabilities-3 | right on rows-1 | right on rows-2 | right on rows-3 | right on the original and every probabilities copy | right on the original and every rows copy | right on the original and every copy of both kinds | memory stops on copies | time stops on copies | copies left out (reference 0 or 1) | every probabilities copy left out (counted right on every probabilities copy) | every rows copy left out (counted right on every rows copy)
-results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl | sql | default | 119 | 0 | 117 | 85 | 73 | 67 | 71 | 62 | 66 | 68 | 65 | 55 | 52 | 0 | 0 | 14 | 0 | 0
-results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl | sql | default | 120 | 0 | 117 | 89 | 74 | 66 | 71 | 64 | 69 | 63 | 66 | 56 | 52 | 0 | 0 | 14 | 0 | 0
-results/qwen38-27b-ilaas-a18-s1e/S1.jsonl | sql | default | 119 | 0 | 115 | 81 | 71 | 64 | 68 | 59 | 66 | 61 | 62 | 53 | 48 | 0 | 0 | 14 | 0 | 0
+source | language | solvers | programs | incomplete | replayable | not replayable | right on the original | right on probabilities-1 | right on probabilities-2 | right on probabilities-3 | right on rows-1 | right on rows-2 | right on rows-3 | right on the original and every probabilities copy | right on the original and every rows copy | right on the original and every copy of both kinds | memory stops on copies | time stops on copies | copies left out (reference 0 or 1) | every probabilities copy left out (counted right on every probabilities copy) | every rows copy left out (counted right on every rows copy)
+results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl | sql | default | 119 | 0 | 117 | 2 | 85 | 73 | 67 | 71 | 62 | 66 | 68 | 65 | 55 | 52 | 0 | 0 | 14 | 0 | 0
+results/qwen38-27b-ilaas-a18-s1e-rep3/S1.jsonl | sql | default | 120 | 0 | 117 | 3 | 89 | 74 | 66 | 71 | 64 | 69 | 63 | 66 | 56 | 52 | 0 | 0 | 14 | 0 | 0
+results/qwen38-27b-ilaas-a18-s1e/S1.jsonl | sql | default | 119 | 0 | 115 | 4 | 81 | 71 | 64 | 68 | 59 | 66 | 61 | 62 | 53 | 48 | 0 | 0 | 14 | 0 | 0
 
 records whose replay on the original tables does not give the recorded answer: 9
   results/qwen38-27b-ilaas-a18-s1e-rep2/S1.jsonl H11-0 e3b0c44298fc1c14: recorded 0.0846, replay None not replayable: no query result holds the submitted answer

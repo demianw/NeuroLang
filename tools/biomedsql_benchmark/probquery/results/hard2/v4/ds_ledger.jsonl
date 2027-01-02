@@ -1,0 +1,17 @@
+{"time": "2027-01-02T12:34:15", "tag": "deepseek41f-or-h2set-s", "usd": 0.00044541, "source": "api", "input": 3519, "output": 342, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:34:22", "tag": "deepseek41f-or-h2set-s", "usd": 0.0006018444, "source": "api", "input": 4755, "output": 1580, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:34:24", "tag": "deepseek41f-or-h2set-s", "usd": 0.0002862724, "source": "api", "input": 5576, "output": 647, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:34:35", "tag": "deepseek41f-or-h2set-s", "usd": 0.0007718356, "source": "api", "input": 6269, "output": 2316, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:34:37", "tag": "deepseek41f-or-h2set-s", "usd": 0.0001954916, "source": "api", "input": 7057, "output": 300, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:34:43", "tag": "deepseek41f-or-h2set-s", "usd": 0.000497774, "source": "api", "input": 7282, "output": 1543, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:34:47", "tag": "deepseek41f-or-h2set-s", "usd": 0.0003679032, "source": "api", "input": 8073, "output": 879, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:34:50", "tag": "deepseek41f-or-h2set-s", "usd": 0.0003232656, "source": "api", "input": 8844, "output": 760, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:34:53", "tag": "deepseek41f-or-h2set-s", "usd": 0.0002677708, "source": "api", "input": 9653, "output": 550, "host": "DeepInfra", "finish": "stop"}
+{"time": "2027-01-02T12:35:00", "tag": "deepseek41f-or-h2set-s", "usd": 0.0001327184, "source": "api", "input": 3511, "output": 399, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:35:02", "tag": "deepseek41f-or-h2set-s", "usd": 0.0002389504, "source": "api", "input": 4466, "output": 442, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:35:05", "tag": "deepseek41f-or-h2set-s", "usd": 0.0002000948, "source": "api", "input": 4780, "output": 495, "host": "DeepInfra", "finish": "stop"}
+{"time": "2027-01-02T12:35:15", "tag": "deepseek41f-or-h2set-s", "usd": 0.0001834824, "source": "api", "input": 3507, "output": 573, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:35:24", "tag": "deepseek41f-or-h2set-s", "usd": 0.0008154844, "source": "api", "input": 5270, "output": 2135, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:35:26", "tag": "deepseek41f-or-h2set-s", "usd": 0.0002191572, "source": "api", "input": 5826, "output": 501, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:35:32", "tag": "deepseek41f-or-h2set-s", "usd": 0.0002235968, "source": "api", "input": 6346, "output": 674, "host": "DeepInfra", "finish": "tool_calls"}
+{"time": "2027-01-02T12:35:42", "tag": "deepseek41f-or-h2set-s", "usd": 0.0004928028, "source": "api", "input": 6939, "output": 1392, "host": "DeepInfra", "finish": "tool_calls"}
