@@ -1,0 +1,14 @@
+# Written by hard2/prompt_variant_b.py compare
+sentence of variant B: Your program must also give the right answer on other tables with the same schema: do not write rows or values read from the tables into it.
+
+file | B is A plus the sentence as its last paragraph | B identical to A | sha256 A | sha256 B
+N_guidance.txt | False | True | 049eb650f1d78bad0ff0905062fabb786d8a531529458f9a1f3973b77a3c0931 | 049eb650f1d78bad0ff0905062fabb786d8a531529458f9a1f3973b77a3c0931
+N_guidance_v3.txt | False | True | 3718ceaa8d8c14f515ac9e79d5d21147a7ea0bd6930e227970007e51ce52ea8b | 3718ceaa8d8c14f515ac9e79d5d21147a7ea0bd6930e227970007e51ce52ea8b
+N_reference.txt | False | True | 64c27cc43d32d1729c3b128e033010e7cc49628dfb8e4bbbbf9c63306b8be611 | 64c27cc43d32d1729c3b128e033010e7cc49628dfb8e4bbbbf9c63306b8be611
+N_system_prompt.txt | True | False | f21a72624a0659584249d5db1418e0d31e945ce48b3e0c29696bb347391e5670 | d221679ec508a76cf9185a937abe69e0f387b12255002b9d04afec08a9f761be
+P_system_prompt.txt | True | False | 8595dfb25531a0023abe03064da34dacd6c5792bb71d022fe031f4cec6ec5775 | e795f55c75a1bdfcea37c12990433c9df6aaf8598f163489db8a8894516973f1
+README.txt | False | False | a43b26e4c0f8ca6f6269ba610da8d69baaa873e8f3efca1fab062fc6386c244b | 19d94d5acf028d19e408d5ce186846bc8d6fd44120976cbf8d57e3c6c142b430
+S_system_prompt.txt | True | False | b1f5af06a1006af8a48517fd652deed93e5eb83d4b945049c7f3adb35752d394 | d0df6c22ab51c4c31cef6e20ecab17de00f3b0a996ecf4ef6e19b4e4df677b00
+leaks_v4.txt: LEAK CHECK: PASSED (both parts of the guidance of N and NL, the 120 scored questions); sha256 e8fd9e768f9f2ecaf8aa5a1d66acf2563c8137a5f6f873acbd2b2f95a6fa72c7
+leaks_b.txt: LEAK CHECK: PASSED (both parts of the guidance of N and NL, the 120 scored questions); sha256 565bfa254fb23ed78c81b0d8bf33c72942864184ccc462119ed5f0ddac8e7034
+leak check outputs identical below their first line: True

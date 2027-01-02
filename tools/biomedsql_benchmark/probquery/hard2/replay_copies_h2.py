@@ -20,8 +20,10 @@ answer on a copy, fixed here before any copy is read, the same on the original t
 - SQL: the harness takes the number the model submits in its reply. The replay finds the query whose result gave it:
   the last run_sql call of the record whose result has a cell equal to the submitted number (at the precision it was
   written with), and that cell, named by its column and the non-numeric values of its row (answer_cell). On a table
-  set, the replay runs that query and reads that cell. A record whose number is in no query result (computed outside
-  SQL) is not replayable and is never right on a copy.
+  set, the replay runs that query and reads that cell; an empty result reads 0 (no row supports the event), and a
+  one-row result its one row. This is the rule of h2/recheck.py in PR 1405 (its `program`, `printed` and `holds`),
+  with the row named by its values rather than by its position when the result has several rows. A record whose
+  number is in no query result (computed outside SQL) is not replayable and is never right on a copy.
 The check of the rule: on the original tables, each replay must give the recorded answer (at the same precision);
 every record where it does not is listed by the report.
 
@@ -68,7 +70,7 @@ def ref(out, copies):
     from build_tables import DATA
     qs = [q for f in ("questions_hard2.json", "questions_hard.json") for q in json.load(open(PQ / f))]
     gold = {**json.load(open(PQ / "gold_hard.json")), **json.load(open(PQ / "gold_hard2.json"))}
-    dirs = [("original", DATA)] + [(d.name, d) for d in sorted(Path(copies).glob("copy*"))]
+    dirs = [("original", DATA)] + [(d.name, d) for d in sorted(Path(copies).iterdir()) if d.is_dir()]
     with open(out, "w") as f:
         for q in qs:
             for name, d in dirs:
@@ -103,9 +105,11 @@ def refcheck(out, ref_path):
 
 # ---------------------------------------------------------------- replay
 def matches(cell, answer):
-    """A result cell gives the submitted answer: equal to it at the precision the answer was written with."""
-    d = len(repr(float(answer)).split(".")[1]) if "." in repr(float(answer)) else 0
-    return abs(float(cell) - answer) <= max(0.5 * 10 ** -d, 1e-12)
+    """A result cell gives the submitted answer: equal to it at the precision the answer was written with (as
+    h2/recheck.py `printed` of PR 1405: within 0.51 units of its last written digit, at least 1e-9)."""
+    a = repr(float(answer))
+    d = 12 if "e" in a else min(len(a.split(".")[-1]), 12)
+    return abs(float(cell) - answer) <= max(1e-9, 0.51 * 10.0 ** -d)
 
 
 def table(text):
@@ -178,10 +182,15 @@ def sql_answer(text, cell):
     if not t:
         return {"error": text[:120]}
     cols, rows = t
+    if not rows:
+        return {"answer": 0.0}              # no row supports the event (as h2/recheck.py of PR 1405)
     if cell["column"] not in cols:
         return {"error": f"no column {cell['column']}"}
     j = cols.index(cell["column"])
-    hits = [row for row in rows if ident_of(cols, row) == tuple(map(tuple, cell["row"]))]
+    if len(rows) == 1 and cell["n_rows"] == 1:
+        hits = rows                         # a one-row result: its row, whatever its names (as h2/recheck.py)
+    else:
+        hits = [row for row in rows if ident_of(cols, row) == tuple(map(tuple, cell["row"]))]
     if len(hits) <= cell["rank"]:
         return {"error": f"the answer's row is missing ({len(hits)} rows share its values)"}
     v = hits[cell["rank"]][j]
@@ -191,6 +200,7 @@ def sql_answer(text, cell):
 def run(out, data, lang, solvers, sources):
     import arms
     import engine
+    from build_tables import DATA
     data = Path(data).resolve()
     arms.DATA = engine.DATA = data          # the arms read their tables from here (arms.table_files, engine.build)
     import query_limits
@@ -218,8 +228,8 @@ def run(out, data, lang, solvers, sources):
             else:
                 r = sql_answer(db.run(it["text"]), it["cell"])
             f.write(json.dumps({**{k: it[k] for k in ("source", "id", "record_answer")}, "key": key(it["text"]),
-                                "lang": lang, "solvers": solvers, "data": data.name if data.name.startswith("copy")
-                                else "original", "answer": r.get("answer"), "error": (r.get("error") or "")[:300],
+                                "lang": lang, "solvers": solvers,
+                                "data": "original" if data == Path(DATA).resolve() else data.name, "answer": r.get("answer"), "error": (r.get("error") or "")[:300],
                                 "stops": dict(query_limits.STOPS), "seconds": round(time.time() - t0, 2)}) + "\n")
             f.flush()
 
@@ -248,19 +258,29 @@ def report(out, ref_path, runs):
             unrep.append(f"  {src} {qid} {k}: recorded {o['record_answer']}, replay {o['answer']} {o['error'][:100]}")
         right0 = close(o["answer"], refs[(qid, "original")])
         s["right on the original"] += right0
-        every = right0
+        kinds = sorted({c.split("-")[0] for c in copies})
+        every = {kd: right0 for kd in kinds}
         for c in copies:
+            if refs[(qid, c)] <= 1e-9 or refs[(qid, c)] >= 1 - 1e-9:
+                s["copies left out (reference 0 or 1)"] += 1   # the rule of the draft: read on its other copies
+                continue
             rc = close(d[c]["answer"], refs[(qid, c)])
             s[f"right on {c}"] += rc
-            every &= rc
+            every[c.split("-")[0]] &= rc
             s["memory stops on copies"] += d[c]["stops"]["memory"] > 0 or d[c]["error"].startswith("memory limit")
             s["time stops on copies"] += d[c]["stops"]["time"] > 0 or d[c]["error"].startswith("time limit")
-        s["right on the original and every copy"] += every
-        if right0 and not every:
+        for kd in kinds:
+            s[f"right on the original and every {kd} copy"] += every[kd]
+        both = all(every.values())
+        s["right on the original and every copy of both kinds"] += both
+        if right0 and not both:
             lost.append(f"  {src} {qid} {k}: " + "; ".join(
                 f"{c} {d[c]['answer']} (ref {refs[(qid, c)]:.6f}) {d[c]['error'][:80]}" for c in copies))
+    kinds = sorted({c.split("-")[0] for c in copies})
     cols = ["programs", "incomplete", "replayable", "right on the original"] + [f"right on {c}" for c in copies] + [
-        "right on the original and every copy", "memory stops on copies", "time stops on copies"]
+        f"right on the original and every {kd} copy" for kd in kinds] + [
+        "right on the original and every copy of both kinds", "memory stops on copies", "time stops on copies",
+        "copies left out (reference 0 or 1)"]
     L = [f"# Written by hard2/replay_copies_h2.py report {ref_path} " + " ".join(map(str, runs)), "",
          "source | language | solvers | " + " | ".join(cols)]
     L += [f"{src} | {lang} | {solv} | " + " | ".join(str(s[c]) for c in cols) for (src, lang, solv), s in rows.items()]

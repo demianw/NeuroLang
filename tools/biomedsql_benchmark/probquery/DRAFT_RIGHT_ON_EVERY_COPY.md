@@ -7,53 +7,62 @@ This file is a draft. It is not part of `PROTOCOL_HARD2_V4.md` and applies to no
 - The **primary reading is unchanged**: an answer is right when it is within 1e-3 of the reference answer on the original tables, as frozen.
 - **Secondary reading, pre-specified: "right on every copy."** An answer counts as right on every copy when:
   - it is right on the original tables, and
-  - the arm's final program, re-executed with no model call on each of K altered copies of the tables, gives an answer within 1e-3 of the reference computed on the same copy.
-- **Which value is the arm's answer on a copy.** This rule is fixed before any copy is read, and applied the same way on the original tables and on every copy (`hard2/replay_copies_h2.py`, `items`, `answer_cell`):
+  - the arm's final program, re-executed with no model call on each altered copy of the tables, gives an answer within 1e-3 of the reference computed on the same copy.
+- It is reported **for each kind of copy apart** (probabilities only; rows added and deleted) **and for both kinds together** (right on the original and on all six copies).
+- **Which value is the arm's answer on a copy.** This rule is fixed before any copy is read, and applied the same way on the original tables and on every copy, in both languages (`hard2/replay_copies_h2.py`, `items`, `answer_cell`, `sql_answer`). It follows `h2/recheck.py` of PR 1405 (branch `feat/biomedsql-engine`, commit e91be10fd) where that script's rule fits:
   - **NeuroLang:** the harness evaluates the record's final program and takes its one row's last number (`datalog_agent.DatalogArm.evaluate`). The replay evaluates the same program the same way.
-  - **SQL:** the harness takes the number the model submits in its reply. The replay looks for the query whose result gave that number: the last `run_sql` call of the record whose result has a cell equal to it, at the precision the number was written with. That cell is named by its column and the non-numeric values of its row (and by its rank among rows sharing those values). On a table set the replay runs that query and reads that cell.
+  - **SQL:** the harness takes the number the model submits in its reply. The program is the last `run_sql` call of the record whose result holds that number, at the precision the number was written with: within 0.51 units of its last written digit, at least 1e-9 (recheck.py's `printed`). The answer cell is named by its column and the non-numeric values of its row (and by its rank among rows sharing those values). On a table set the replay runs that query and reads:
+    - a one-row result, when the original result had one row: that row, whatever its names (as recheck.py);
+    - an empty result: 0 (no row supports the event; as recheck.py);
+    - otherwise the row with the same names and rank. A missing row is an error, so not right.
   - A SQL record whose number appears in no query result is "not replayable" and never right on a copy. The model computed it outside SQL, for example by arithmetic in its reply.
   - The answer is not read from the last query that ran, and not from one fixed cell.
-- **Check of the rule on the original tables.** The replay of each record on the original tables must give its recorded answer. Every record where it does not is listed (`report_sql.txt`, first list).
+  - Not taken from recheck.py: its match of a cell by "the same string words" (the rule above names the row by its non-numeric values instead).
+- **Check of the rule on the original tables.** The replay of each record on the original tables must give its recorded answer. Every record where it does not is listed (`report_*.txt`, first list).
+- **A copy where the reference is 0 or 1** (the alteration removed every row that supports the event, or made it certain) is left out for that question: the question is read on its other copies. The count of such (question, copy) pairs is reported.
 - A memory or time stop on a copy (the per-query limit of 16,000 MB and 300 s, measured as in the protocol) counts as not right. Stops are reported apart, per arm, memory and time separately.
 - The reading is reported per arm and per run:
-  - the share right on every copy;
+  - the share right on every copy (per kind, and both kinds);
   - the share right on the original but not on every copy;
   - the share not replayable.
 - It uses the same draws and verdict tables as the primary reading. Its difference between arms is reported as secondary; no verdict of the primary readings depends on it.
 
 ## The copies, fixed beforehand
 
-- Built by `hard2/copies_h2.py` (parameters in one place at the top of the file), from the frozen tables. The protocol would freeze their sha256 (`copies.json`).
-- **K = 3; seeds 101, 102, 103.**
-- **Probabilities:** each probabilistic table (`build_tables.UNCERTAIN`: `test_evidence`, `dataset_reliable`, `indication_success`, `snp_causal`) gets `p -> sigmoid(logit(p) + 0.5 z)`, with z standard normal per row. A probability of 1 stays 1.
-- **Rows:** each row of `test_evidence`, `snp_causal` and `indication_success` is dropped with probability 0.10. It is kept when one of its values is an entity a question names: any parameter of `questions_hard2.json` and `questions_hard.json` (genes, drugs, MeSH headings, datasets), not the six diseases. No row of `dataset_reliable` is dropped.
-- **Unchanged:** the deterministic tables, the MeSH tables and ontology, and the five BiomedSQL tables.
-- The builder takes its protected entities as an argument, so the refused and many-gene experiment, on the same tables, can call it unchanged.
+- Built by `hard2/copies_h2.py` from the frozen tables; all parameters sit in one place at the top of that file (`KINDS`, `TABLES`, `NOT_PROTECTED`). The protocol would freeze their sha256 (`copies.json`).
+- **Kind "probabilities"** (K = 3; seeds 101, 102, 103): the rows are identical. Each probability of the four probabilistic tables (`build_tables.UNCERTAIN`: `test_evidence`, `dataset_reliable`, `indication_success`, `snp_causal`) becomes `sigmoid(logit(p) + 0.5 z)`, with z standard normal per row. A probability of 1 stays 1.
+- **Kind "rows"** (K = 3; seeds 201, 202, 203): the probabilities of the rows kept are identical; in `test_evidence`, `snp_causal` and `indication_success`:
+  - each row is deleted with probability 0.10, except a row that one question names whole (each of its key values a parameter of that question, for example the dataset, gene and disease of "is dataset d one of the datasets with evidence for g in D?");
+  - every entity a question names is kept: an entity (gene, drug, MeSH heading, dataset; not the six diseases) whose rows would all be deleted keeps one of them, drawn at random;
+  - 10% new rows are added: a row drawn at random with one of its key columns (drawn at random) replaced by a value drawn from that column; its probability drawn from the table's probabilities below 1; a key already present is drawn again.
+  - `dataset_reliable` is unchanged.
+- **Unchanged in both kinds:** the deterministic tables, the MeSH tables and ontology, and the five BiomedSQL tables.
+- The builder takes its questions' parameters as an argument (`build(out_dir, named)`), so the refused and many-gene experiment, on the same tables, can call it unchanged.
 - **The reference on a copy** is the reference program of the question (`gold_hard2.TEMPLATES` / `gold_hard.TEMPLATES`, exact by BDD) run on the copy (`hard2/replay_copies_h2.py ref`).
 - **The replay:** `hard2/replay_copies_h2.py run`. It is one process per table set, with the arm's engine or database built on that set and each program under the per-query limit (`hard2/query_limits.py`).
 
+## Prompt variants (prepared, not frozen)
+
+- **Variant A:** the prompts unchanged (`results/hard2/prompts_v4/`).
+- **Variant B:** one sentence, identical in every arm (NeuroLang N and NL, SQL, ProvSQL), added as the last paragraph of the system prompt:
+  > Your program must also give the right answer on other tables with the same schema: do not write rows or values read from the tables into it.
+  - Added at run time by `hard2/prompt_variant_b.py` (`apply()`), which wraps the three prompt builders; no frozen file changes. Its prompts: `results/hard2/prompts_b/`; its leak check: `results/hard2/leaks_b.txt`; the comparison with A and the sha256 of both sets: `results/hard2/prompts_b_vs_a.txt`.
+- **What B does to comparability with the first 20 templates.** The first set (H1-H20) was run with prompts without the sentence. If the new set is run with B:
+  - a difference between the two sets mixes the effect of the sentence with the effect of the templates; it cannot be read as a template effect alone;
+  - the contrast between languages within the new set stays clean: every arm reads the same sentence.
+  - Under A, comparability with the first set is as frozen, and the reading measures how often programs hold on other tables when the agent is not told to make them hold.
+
 ## Trial without a model (not frozen)
 
-All in `results/hard2/copies/`.
+All in `results/hard2/copies2/` (the copies of both kinds in `/private/tmp/nl-hard2-copies2/`, not in git). The first trial, with one kind combining both alterations, is kept in `results/hard2/copies/`, not used.
 
-- **References** (`refcheck.txt`, 400 questions: H21-H40 and H1-H20):
-  - On the original tables they equal the frozen gold, 400 of 400.
-  - On the copies:
-    - one of the 480 H21-H40 values is 0: the development question H40-6 on copy 3, where dropped indication rows leave no drug under the headings compared;
-    - 7 of 480 (H21-H40) and 7 of 720 (H1-H20) are within 1e-3 of the original answer;
-    - the median change is 0.024-0.036;
-    - the longest computation is 3.1 s.
-- **SQL dry run** (`report_sql.txt`): the stored SQL records of the first set (S1E, three runs, H1-H20, 358 records with an answer), on the original tables and the three copies.
-  - The rule reproduces the recorded answer on the original tables for 349 of the 358 records.
-  - The 9 others hold a number found in no query result. It was computed outside SQL, so those records are not replayable.
-  - Of the records right on the original tables (85, 89 and 81 in the three runs), 65, 65 and 62 are right on every copy.
-  - Most of those lost are queries that carry the probabilities as literal numbers (for example H10-1: `SELECT 0.81 * (1 - POWER(1-0.0874,2)) ...`). They give the same value on every copy.
-  - No query was stopped by the memory or time limit.
-  - A first version read the last number of a one-row result of the final query. It is replaced by the rule above; its output is kept apart (`run_sql_lastnumber_rule.jsonl`, not used).
-- **NeuroLang dry run:** the 444 programs of the engine check in the default setting (204 reference programs of H1-H20 and 240 stored agent programs). Reported in `report_datalog.txt` when it has run. It waits for its turn, since one NeuroLang process runs at a time on Lucha.
+- **References** (`refcheck.txt`, 400 questions: H21-H40 and H1-H20): REFCHECK
+- **SQL dry run** (`report_sql.txt`): the stored SQL records of the first set (S1E, three runs, H1-H20), on the original tables and the six copies. SQLRESULT
+- **NeuroLang dry run** (`report_datalog.txt`): the 444 programs of the engine check in the default setting (204 reference programs of H1-H20 and 240 stored agent programs). NLRESULT
 
 ## Open choices for the owner
 
-- K, σ = 0.5 and the 10% row drop.
-- Whether rows under a named MeSH heading should also be protected. H40-6 on copy 3 became impossible.
+- K = 3 per kind, σ = 0.5, the 10% deletion and 10% addition.
+- Leaving out a copy where the reference is 0 or 1 (proposed), or counting the question as it stands.
 - Whether SQL final queries that are not replayable should count as not right (proposed) or be reported only.
+- Variant A or B for the new set.

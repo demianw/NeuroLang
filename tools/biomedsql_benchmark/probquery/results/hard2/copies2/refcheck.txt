@@ -1,0 +1,16 @@
+# Written by hard2/replay_copies_h2.py refcheck results/hard2/copies2/ref.jsonl
+
+questions: 400; reference equal to the gold on the original tables (1e-9): 400
+set | copy | questions | at 0 or 1 (1e-9) | within 1e-3 of the original | |change| median | max | seconds max
+H21-H40 | probabilities-1 | 160 | 0 | 4 | 0.0278 | 0.3012 | 1.69
+H21-H40 | probabilities-2 | 160 | 0 | 2 | 0.0355 | 0.2685 | 1.9
+H21-H40 | probabilities-3 | 160 | 0 | 2 | 0.0316 | 0.2505 | 2.01
+H21-H40 | rows-1 | 160 | 6 | 50 | 0.0256 | 0.6366 | 2.11
+H21-H40 | rows-2 | 160 | 4 | 60 | 0.0186 | 0.6738 | 2.84
+H21-H40 | rows-3 | 160 | 3 | 51 | 0.0184 | 0.9268 | 2.31
+H1-H20 | probabilities-1 | 240 | 0 | 3 | 0.0346 | 0.2039 | 0.48
+H1-H20 | probabilities-2 | 240 | 0 | 0 | 0.0278 | 0.2077 | 0.38
+H1-H20 | probabilities-3 | 240 | 0 | 5 | 0.0244 | 0.1734 | 0.34
+H1-H20 | rows-1 | 240 | 13 | 92 | 0.0073 | 0.8172 | 0.41
+H1-H20 | rows-2 | 240 | 5 | 100 | 0.0088 | 0.6219 | 0.37
+H1-H20 | rows-3 | 240 | 7 | 111 | 0.0023 | 0.6148 | 0.36
